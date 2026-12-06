@@ -68,7 +68,7 @@ const spanish: Record<string, string> = {
   'Have a problem worth solving?': '¿Tienes un problema que vale la pena resolver?', 'Charleston, South Carolina': 'Charleston, Carolina del Sur',
   'Let’s make': 'Hagamos que', 'it work.': 'funcione.', 'Back to top ↑': 'Volver al inicio ↑', 'Design: 8B / Sillage': 'Diseño: 8B / Sillage',
   'The problem': 'El problema', 'What I decided': 'Lo que decidí', 'Where it stands': 'Estado actual',
-  'Decisions, edge cases, user journey': 'Decisiones, casos límite y recorrido de usuario', 'Visit app': 'Ver aplicación',
+  'Decisions, edge cases, user journey': 'Decisiones, casos límite y recorrido de usuario', 'Visit app': 'Ver aplicación', 'Open sign-in page': 'Abrir inicio de sesión',
   'All work': 'Todos los proyectos', 'My role': 'Mi rol', 'See it': 'Ver aplicación', 'Where I came in': 'Mi participación',
   'The problem that mattered most': 'El problema más importante', 'Project breakdown': 'Detalles del proyecto',
   'Decisions': 'Decisiones', 'Edge cases': 'Casos límite', 'User journey': 'Recorrido de usuario', 'What I built': 'Lo que desarrollé',

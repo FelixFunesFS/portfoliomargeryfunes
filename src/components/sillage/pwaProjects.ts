@@ -14,6 +14,8 @@ export interface PwaProject {
   title: string;
   context: string;
   url: string;
+  /** Verified sign-in or staff-access page; visitors see the real product without an account. */
+  signInUrl: string;
   site: string;
   categories: Discipline[];
   /** The project is titled by its result, not its name. */
@@ -37,7 +39,7 @@ const soulStudy = caseStudiesData.find((study) => study.id === 6);
 // The Soul Train's result title quotes case study 6; the other titles describe behavior, not measured outcomes.
 export const selectedProjects: PwaProject[] = [
   {
-    id: 'soul-trains', title: "Soul Train’s Eatery", context: "Catering / North Charleston, SC", url: "https://www.soultrainseatery.com", site: "soultrainseatery.com",
+    id: 'soul-trains', title: "Soul Train’s Eatery", context: "Catering / North Charleston, SC", url: "https://www.soultrainseatery.com", signInUrl: "https://www.soultrainseatery.com/admin/auth", site: "soultrainseatery.com",
     categories: ['UX Design', 'Systems Architecture', 'Automation', 'PWA & Field'], study: soulStudy, screens: projectScreens["soul-trains"],
     resultTitle: "Quote replies in under 4 hours, down from 24–48",
     role: soulStudy?.myRole.title ?? 'UX research, design, and engineering',
@@ -71,7 +73,7 @@ export const selectedProjects: PwaProject[] = [
     ],
   },
   {
-    id: 'drake', title: "Drake Movement Studio", context: "Fitness studio / Members, coaches, front desk", url: "https://www.drake.fitness", site: "drake.fitness",
+    id: 'drake', title: "Drake Movement Studio", context: "Fitness studio / Members, coaches, front desk", url: "https://www.drake.fitness", signInUrl: "https://www.drake.fitness/auth", site: "drake.fitness",
     categories: ['UX Design', 'Systems Architecture', 'Automation', 'PWA & Field'], screens: projectScreens["drake"],
     resultTitle: "Bookings, credits, and check-ins that match",
     role: 'UX research, design, and engineering',
@@ -106,7 +108,7 @@ export const selectedProjects: PwaProject[] = [
     ],
   },
   {
-    id: 'rooted', title: "Rooted in the South Wellness", context: "Wellness studio / Booking and memberships", url: "https://www.rootedinthesouthwellness.com", site: "rootedinthesouthwellness.com",
+    id: 'rooted', title: "Rooted in the South Wellness", context: "Wellness studio / Booking and memberships", url: "https://www.rootedinthesouthwellness.com", signInUrl: "https://www.rootedinthesouthwellness.com/portal/login", site: "rootedinthesouthwellness.com",
     categories: ['UX Design', 'Systems Architecture', 'Automation'], screens: projectScreens["rooted"],
     resultTitle: "One session balance for client and owner",
     role: 'UX research, design, and engineering',
@@ -141,7 +143,7 @@ export const selectedProjects: PwaProject[] = [
     ],
   },
   {
-    id: 'ernest', title: "Ernest’s Easy Invoices", context: "Contractors / Estimates and invoices", url: "https://contractorprochs.lovable.app", site: "contractorprochs.lovable.app",
+    id: 'ernest', title: "Ernest’s Easy Invoices", context: "Contractors / Estimates and invoices", url: "https://contractorchs.com", signInUrl: "https://contractorchs.com/login", site: "contractorchs.com",
     categories: ['UX Design', 'Systems Architecture', 'Automation', 'PWA & Field'], screens: projectScreens["ernest"],
     resultTitle: "The same total on the estimate, the invoice, and the PDF",
     role: 'UX research, design, and engineering',
@@ -176,7 +178,7 @@ export const selectedProjects: PwaProject[] = [
     ],
   },
   {
-    id: 'campout', title: "Melanated Campout", context: "Outdoor event / Check-in and stations", url: "https://go.melanatedcampout.com", site: "go.melanatedcampout.com",
+    id: 'campout', title: "Melanated Campout", context: "Outdoor event / Check-in and stations", url: "https://go.melanatedcampout.com", signInUrl: "https://go.melanatedcampout.com/staff", site: "go.melanatedcampout.com",
     categories: ['UX Design', 'Systems Architecture', 'Automation', 'PWA & Field'], screens: projectScreens["campout"],
     resultTitle: "Scans that hold until the signal comes back",
     role: 'UX research, design, and engineering',

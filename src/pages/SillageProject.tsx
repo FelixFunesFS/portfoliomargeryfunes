@@ -69,7 +69,7 @@ export default function SillageProject({ language = 'en' }: { language?: Portfol
             <div><dt className="sil-label">{t('My role')}</dt><dd>{project.role}</dd></div>
             <div><dt className="sil-label">{t('Where it stands')}</dt><dd>{project.status}</dd></div>
             <div><dt className="sil-label">{t('See it')}</dt><dd>
-              <a href={project.url} target="_blank" rel="noopener noreferrer" className="sil-text-link" aria-label={language === 'es' ? `Visitar ${project.title} (se abre en otra pestaña)` : `Visit ${project.title} (opens in a new tab)`}>{project.site} <ArrowUpRight aria-hidden="true" size={18} /></a>
+              <a href={project.signInUrl} target="_blank" rel="noopener noreferrer" className="sil-text-link" aria-label={language === 'es' ? `Abrir el inicio de sesión de ${project.title} (se abre en otra pestaña)` : `Open the ${project.title} sign-in page (opens in a new tab)`}>{project.site} <ArrowUpRight aria-hidden="true" size={18} /></a>
             </dd></div>
           </dl>
         </header>
