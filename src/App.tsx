@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom';
 import SillagePreview from './pages/SillagePreview';
 import SillageProject from './pages/SillageProject';
+import SillageExperience from './pages/SillageExperience';
 import NotFound from './pages/NotFound';
 import { archivedRoutes, portfolioWork } from './components/sillage/portfolioRoutes';
 
@@ -25,6 +26,8 @@ const App = () => (
           <Route path="/servicios" element={<SillagePreview language="es" />} />
           <Route path="/work/:projectId" element={<SillageProject />} />
           <Route path="/servicios/work/:projectId" element={<SillageProject language="es" />} />
+          <Route path="/experience/:studyId" element={<SillageExperience />} />
+          <Route path="/servicios/experience/:studyId" element={<SillageExperience language="es" />} />
           {archivedRoutes.map(path => <Route key={path} path={path} element={<Navigate to="/" replace />} />)}
           <Route path="/sillage-preview" element={<PreviewRedirect />} />
           <Route path="/sillage-preview/work/:projectId" element={<PreviewRedirect />} />

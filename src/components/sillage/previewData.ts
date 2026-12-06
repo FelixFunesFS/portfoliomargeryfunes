@@ -9,7 +9,7 @@ export const careerFoundation = [
 /** Supplied by the owner; do not add details she has not given. */
 export const funFacts = [
   'I’m a mother of twin daughters.',
-  'I fish.',
+  'I like to fish and rock climb.',
   'I take people to El Salvador, my mamá and papá’s land, as their host and guide.',
 ];
 export const contactEmail = 'envision@mkqconsulting.com';

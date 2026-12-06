@@ -54,7 +54,7 @@ const spanish: Record<string, string> = {
   'Translate the design into a working product. Connect systems and automate the repetitive parts.': 'Convertir el diseño en un producto funcional. Conectar sistemas y automatizar las tareas repetitivas.',
   'Test real tasks, check accessibility, and refine the experience using feedback and observed behavior.': 'Probar tareas reales, revisar la accesibilidad y mejorar la experiencia con comentarios y comportamiento observado.',
   'About / Margery Funes': 'Sobre mí / Margery Funes', 'Planner first.': 'Primero, planificadora.', 'Builder now.': 'Ahora, desarrolladora.', 'Off the clock': 'Fuera del trabajo',
-  'I rock climb.': 'Me gusta escalar.', 'I fish.': 'Me gusta pescar.',
+  'I rock climb.': 'Me gusta escalar.', 'I fish.': 'Me gusta pescar.', 'I like to fish and rock climb.': 'Me gusta pescar y escalar.', 'Air Force + Boeing': 'Fuerza Aérea + Boeing', 'Results': 'Resultados', 'Tools': 'Herramientas', 'The goal': 'El objetivo', 'Constraints': 'Restricciones', 'What I did': 'Lo que hice', 'What I learned': 'Lo que aprendí',
   'I’m a mother of twin daughters.': 'Soy mamá de dos hijas gemelas.',
   'Life off the clock': 'Mi vida fuera del trabajo',
   'My twin daughters & me': 'Mis hijas gemelas y yo', 'Out fishing': 'De pesca', 'On top of a volcano in El Salvador': 'En la cima de un volcán en El Salvador',

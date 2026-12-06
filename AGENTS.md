@@ -11,3 +11,4 @@
 - Keep Sillage education and selected credentials in its dataset in a compact band after career context; keep research and engineering evidence within project details rather than linking archived presentations, so the recruiter path stays focused.
 - Use balanced Sillage project columns and compact navigation at tablet widths, then a single reading column on small tablets and phones; keep responsive rules scoped so the original portfolio remains unchanged.
 - Render personal photos from CDN asset pointers in the shared bilingual About strip and desktop expertise aside; keep portrait blending in scoped CSS and text outside the image, so personal imagery stays compact and legible.
+- Render Air Force/Boeing enterprise studies at /experience/:studyId (and /servicios/experience/:studyId) from the existing case-study data, so enterprise detail stays in the Sillage style without reviving archived pages.
