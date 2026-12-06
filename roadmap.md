@@ -21,4 +21,11 @@
 - [x] Add drill-down page per project with tabs: problem, decisions, edge cases, user journey, what I built.
 - [x] Capture signed-in screens (kiosk, session bank, estimate builder, admin, stations) from the other projects' code with sample data only.
 - [x] Add fun facts (rock climbing, fishing, hosting trips to El Salvador) to the About section.
-- [ ] Tests for project rules and measured wording; verify phone/tablet/desktop.
+- [x] Tests for project rules and measured wording; verify phone/tablet/desktop.
+
+# Ready next
+- [ ] Replace the four behavior-based result titles with measured results once the owner supplies numbers (Drake, Rooted, Ernest's, Campout).
+- [ ] Align the original portfolio's Air Force title ("Aircraft Systems Specialist" in the career timeline) with the owner's account once she confirms the wording.
+- [ ] Give the Air Force and Boeing case studies Sillage-style drill-down pages (result, decisions, edge cases) like the five apps.
+- [ ] Add short screen recordings of each app's main flow to the drill-down pages.
+- [ ] Original homepage: a badge sits inside a paragraph and logs a browser warning; move it out.
