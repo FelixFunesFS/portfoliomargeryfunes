@@ -82,3 +82,8 @@
 # Inline system views and enterprise divider
 - [x] Move enterprise diagrams into a compact pipeline under "What I built".
 - [x] Add a bilingual full-bleed divider before Air Force + Boeing with desktop-only scroll scrub.
+
+# Dedicated engineering portfolio
+- [x] Add English and Spanish Software & AI pages with a persistent track switch and evidence-backed technical selection.
+- [x] Reuse shared project details, opening implementation first and preserving track across project/language navigation.
+- [x] Verify track switching, implementation and edge-case tabs, Spanish project identity, phone menu, and five viewport widths; 41 regression tests pass.

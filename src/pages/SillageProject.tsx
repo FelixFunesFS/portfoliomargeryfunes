@@ -8,7 +8,8 @@ import { useSillageMotion } from '@/components/sillage/useSillageMotion';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import SillageNavigation from '@/components/sillage/SillageNavigation';
 import { localizedProjects, translator } from '@/components/sillage/localization';
-import { portfolioHome, portfolioWork, type PortfolioLanguage } from '@/components/sillage/portfolioRoutes';
+import { portfolioHome, portfolioWork, type PortfolioTrack, type PortfolioLanguage } from '@/components/sillage/portfolioRoutes';
+import { engineeringProjectIds } from '@/components/sillage/engineeringData';
 import type { ProjectScreen } from '@/components/sillage/projectScreens';
 import '@/components/sillage/sillage.css';
 
@@ -27,13 +28,13 @@ function Screen({ screen, lead = false, language = 'en' }: { screen: ProjectScre
 }
 
 /** Drill-down for one project: result, real screens, then decisions, edge cases, journey, and what was built. */
-export default function SillageProject({ language = 'en' }: { language?: PortfolioLanguage }) {
+export default function SillageProject({ language = 'en', track = 'ux' }: { language?: PortfolioLanguage; track?: PortfolioTrack }) {
   const t = translator(language);
-  const selectedProjects = localizedProjects(language);
+  const selectedProjects = localizedProjects(language).filter(project => track === 'ux' || engineeringProjectIds.some(id => id === project.id));
   const { projectId } = useParams();
   const rootRef = useRef<HTMLDivElement>(null);
   const [motionPaused, setMotionPaused] = useState(false);
-  useSillageMotion(rootRef, motionPaused, `${language}-${projectId}`);
+  useSillageMotion(rootRef, motionPaused, `${language}-${track}-${projectId}`);
   const index = selectedProjects.findIndex((item) => item.id === projectId);
   const project = selectedProjects[index];
   useEffect(() => {
@@ -44,8 +45,8 @@ export default function SillageProject({ language = 'en' }: { language?: Portfol
     document.title = `${project.resultTitle} | ${project.title} | Margery Funes`;
     window.scrollTo(0, 0);
     return () => { document.title = oldTitle; document.documentElement.lang = oldLanguage; };
-  }, [projectId, language]);
-  if (!project) return <Navigate to={portfolioHome(language)} replace />;
+  }, [projectId, language, track]);
+  if (!project) return <Navigate to={portfolioHome(language, track)} replace />;
 
   const total = selectedProjects.length;
   const previous = selectedProjects[(index - 1 + total) % total];
@@ -56,11 +57,11 @@ export default function SillageProject({ language = 'en' }: { language?: Portfol
   return (
     <div lang={language} className="sillage-preview sil-detail" id="sil-top" ref={rootRef}>
       <a className="sil-skip" href="#sil-main">{t('Skip to content')}</a>
-      <SillageNavigation subpage language={language} projectId={projectId} />
+      <SillageNavigation subpage language={language} projectId={projectId} track={track} />
       <main id="sil-main">
         <header className="sil-detail-head">
           <div className="sil-detail-crumbs sil-label">
-            <Link to={{ pathname: portfolioHome(language), hash: '#sil-work' }} className="sil-inline"><ArrowLeft aria-hidden="true" size={16} />{t(' All work')}</Link>
+            <Link to={{ pathname: portfolioHome(language, track), hash: '#sil-work' }} className="sil-inline"><ArrowLeft aria-hidden="true" size={16} />{t(' All work')}</Link>
             <span>{number(index)} / {project.title} / {project.context}</span>
             <Button variant="ghost" size="icon" className="sil-control sil-motion-toggle" aria-label={motionPaused ? t('Resume animations') : t('Pause animations')} title={motionPaused ? t('Resume animations') : t('Pause animations')} aria-pressed={motionPaused} onClick={() => setMotionPaused((value) => !value)}>{motionPaused ? <Play aria-hidden="true" size={16} /> : <Pause aria-hidden="true" size={16} />}</Button>
           </div>
@@ -87,7 +88,7 @@ export default function SillageProject({ language = 'en' }: { language?: Portfol
 
         <section className="sil-detail-tabs" aria-labelledby="sil-breakdown-title">
           <h2 id="sil-breakdown-title" className="sr-only">{t('Project breakdown')}</h2>
-          <Tabs defaultValue="decisions">
+          <Tabs key={`${track}-${projectId}`} defaultValue={track === 'engineering' ? 'built' : 'decisions'}>
             <TabsList className="sil-tabs-list" aria-label={t('Project breakdown')}>
               <TabsTrigger value="decisions" className="sil-tab sil-control">{t('Decisions')}</TabsTrigger>
               <TabsTrigger value="edge-cases" className="sil-tab sil-control">{t('Edge cases')}</TabsTrigger>
@@ -137,8 +138,8 @@ export default function SillageProject({ language = 'en' }: { language?: Portfol
         <p className="sil-detail-note">{t('These details come from the app’s own code. Where I do not have a measured number, I have not made one up.')}{usesSampleData && t(' Signed-in screens are shown with sample data, so no customer details appear.')}</p>
 
         <nav className="sil-pager" aria-label={t('More projects')}>
-          <Link to={portfolioWork(language, previous.id)}><span className="sil-label"><ArrowLeft aria-hidden="true" size={16} /> {t('Previous / ')}{previous.title}</span><strong>{previous.resultTitle}</strong></Link>
-          <Link to={portfolioWork(language, next.id)}><span className="sil-label">{t('Next / ')}{next.title} <ArrowRight aria-hidden="true" size={16} /></span><strong>{next.resultTitle}</strong></Link>
+          <Link to={portfolioWork(language, previous.id, track)}><span className="sil-label"><ArrowLeft aria-hidden="true" size={16} /> {t('Previous / ')}{previous.title}</span><strong>{previous.resultTitle}</strong></Link>
+          <Link to={portfolioWork(language, next.id, track)}><span className="sil-label">{t('Next / ')}{next.title} <ArrowRight aria-hidden="true" size={16} /></span><strong>{next.resultTitle}</strong></Link>
         </nav>
       </main>
       <footer className="sil-footer sil-label"><span>© {new Date().getFullYear()} Margery Funes</span><a href="https://8b.com/templates/sillage/" target="_blank" rel="noopener noreferrer">{t('Design: 8B / Sillage')}</a></footer>

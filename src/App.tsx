@@ -4,6 +4,7 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom';
 import SillagePreview from './pages/SillagePreview';
+import SillageEngineering from './pages/SillageEngineering';
 import SillageProject from './pages/SillageProject';
 import SillageExperience from './pages/SillageExperience';
 import NotFound from './pages/NotFound';
@@ -24,6 +25,10 @@ const App = () => (
         <Routes>
           <Route path="/" element={<SillagePreview />} />
           <Route path="/servicios" element={<SillagePreview language="es" />} />
+          <Route path="/engineering" element={<SillageEngineering />} />
+          <Route path="/servicios/engineering" element={<SillageEngineering language="es" />} />
+          <Route path="/engineering/work/:projectId" element={<SillageProject track="engineering" />} />
+          <Route path="/servicios/engineering/work/:projectId" element={<SillageProject track="engineering" language="es" />} />
           <Route path="/work/:projectId" element={<SillageProject />} />
           <Route path="/servicios/work/:projectId" element={<SillageProject language="es" />} />
           <Route path="/experience/:studyId" element={<SillageExperience />} />

@@ -1,0 +1,25 @@
+import type { PortfolioLanguage } from './portfolioRoutes';
+
+/** Curated from PROJECT_EVIDENCE.md; the underlying project records stay shared. */
+export const engineeringProjectIds = ['soul-trains', 'campout', 'ernest', 'drake'] as const;
+export const engineeringCopy = (language: PortfolioLanguage) => language === 'es' ? {
+  title: 'Desarrollo de software y AI aplicada',
+  intro: 'Construyo aplicaciones que conectan reservas, presupuestos, pagos y operaciones. Me concentro en las reglas, los datos y lo que pasa cuando algo falla.',
+  work: 'Sistemas en uso.', workIntro: 'Cuatro proyectos: recuperación sin conexión, reservas concurrentes, cálculos compartidos y coordinación de pagos.',
+  inspect: 'Ver implementación', recovery: 'Casos límite', sample: 'Pantalla con datos de ejemplo.',
+  expertise: 'Del código al trabajo diario.', expertiseIntro: 'Conecto la interfaz con las reglas del negocio y los servicios que necesita. Puedo llevar una implementación o contribuir dentro de un equipo.',
+  ai: 'AI aplicada y automatización.', aiIntro: 'Uso scripts cuando una regla clara resuelve la tarea. Cuando la AI ayuda, mantengo el resultado revisable y compruebo lo que produce.',
+  aiNote: 'Estos proyectos muestran automatización basada en reglas. La integración de AI es una capacidad que ofrezco, no un resultado que atribuyo a estas aplicaciones.',
+  foundation: 'Donde aprendí a automatizar.', foundationIntro: 'En la Fuerza Aérea y Boeing, aprendí las reglas detrás de los registros y las tareas repetitivas antes de automatizarlas.',
+  contact: 'Hablemos del próximo sistema.', github: 'GitHub', more: 'Ver experiencia',
+} : {
+  title: 'Software & applied AI engineering',
+  intro: 'I build applications that connect booking, quoting, payments, and operations. I focus on the rules, the data, and what happens when something fails.',
+  work: 'Systems in use.', workIntro: 'Four projects: offline recovery, concurrent booking, shared calculations, and payment coordination.',
+  inspect: 'Explore the implementation', recovery: 'Edge cases', sample: 'Screen shown with sample data.',
+  expertise: 'From code to daily work.', expertiseIntro: 'I connect the interface to the business rules and services behind it. I can own an implementation or contribute within a team.',
+  ai: 'Applied AI & automation.', aiIntro: 'I use scripting when a clear rule solves the task. Where AI helps, I keep outputs reviewable and check the result.',
+  aiNote: 'The projects here demonstrate rule-based automation. AI integration is a capability I offer, not a result I attribute to these apps.',
+  foundation: 'Where I learned to automate.', foundationIntro: 'In the Air Force and at Boeing, I learned the rules behind records and repeated tasks before automating them.',
+  contact: 'Let’s talk about the next system.', github: 'GitHub', more: 'Explore experience',
+};

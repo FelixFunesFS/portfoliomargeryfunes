@@ -17,3 +17,11 @@ describe('one public portfolio with two language editions', () => {
     expect(localizedProjects('es').map(identity)).toEqual(localizedProjects('en').map(identity));
   });
 });
+describe('dedicated software and AI portfolio', () => {
+  test('technical resumes have a direct English address', () => expect(portfolioHome('en', 'engineering')).toBe('/engineering'));
+  test('Spanish language switching stays in the engineering track', () => expect(portfolioHome('es', 'engineering')).toBe('/servicios/engineering'));
+  test('technical project links preserve language and project identity', () => {
+    expect(portfolioWork('en', 'soul-trains', 'engineering')).toBe('/engineering/work/soul-trains');
+    expect(portfolioWork('es', 'soul-trains', 'engineering')).toBe('/servicios/engineering/work/soul-trains');
+  });
+});

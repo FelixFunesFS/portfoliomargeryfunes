@@ -452,3 +452,46 @@ html:has(.sillage-preview[data-sil-scroll='smooth']) { scroll-behavior: auto; }
 .sillage-preview .sil-divider-line { margin: 0; font-family: 'Mozilla Headline', sans-serif; font-weight: 300; text-transform: uppercase; line-height: 1; font-size: clamp(26px, 6.2vw, 96px); white-space: nowrap; }
 .sillage-preview .sil-divider-line + .sil-divider-line { margin-top: .2em; opacity: .55; }
 @media (max-width: 700px) { .sillage-preview .sil-divider-line { white-space: normal; } }
+/* Two direct-link portfolio tracks share evidence, not homepage density. */
+.sillage-preview .sil-nav-bar { gap: 24px; }
+.sillage-preview .sil-desktop-nav { gap: 20px; }
+.sillage-preview .sil-track-switch { display: flex; margin-left: auto; flex-shrink: 0; border: 1px solid hsl(var(--sil-rule)); }
+.sillage-preview .sil-track-link { font-size: 12px; min-height: 44px; padding: 8px 12px; text-transform: uppercase; }
+.sillage-preview .sil-track-link[aria-current='page'] { background: hsl(var(--sil-ink)); color: hsl(var(--sil-paper)); }
+.sillage-preview .sil-language { margin-left: 0; }
+.sillage-preview.sil-menu-panel .sil-track-switch { margin: 0; width: fit-content; }
+.sillage-preview .sil-software-head { padding: 40px var(--sil-gutter) 32px; }
+.sillage-preview .sil-software-head h1 { font-family: 'Sillage Mozilla', Arial, sans-serif; font-size: 76px; font-weight: 300; line-height: 1; text-transform: uppercase; max-width: 1080px; margin-block: 24px 32px; }
+.sillage-preview .sil-software-intro { display: flex; align-items: end; justify-content: space-between; gap: 24px; }
+.sillage-preview .sil-software-intro > p { max-width: 690px; font-size: 22px; line-height: 1.4; }
+.sillage-preview .sil-software-media img { width: 100%; height: 340px; object-fit: cover; object-position: top; }
+.sillage-preview .sil-software-media figcaption { padding: 12px var(--sil-gutter); border-bottom: 1px solid hsl(var(--sil-rule)); }
+.sillage-preview .sil-software-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 32px; margin-top: 40px; }
+.sillage-preview .sil-software-project { min-width: 0; display: flex; flex-direction: column; }
+.sillage-preview .sil-software-project h3 { font-size: 25px; min-height: 3.5em; }
+.sillage-preview .sil-software-project .sil-project-problem { margin-top: 20px; }
+.sillage-preview .sil-software-mechanisms { padding: 16px 0 16px 20px; margin: 16px 0 0; border-block: 1px solid hsl(var(--sil-rule)); color: hsl(var(--sil-secondary)); font-size: 16px; }
+.sillage-preview .sil-software-mechanisms li + li { margin-top: 10px; }
+.sillage-preview .sil-software-project > .sil-project-actions { margin-top: auto; padding-top: 16px; }
+.sillage-preview .sil-software-services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-top: 40px; }
+.sillage-preview .sil-software-services .sil-service { border-bottom: 0; }
+.sillage-preview .sil-software-ai { border-bottom: 1px solid hsl(var(--sil-rule)); }
+@media (max-width: 1100px) {
+  .sillage-preview .sil-software-head h1 { font-size: 60px; }
+  .sillage-preview .sil-software-intro { align-items: start; flex-direction: column; }
+}
+@media (max-width: 700px) {
+  .sillage-preview .sil-nav-bar { gap: 8px; padding-inline: 12px; }
+  .sillage-preview .sil-track-link { font-size: 10px; padding-inline: 8px; }
+  .sillage-preview .sil-language { font-size: 11px; }
+  .sillage-preview .sil-menu-toggle { width: 36px; }
+  .sillage-preview .sil-software-head h1 { font-size: 40px; }
+  .sillage-preview .sil-software-intro > p { font-size: 18px; }
+  .sillage-preview .sil-software-media img { height: 240px; object-fit: contain; }
+  .sillage-preview .sil-software-grid, .sillage-preview .sil-software-services { grid-template-columns: minmax(0, 1fr); }
+  .sillage-preview .sil-software-project h3 { min-height: 0; font-size: 23px; }
+  .sillage-preview .sil-software-project > .sil-project-actions { margin-top: 0; }
+}
+@media (max-width: 360px) {
+  .sillage-preview .sil-nav-bar > .sil-track-switch { display: none; }
+}
