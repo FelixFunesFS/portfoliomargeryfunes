@@ -70,3 +70,7 @@
 - [x] Add evidence-based visuals for the three separate Air Force/Boeing workflows without new claims or internal data.
 - [x] Verify bilingual labels, keyboard access, and phone/tablet/desktop layouts.
 - [x] List the remaining motion and typography refinements not included in this pass.
+
+# Enterprise presentation consolidation
+- [x] Remove the duplicate homepage workflow switcher in both languages, preserving enterprise summaries, outcomes, and arrows.
+- [x] Verify that all three enterprise links open their matching diagrams on desktop and phones in both languages; 13 targeted tests pass.
