@@ -30,7 +30,8 @@
 .sillage-preview .sil-desktop-nav { display: flex; gap: 32px; }
 .sillage-preview .sil-desktop-nav a { display: inline-flex; align-items: center; min-height: 44px; }
 .sillage-preview .sil-original { margin-left: auto; display: flex; align-items: center; gap: 8px; min-height: 44px; }
-.sillage-preview .sil-menu-toggle { display: none; margin-left: auto; width: 48px; }
+.sillage-preview .sil-language { margin-left: auto; display: inline-flex; align-items: center; min-height: 44px; }
+.sillage-preview .sil-menu-toggle { display: none; margin-left: 0; width: 48px; }
 .sillage-preview.sil-menu-overlay { position: fixed; inset: 0; z-index: 60; }
 .sillage-preview.sil-menu-panel { position: fixed; inset: 0; z-index: 61; padding: 20px 24px; display: flex; flex-direction: column; gap: 24px; overflow-y: auto; }
 .sillage-preview .sil-menu-head { display: flex; align-items: center; justify-content: space-between; }
@@ -61,7 +62,7 @@
 .sillage-preview .sil-hero-info { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 10px var(--sil-gutter); border-top: 1px solid hsl(var(--sil-rule)); }
 .sillage-preview .sil-hero-media { position: relative; margin-inline: var(--sil-gutter); }
 .sillage-preview .sil-hero-window { overflow: hidden; }
-.sillage-preview .sil-hero-actions { display: flex; align-items: center; gap: 12px; }
+.sillage-preview .sil-hero-actions { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .sillage-preview .sil-motion-toggle { width: 44px; min-height: 44px; flex-shrink: 0; }
 .sillage-preview .sil-hero-media img { width: 100%; height: auto; max-height: max(200px, calc(100svh - 390px)); object-fit: contain; }
 .sillage-preview .sil-hero-media figcaption { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid hsl(var(--sil-rule)); }
@@ -368,6 +369,11 @@ html:has(.sillage-preview[data-sil-scroll='smooth']) { scroll-behavior: auto; }
 }
 /* Small tablets need reading width, not compressed desktop columns. */
 @media (max-width: 700px) {
+  .sillage-preview .sil-name { padding-block: 12px 24px; }
+  .sillage-preview .sil-wordmark { font-size: 28px; line-height: 1.25; }
+  .sillage-preview .sil-ink { -webkit-text-stroke: 0; }
+  .sillage-preview .sil-ink::before, .sillage-preview .sil-ink::after { display: none; }
+  .sillage-preview .sil-hero-actions { width: 100%; }
   .sillage-preview .sil-project-grid { grid-template-columns: minmax(0, 1fr); }
   .sillage-preview .sil-project:nth-child(n) { grid-column: 1; }
   .sillage-preview .sil-section-head, .sillage-preview .sil-intro-copy { grid-template-columns: minmax(0, 1fr); gap: 28px; }

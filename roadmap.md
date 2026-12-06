@@ -13,7 +13,13 @@
 - [x] Verify motion and controls at desktop, tablet, and phone sizes; save without publishing.
 
 # Homepage switch
-- [x] Keep the original design as the homepage; add a visible button that opens the Sillage design.
+- [x] Original comparison switch (superseded by the Sillage homepage promotion below).
+
+# Sillage homepage and Spanish edition
+- [x] Make Sillage the homepage and hide legacy pages without deleting their source.
+- [x] Keep Sillage project breakdowns under /work; remove links to legacy pages and the capabilities deck.
+- [x] Add GitHub and an equivalent Spanish edition at /servicios with language switching.
+- [x] Correct the clipped mobile name and verify English/Spanish navigation and responsive layouts.
 
 # Sillage senior rebuild
 - [x] Lead with niche and "what I do"; correct Air Force/Boeing role to C-17 maintenance planning and documentation; measured wording.
@@ -28,7 +34,7 @@
 - [x] Keep the original portfolio's Air Force title unchanged, as the owner requested.
 - [ ] Give the Air Force and Boeing case studies Sillage-style drill-down pages (result, decisions, edge cases) like the five apps.
 - [ ] Add short screen recordings of each app's main flow to the drill-down pages.
-- [ ] Original homepage: a badge sits inside a paragraph and logs a browser warning; move it out.
+- [ ] Archived original homepage badge warning: deferred while the original page is hidden.
 
 # Official Sillage GSAP motion
 - [x] Install the original template animation libraries without overwriting the existing portfolio.

@@ -14,7 +14,7 @@ export function useSillageMotion(rootRef: RefObject<HTMLDivElement>, paused: boo
     const root = rootRef.current;
     if (!root) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const touch = window.matchMedia('(hover: none), (pointer: coarse)');
+    const touch = window.matchMedia('(hover: none), (pointer: coarse), (max-width: 1100px)');
     let stop = () => {};
     const configure = () => {
       stop();

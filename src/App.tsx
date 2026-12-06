@@ -1,44 +1,37 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import Home from "./pages/Home";
-import CaseStudies from "./pages/CaseStudies";
-import Insights from "./pages/Insights";
-import DeveloperPortfolio from "./pages/DeveloperPortfolio";
-import SoulTrainsCaseStudy from "./pages/SoulTrainsCaseStudy";
-import CapabilitiesDeck from "./pages/CapabilitiesDeck";
-import Servicios from "./pages/Servicios";
-import SillagePreview from "./pages/SillagePreview";
-import SillageProject from "./pages/SillageProject";
-import NotFound from "./pages/NotFound";
+import { Toaster } from '@/components/ui/toaster';
+import { Toaster as Sonner } from '@/components/ui/sonner';
+import { TooltipProvider } from '@/components/ui/tooltip';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { BrowserRouter, Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom';
+import SillagePreview from './pages/SillagePreview';
+import SillageProject from './pages/SillageProject';
+import NotFound from './pages/NotFound';
+import { archivedRoutes, portfolioWork } from './components/sillage/portfolioRoutes';
 
 const queryClient = new QueryClient();
-
+/** Old bookmarked URLs remain useful without exposing the archived portfolio. */
+function PreviewRedirect() {
+  const { hash } = useLocation();
+  const { projectId } = useParams();
+  return <Navigate to={projectId ? portfolioWork('en', projectId) : { pathname: '/', hash }} replace />;
+}
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
-      <Toaster />
-      <Sonner />
+      <Toaster /><Sonner />
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/classic" element={<Navigate to="/" replace />} />
-          <Route path="/case-studies" element={<CaseStudies />} />
-          <Route path="/case-studies/soul-trains-eatery" element={<SoulTrainsCaseStudy />} />
-          <Route path="/insights" element={<Insights />} />
-          <Route path="/developer" element={<DeveloperPortfolio />} />
-          <Route path="/capabilities" element={<CapabilitiesDeck />} />
-          <Route path="/servicios" element={<Servicios />} />
-          <Route path="/sillage-preview" element={<SillagePreview />} />
-          <Route path="/sillage-preview/work/:projectId" element={<SillageProject />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+          <Route path="/" element={<SillagePreview />} />
+          <Route path="/servicios" element={<SillagePreview language="es" />} />
+          <Route path="/work/:projectId" element={<SillageProject />} />
+          <Route path="/servicios/work/:projectId" element={<SillageProject language="es" />} />
+          {archivedRoutes.map(path => <Route key={path} path={path} element={<Navigate to="/" replace />} />)}
+          <Route path="/sillage-preview" element={<PreviewRedirect />} />
+          <Route path="/sillage-preview/work/:projectId" element={<PreviewRedirect />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
 );
-
 export default App;
