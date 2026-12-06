@@ -1,5 +1,5 @@
 # Project architecture
-- Serve Sillage at / with project details at /work/:projectId; redirect archived portfolio URLs to / while retaining their source, so the public portfolio has one presentation without destructive deletion.
+- Serve Sillage at / with project details at /work/:projectId; redirect retired portfolio URLs to / (their source has been removed), so old bookmarks still land on the one public presentation.
 - Render /servicios and /servicios/work/:projectId through the same Sillage layouts with authored Spanish copy and shared evidence/screens; preserve project identity when switching languages so the two editions stay equivalent.
 - Source preview project titles and roles from existing case-study data; use only real project screenshots for project imagery, so summaries remain traceable to portfolio evidence.
 - Use Radix dialogs for preview mobile navigation and the shared Button component for controls, so focus management and keyboard behavior remain consistent.
