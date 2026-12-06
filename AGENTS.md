@@ -1,5 +1,5 @@
 # Project architecture
-- The Sillage design serves `/` (also `/sillage-preview`) and the original portfolio lives at `/classic`; keep each design's styles root-scoped so neither changes the other.
+- Keep alternate portfolio designs on dedicated routes with root-scoped styles and tokens, linked from the original homepage by a visible switch, so comparisons do not change the original portfolio.
 - Source preview project titles and roles from existing case-study data; use only real project screenshots for project imagery, so summaries remain traceable to portfolio evidence.
 - Use Radix dialogs for preview mobile navigation and the shared Button component for controls, so focus management and keyboard behavior remain consistent.
 - Keep Sillage source attribution and MIT notice alongside adapted components; serve downloaded fonts through asset pointers with their OFL notices.

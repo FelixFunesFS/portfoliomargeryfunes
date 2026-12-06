@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import ResearchMethodologyAndProcess from '@/components/ResearchMethodologyAndProcess';
 import ResearchHero from '@/components/ResearchHero';
@@ -311,6 +311,9 @@ const Home = () => {
   return <div className="min-h-screen bg-background">
       {/* Scroll Progress Indicator */}
       <ScrollProgressIndicator />
+      <Button asChild size="lg" className="fixed bottom-6 right-6 z-50 min-h-11 rounded-full shadow-lg">
+        <Link to="/sillage-preview">View Sillage design <ArrowRight aria-hidden="true" className="ml-1 h-4 w-4" /></Link>
+      </Button>
       
       {/* Research Hero Section */}
       <ResearchHero />
