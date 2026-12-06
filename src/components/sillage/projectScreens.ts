@@ -1,27 +1,40 @@
+import soulAdmin from '@/assets/sillage-screen-soul-admin.webp.asset.json';
 import soulQuote from '@/assets/sillage-screen-soul-quote.webp.asset.json';
+import drakeKiosk from '@/assets/sillage-screen-drake-kiosk.webp.asset.json';
 import drakeSchedule from '@/assets/sillage-screen-drake-schedule.webp.asset.json';
-import rooted from '@/assets/sillage-rooted.webp.asset.json';
-import ernest from '@/assets/sillage-ernest.webp.asset.json';
-import campout from '@/assets/sillage-campout.webp.asset.json';
+import rootedPortal from '@/assets/sillage-screen-rooted-portal.webp.asset.json';
+import ernestEstimate from '@/assets/sillage-screen-ernest-estimate.webp.asset.json';
+import ernestSignIn from '@/assets/sillage-ernest.webp.asset.json';
+import campoutEquipment from '@/assets/sillage-screen-campout-equipment.webp.asset.json';
+import campoutStations from '@/assets/sillage-screen-campout-stations.webp.asset.json';
+import campoutCheckIn from '@/assets/sillage-campout.webp.asset.json';
 
-/** A real screen from the app. `sampleData` marks private screens rendered with made-up records. */
+/**
+ * A real screen from the app. `sampleData` marks signed-in screens rendered from the app's own code
+ * with made-up records, so no customer details appear. Capture notes: ./PROJECT_EVIDENCE.md.
+ */
 export interface ProjectScreen { src: string; alt: string; caption: string; sampleData?: boolean }
 
 // The first screen of each project is the one shown on its card.
 export const projectScreens: Record<string, ProjectScreen[]> = {
   'soul-trains': [
+    { src: soulAdmin.url, alt: 'Soul Train’s Eatery admin dashboard listing new quote submissions and upcoming events with status, payment state, invoice number, and total', caption: 'The owner’s dashboard: new requests on top, then each event with its approval status and payment status side by side.', sampleData: true },
     { src: soulQuote.url, alt: 'Step one of six in the Soul Train’s Eatery event quote form, asking for name, email, and phone', caption: 'The six-step quote form customers fill out.' },
   ],
   drake: [
+    { src: drakeKiosk.url, alt: 'Drake Fitness front-desk check-in tablet showing today’s classes with member names to tap', caption: 'The front-desk tablet. Classes and names only, with no billing or health details.', sampleData: true },
     { src: drakeSchedule.url, alt: 'Drake Fitness weekly class schedule with in-studio and Zoom classes that members tap to book', caption: 'The weekly schedule members book from.' },
   ],
   rooted: [
-    { src: rooted.url, alt: 'Rooted in the South Wellness website with the first-visit booking entry point', caption: 'Where a client books a first visit.' },
+    { src: rootedPortal.url, alt: 'Rooted in the South member portal showing five sessions available, three carried over, two booked, and the upcoming visits', caption: 'The member portal: sessions available, what carried over, and what is booked.', sampleData: true },
   ],
   ernest: [
-    { src: ernest.url, alt: 'ContractorPro sign-in screen with an English and Spanish language switch', caption: 'Sign-in, in English or Spanish.' },
+    { src: ernestEstimate.url, alt: 'ContractorPro estimate in labor-only mode, with materials listed for reference and left out of the total', caption: 'An estimate billed labor only. Materials are listed for reference and left out of the total.', sampleData: true },
+    { src: ernestSignIn.url, alt: 'ContractorPro sign-in screen with an English and Spanish language switch', caption: 'Sign-in, in English or Spanish.' },
   ],
   campout: [
-    { src: campout.url, alt: 'Melanated Campout check-in screen on a phone, with registration lookup', caption: 'Attendee check-in on a phone.' },
+    { src: campoutEquipment.url, alt: 'Melanated Campout staff equipment hub showing golf carts and walkie talkies currently out, totals for the day, and who has each item', caption: 'The equipment hub: what is out, who has it, and for how long.', sampleData: true },
+    { src: campoutStations.url, alt: 'Station picker with a tile for meals, drinks, headphones, golf carts, walkie talkies, fanny packs, T-shirts, the main gate, and wristband lookup', caption: 'Staff pick their station, and each one opens its own scan screen.' },
+    { src: campoutCheckIn.url, alt: 'Melanated Campout check-in screen on a phone, with registration lookup', caption: 'Attendee check-in on a phone.' },
   ],
 };
