@@ -272,3 +272,25 @@ body {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
 }
+
+/* Isolated Sillage preview palette; never changes the original portfolio. */
+.sillage-preview {
+  --sil-paper: 0 0% 100%;
+  --sil-ink: 0 0% 4.31%;
+  --sil-secondary: 0 0% 40.39%;
+  --sil-rule: 0 0% 81.18%;
+  --sil-inverse-rule: 0 0% 18.43%;
+  --sil-inverse-secondary: 0 0% 68%;
+  --background: var(--sil-paper);
+  --foreground: var(--sil-ink);
+  --primary: var(--sil-ink);
+  --primary-foreground: var(--sil-paper);
+  --accent: var(--sil-ink);
+  --accent-foreground: var(--sil-paper);
+  --border: var(--sil-rule);
+  --input: var(--sil-ink);
+  --ring: var(--sil-ink);
+  --sil-ease: cubic-bezier(.2, .8, .2, 1);
+  --sil-rise-ease: cubic-bezier(.2, .75, .15, 1);
+  --sil-settle-ease: cubic-bezier(.2, .7, .1, 1);
+}
