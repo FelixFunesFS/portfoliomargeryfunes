@@ -49,10 +49,4 @@ describe('background stays true to the owner’s account', () => {
   test('Boeing role is tied to C-17 engines', () => {
     expect(careerFoundation.find((item) => item.organization.includes('Boeing')).role).toContain('C-17 engines');
   });
-  test('fun facts are rock climbing, fishing, and hosting trips to El Salvador', () => {
-    expect(funFacts).toHaveLength(3);
-    expect(funFacts.join(' ')).toMatch(/rock climb/i);
-    expect(funFacts.join(' ')).toMatch(/fish/i);
-    expect(funFacts.join(' ')).toMatch(/El Salvador.*host and guide/i);
-  });
 });

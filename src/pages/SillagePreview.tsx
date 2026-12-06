@@ -10,6 +10,9 @@ import { useSillageMotion } from '@/components/sillage/useSillageMotion';
 import { approach, careerFoundation, contactEmail, contactLinkedIn, disciplines, education, enterpriseProjects, funFacts, selectedCredentials, services, type Discipline } from '@/components/sillage/previewData';
 import { localizedProjects, translator, translateData } from '@/components/sillage/localization';
 import { portfolioHome, portfolioWork, type PortfolioLanguage } from '@/components/sillage/portfolioRoutes';
+import familyPhoto from '@/assets/margery-daughters-macaws.jpg.asset.json';
+import fishingPhoto from '@/assets/margery-catch-fish.jpg.asset.json';
+import craterPhoto from '@/assets/crater-rim-peace.jpg.asset.json';
 import '@/components/sillage/sillage.css';
 
 function Wordmark() {
@@ -110,6 +113,11 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
             <p>{t('In the Air Force, everyone had a critical job, and the administrative work had to be accurate and on time, especially in wartime. Aircraft broke, crews ran up against crew rest, and several organizations planned around our data, so one change set off a chain of others. Mistakes were going to happen at that pace. Automation and better tools reduced them and built trust in the systems we used.')}</p>
             <p>{t('I bring that to small-business software now. I learn how the work really gets done, find where the errors come from, and build the tool around that.')}</p>
             <div className="sil-about-links"><Link to={portfolioHome(language === 'es' ? 'en' : 'es')} className="sil-text-link" lang={language === 'es' ? 'en' : 'es'}>{language === 'es' ? 'View in English' : 'Servicios en español'} <ArrowUpRight aria-hidden="true" size={18} /></Link></div>
+          </div>
+          <div className="sil-about-photos" role="region" aria-label={t('Life off the clock')} tabIndex={0}>
+            <figure><img src={familyPhoto.url} width={768} height={1024} loading="lazy" decoding="async" alt={t('Margery with her twin daughters and colorful macaws.')} /><figcaption className="sil-label">{t('My twin daughters & me')}</figcaption></figure>
+            <figure><img src={fishingPhoto.url} width={768} height={1366} loading="lazy" decoding="async" alt={t('Margery holding her catch on a fishing boat.')} /><figcaption className="sil-label">{t('Out fishing')}</figcaption></figure>
+            <figure><img src={craterPhoto.url} width={768} height={1025} loading="lazy" decoding="async" alt={t('Two travelers overlooking a volcanic crater, raising peace signs.')} /><figcaption className="sil-label">{t('A moment outdoors')}</figcaption></figure>
           </div>
         </section>
 

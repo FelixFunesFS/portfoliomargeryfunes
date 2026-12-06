@@ -52,3 +52,7 @@
 - [x] Keep the existing UX research + design + engineering wording unchanged.
 - [x] Balance tablet grids, simplify narrow-screen reading layouts, and preserve touch-friendly controls.
 - [x] Verify all five project pages, filters, navigation, motion, and layouts from 320px to wide desktop.
+
+# About personal photos
+- [x] Replace the first personal fact with motherhood and add all three uploaded photos in both languages.
+- [x] Verify photo loading and compact phone/tablet/desktop presentation.

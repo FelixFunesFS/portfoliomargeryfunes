@@ -8,7 +8,7 @@ export const careerFoundation = [
 ];
 /** Supplied by the owner; do not add details she has not given. */
 export const funFacts = [
-  'I rock climb.',
+  'I’m a mother of twin daughters.',
   'I fish.',
   'I take people to El Salvador, my mamá and papá’s land, as their host and guide.',
 ];
