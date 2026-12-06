@@ -37,15 +37,29 @@
 .sillage-preview .sil-hero { padding-top: 20px; }
 .sillage-preview .sil-name { padding: 4px var(--sil-gutter) 28px; container-type: inline-size; }
 .sillage-preview .sil-wordmark { display: flex; justify-content: space-between; font-family: 'Sillage Mozilla', Arial, sans-serif; font-weight: 300; font-stretch: 125%; font-size: 10cqi; line-height: .9; }
-.sillage-preview .sil-glyph { position: relative; --sil-cut: 44%; }
+.sillage-preview .sil-glyph { position: relative; isolation: isolate; --sil-cut: 44%; --sil-letter-i: 0; --sil-letter-x: -1; }
+.sillage-preview .sil-glyph:nth-child(2) { --sil-letter-i: 1; --sil-letter-x: -.8; }
+.sillage-preview .sil-glyph:nth-child(3) { --sil-letter-i: 2; --sil-letter-x: -.6; }
+.sillage-preview .sil-glyph:nth-child(4) { --sil-letter-i: 3; --sil-letter-x: -.4; }
+.sillage-preview .sil-glyph:nth-child(5) { --sil-letter-i: 4; --sil-letter-x: -.2; }
+.sillage-preview .sil-glyph:nth-child(6) { --sil-letter-i: 5; --sil-letter-x: -.1; }
+.sillage-preview .sil-glyph:nth-child(7) { --sil-letter-i: 6; --sil-letter-x: .1; }
+.sillage-preview .sil-glyph:nth-child(8) { --sil-letter-i: 7; --sil-letter-x: .2; }
+.sillage-preview .sil-glyph:nth-child(9) { --sil-letter-i: 8; --sil-letter-x: .4; }
+.sillage-preview .sil-glyph:nth-child(10) { --sil-letter-i: 9; --sil-letter-x: .6; }
+.sillage-preview .sil-glyph:nth-child(11) { --sil-letter-i: 10; --sil-letter-x: .8; }
+.sillage-preview .sil-glyph:nth-child(12) { --sil-letter-i: 11; --sil-letter-x: 1; }
 .sillage-preview .sil-glyph:nth-child(4n+1) { --sil-cut: 38%; }
 .sillage-preview .sil-glyph:nth-child(4n+2) { --sil-cut: 58%; }
-.sillage-preview .sil-ink { position: relative; display: block; -webkit-text-stroke: .02em hsl(var(--sil-paper)); paint-order: stroke fill; }
+.sillage-preview .sil-ink { position: relative; z-index: 0; display: block; -webkit-text-stroke: .02em hsl(var(--sil-paper)); paint-order: stroke fill; }
 .sillage-preview .sil-ink::before { content: attr(data-glyph); position: absolute; left: 0; top: 0; z-index: -1; color: hsl(var(--sil-ink)); -webkit-text-stroke: 0; translate: -.05em .045em; }
 .sillage-preview .sil-ink::after { content: ''; position: absolute; left: -.04em; right: -.04em; top: var(--sil-cut); height: .045em; background: hsl(var(--sil-paper)); }
 .sillage-preview .sil-space { flex-basis: 3%; }
 .sillage-preview .sil-hero-info { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 10px var(--sil-gutter); border-top: 1px solid hsl(var(--sil-rule)); }
 .sillage-preview .sil-hero-media { position: relative; margin-inline: var(--sil-gutter); }
+.sillage-preview .sil-hero-window { overflow: hidden; }
+.sillage-preview .sil-hero-actions { display: flex; align-items: center; gap: 12px; }
+.sillage-preview .sil-motion-toggle { width: 44px; min-height: 44px; flex-shrink: 0; }
 .sillage-preview .sil-hero-media img { width: 100%; height: auto; max-height: max(200px, calc(100svh - 390px)); object-fit: contain; }
 .sillage-preview .sil-hero-media figcaption { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid hsl(var(--sil-rule)); }
 .sillage-preview .sil-hero-media figcaption a { min-width: 44px; min-height: 44px; display: grid; place-items: center; }
@@ -119,13 +133,53 @@
   .sillage-preview .sil-cta:hover::before { translate: -6px 6px; }
   .sillage-preview .sil-text-link:hover { text-decoration-thickness: 2px; }
 }
+/* Original Sillage durations and curves; observer-driven instead of Chrome-only timelines. */
+.sillage-preview { --sil-scroll: 0; --sil-cut-ease: cubic-bezier(.87, 0, .13, 1); --sil-image-ease: cubic-bezier(.16, 1, .3, 1); --sil-rule-ease: cubic-bezier(.76, 0, .24, 1); --sil-power-out: cubic-bezier(.16, 1, .3, 1); }
+@supports (animation-timing-function: linear(0, 1)) {
+  .sillage-preview { --sil-power-out: linear(0, .0963, .1855, .2679, .3439, .4138, .478, .5367, .5904, .6392, .6836, .7237, .7599, .7924, .8215, .8474, .8704, .8907, .9085, .924, .9375, .9491, .959, .9674, .9744, .9802, .985, .9888, .9919, .9943, .9961, .9974, .9984, .9991, .9995, .9998, .9999, 1, 1, 1, 1); }
+}
+.sillage-preview .sil-project-plate { position: relative; isolation: isolate; }
+.sillage-preview .sil-project-plate::before, .sillage-preview .sil-project-plate::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; border: 1px solid hsl(var(--sil-ink)); opacity: 0; }
+.sillage-preview .sil-project-plate::after { border-color: hsl(var(--sil-rule)); }
 @media (prefers-reduced-motion: no-preference) {
-  .sillage-preview .sil-ink { animation: sil-hero-rise .8s var(--sil-rise-ease) backwards; }
-  .sillage-preview .sil-hero-media { animation: sil-hero-settle 1.1s var(--sil-settle-ease) backwards; }
-  .sillage-preview .sil-hero-info { animation: sil-hero-info .7s .25s var(--sil-settle-ease) backwards; }
+  .sillage-preview[data-sil-motion] .sil-name { overflow: clip; }
+  .sillage-preview[data-sil-motion] .sil-glyph { translate: calc(var(--sil-scroll) * var(--sil-scroll) * var(--sil-letter-x) * 70px) calc(var(--sil-scroll) * 28px); }
+  .sillage-preview[data-sil-motion] .sil-ink { animation: sil-hero-rise .8s var(--sil-rise-ease) backwards; animation-delay: calc(var(--sil-letter-i) * 50ms); }
+  .sillage-preview[data-sil-motion] .sil-ink::before { animation: sil-hero-sway 4.6s ease-in-out infinite alternate; animation-delay: calc(var(--sil-letter-i) * -180ms); }
+  .sillage-preview[data-sil-hero-active='false'] .sil-ink::before { animation-play-state: paused; }
+  .sillage-preview[data-sil-motion] .sil-hero-info { animation: sil-hero-info .7s .25s var(--sil-settle-ease) backwards; }
+  .sillage-preview[data-sil-motion] h2 { animation: sil-motion-rise .95s var(--sil-power-out) both paused; }
+  .sillage-preview[data-sil-motion] .sil-project-image, .sillage-preview[data-sil-motion] .sil-hero-window { animation: sil-motion-cut 1.35s var(--sil-cut-ease) both paused; }
+  .sillage-preview[data-sil-motion] .sil-project-image img, .sillage-preview[data-sil-motion] .sil-hero-window img { animation: sil-image-settle 1.7s var(--sil-image-ease) both paused; }
+  .sillage-preview[data-sil-motion] h2.sil-in, .sillage-preview[data-sil-motion] .sil-in:is(.sil-project-image, .sil-hero-window), .sillage-preview[data-sil-motion] .sil-in:is(.sil-project-image, .sil-hero-window) img { animation-play-state: running; }
+  .sillage-preview[data-sil-motion] :is(.sil-verbs, .sil-service, .sil-process li, .sil-feature, .sil-about, .sil-contact) { position: relative; border-top-color: transparent; }
+  .sillage-preview[data-sil-motion] :is(.sil-verbs, .sil-service, .sil-process li, .sil-feature, .sil-about, .sil-contact)::before { content: ''; position: absolute; top: -1px; left: 0; right: 0; height: 1px; background: hsl(var(--sil-ink)); pointer-events: none; animation: sil-rule-draw 1.1s var(--sil-rule-ease) both paused; }
+  .sillage-preview[data-sil-motion] .sil-service::before { background: hsl(var(--sil-inverse-rule)); }
+  .sillage-preview[data-sil-motion] .sil-about::before { background: hsl(var(--sil-rule)); }
+  .sillage-preview[data-sil-motion] .sil-in:is(.sil-verbs, .sil-service, .sil-process li, .sil-feature, .sil-about, .sil-contact)::before { animation-play-state: running; }
+  .sillage-preview[data-sil-motion] .sil-project-plate.sil-in::before { animation: sil-echo-one 1.25s var(--sil-power-out) both; }
+  .sillage-preview[data-sil-motion] .sil-project-plate.sil-in::after { animation: sil-echo-two 1.25s .1s var(--sil-power-out) both; }
+  .sillage-preview[data-sil-motion] .sil-project-plate { transition: translate .5s var(--sil-ease); }
+  .sillage-preview[data-sil-motion] .sil-project-link:focus-visible .sil-project-plate { translate: 6px -6px; }
+  .sillage-preview[data-sil-motion] .sil-project-link:focus-visible .sil-project-plate::before { translate: -6px 6px; opacity: 1; animation: none; }
+  .sillage-preview[data-sil-motion] .sil-project-link:focus-visible .sil-project-plate::after { translate: -12px 12px; opacity: 1; animation: none; }
+  @media (hover: hover) {
+    .sillage-preview[data-sil-motion] .sil-project-link:hover .sil-project-plate { translate: 6px -6px; }
+    .sillage-preview[data-sil-motion] .sil-project-link:hover .sil-project-plate::before { translate: -6px 6px; opacity: 1; animation: none; }
+    .sillage-preview[data-sil-motion] .sil-project-link:hover .sil-project-plate::after { translate: -12px 12px; opacity: 1; animation: none; }
+  }
+  @media (max-width: 540px) {
+    .sillage-preview[data-sil-motion] .sil-glyph { translate: calc(var(--sil-scroll) * var(--sil-scroll) * var(--sil-letter-x) * 18px) calc(var(--sil-scroll) * 8px); }
+  }
 }
 @keyframes sil-hero-rise { from { transform: translateY(.42em); clip-path: inset(0 -30% 100% -30%); } to { transform: none; clip-path: inset(-20% -30% -60% -30%); } }
-@keyframes sil-hero-settle { from { opacity: .65; } to { opacity: 1; } }
+@keyframes sil-hero-sway { from { translate: -.065em .035em; } to { translate: -.02em .06em; } }
+@keyframes sil-motion-rise { from { translate: 0 45%; clip-path: inset(0 0 100% 0); } to { translate: 0 0; clip-path: none; } }
+@keyframes sil-motion-cut { from { clip-path: inset(47% 0); } to { clip-path: inset(0); } }
+@keyframes sil-image-settle { from { scale: 1.18; } to { scale: 1; } }
+@keyframes sil-rule-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes sil-echo-one { 0% { translate: -28px 14px; opacity: 0; } 45% { opacity: 1; } 100% { translate: 0 0; opacity: 0; } }
+@keyframes sil-echo-two { 0% { translate: -56px 28px; opacity: 0; } 45% { opacity: 1; } 100% { translate: 0 0; opacity: 0; } }
 @keyframes sil-hero-info { from { transform: translateY(10px); opacity: 0; } }
 @media (max-width: 1100px) {
   .sillage-preview .sil-nav-bar { gap: 32px; }
@@ -194,4 +248,5 @@
 @media (prefers-reduced-motion: reduce) {
   html:has(.sillage-preview) { scroll-behavior: auto; }
   .sillage-preview *, .sillage-preview *::before, .sillage-preview *::after { animation: none !important; transition: none !important; }
+  .sillage-preview .sil-motion-toggle { display: none; }
 }

@@ -1,10 +1,11 @@
 // Sillage design adaptation: Copyright (c) 2026 8B (https://8b.com).
 // MIT notice is retained in src/components/sillage/LICENSE.
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import SillageNavigation from '@/components/sillage/SillageNavigation';
+import { useSillageMotion } from '@/components/sillage/useSillageMotion';
 import { approach, contactEmail, contactLinkedIn, disciplines, enterpriseProjects, selectedProjects, services, type Discipline } from '@/components/sillage/previewData';
 import '@/components/sillage/sillage.css';
 
@@ -13,6 +14,9 @@ function Wordmark() {
 }
 
 export default function SillagePreview() {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [motionPaused, setMotionPaused] = useState(false);
+  useSillageMotion(rootRef, motionPaused);
   const [filter, setFilter] = useState<Discipline>('All work');
   const featured = selectedProjects.find((project) => project.study.id === 6);
   const projects = selectedProjects.filter((project) => filter === 'All work' || project.categories.includes(filter));
@@ -24,14 +28,14 @@ export default function SillagePreview() {
   }, []);
 
   return (
-    <div className="sillage-preview" id="sil-top">
+    <div className="sillage-preview" id="sil-top" ref={rootRef}>
       <a className="sil-skip" href="#sil-main">Skip to content</a>
       <SillageNavigation />
       <main id="sil-main">
         <section className="sil-hero" aria-labelledby="sil-name">
           <h1 id="sil-name" className="sil-name"><span className="sr-only">Margery Funes — UX research, design and development</span><Wordmark /></h1>
-          <div className="sil-hero-info"><p className="sil-label">UX Research + Design + Development</p><p className="sil-label">Human needs. Working systems.</p><a href="#sil-work" className="sil-label sil-inline">Explore work <ArrowDown aria-hidden="true" size={16} /></a></div>
-          {featured && <figure className="sil-hero-media"><img src={featured.image} alt={featured.alt} fetchPriority="high" /><figcaption><span className="sil-label">Featured / Soul Train’s Eatery</span><Link to="/case-studies/soul-trains-eatery" aria-label="View Soul Train’s Eatery case study"><ArrowUpRight aria-hidden="true" size={22} /></Link></figcaption></figure>}
+          <div className="sil-hero-info"><p className="sil-label">UX Research + Design + Development</p><p className="sil-label">Human needs. Working systems.</p><div className="sil-hero-actions"><a href="#sil-work" className="sil-label sil-inline">Explore work <ArrowDown aria-hidden="true" size={16} /></a><Button variant="ghost" size="icon" className="sil-control sil-motion-toggle" aria-label={motionPaused ? 'Resume animations' : 'Pause animations'} title={motionPaused ? 'Resume animations' : 'Pause animations'} aria-pressed={motionPaused} onClick={() => setMotionPaused((value) => !value)}>{motionPaused ? <Play aria-hidden="true" size={16} /> : <Pause aria-hidden="true" size={16} />}</Button></div></div>
+          {featured && <figure className="sil-hero-media"><div className="sil-hero-window"><img src={featured.image} alt={featured.alt} fetchPriority="high" /></div><figcaption><span className="sil-label">Featured / Soul Train’s Eatery</span><Link to="/case-studies/soul-trains-eatery" aria-label="View Soul Train’s Eatery case study"><ArrowUpRight aria-hidden="true" size={22} /></Link></figcaption></figure>}
         </section>
 
         <section className="sil-intro sil-section" aria-labelledby="sil-positioning">
@@ -47,7 +51,7 @@ export default function SillagePreview() {
           <p className="sr-only" aria-live="polite">Showing {projects.length} of {selectedProjects.length} projects</p>
           <div className="sil-project-grid">{projects.map((project) => <article key={project.study.id} className="sil-project">
             <Link to={project.study.id === 6 ? '/case-studies/soul-trains-eatery' : '/case-studies'} state={project.study.id === 6 ? undefined : { selectedStudyId: project.study.id }} className="sil-project-link">
-              <div className="sil-project-image"><img src={project.image} alt={project.alt} loading="lazy" /></div>
+              <div className="sil-project-plate"><div className="sil-project-image"><img src={project.image} alt={project.alt} loading="lazy" /></div></div>
               <div className="sil-project-meta sil-label"><span>{project.study.id === 6 ? 'Product & operations' : project.study.id === 12 ? 'Travel & discovery' : 'Community & access'}</span><ArrowUpRight aria-hidden="true" size={20} /></div>
               <h3>{project.study.title}</h3>
             </Link>
