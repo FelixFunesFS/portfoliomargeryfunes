@@ -8,7 +8,7 @@ import { motionPolicy, sillageMotion as motion } from './motionTokens';
 
 gsap.registerPlugin(ScrollTrigger);
 
-/** Route-owned scenes: no global triggers, touch interception, or pinned sections. */
+/** Route-owned scenes: no global triggers or touch interception; the desktop hero owns the only pin. */
 export function useSillageMotion(rootRef: RefObject<HTMLDivElement>, paused: boolean, sceneKey?: string) {
   useLayoutEffect(() => {
     const root = rootRef.current;
@@ -76,17 +76,42 @@ export function useSillageMotion(rootRef: RefObject<HTMLDivElement>, paused: boo
         if (inks.length) gsap.fromTo(inks, { yPercent: 42, clipPath: 'inset(0% -30% 100% -30%)' },
           { yPercent: 0, clipPath: 'inset(-20% -30% -60% -30%)', duration: 0.8, stagger: 0.05, ease: 'power3.out', clearProps: 'clipPath,transform' });
         const hero = root.querySelector('.sil-hero');
-        if (hero && !touch.matches) {
+        if (hero && policy.smoothScroll) {
           const glyphs = hero.querySelectorAll('.sil-glyph');
+          const name = hero.querySelector('.sil-name');
+          const info = hero.querySelector('.sil-hero-info');
+          const media = hero.querySelector('.sil-hero-media');
+          const caption = hero.querySelector('.sil-hero-media figcaption');
           const middle = (glyphs.length - 1) / 2;
-          const exit = gsap.timeline({ scrollTrigger: { trigger: hero, start: 'bottom bottom', end: 'bottom 10%', scrub: true, invalidateOnRefresh: true } });
+          const heroOffset = () => root.querySelector('.sil-navigation')?.getBoundingClientRect().height ?? navHeight();
+          // Hold the hero for one viewport so dispersion and full-bleed expansion finish in view.
+          const exit = gsap.timeline({ scrollTrigger: {
+            trigger: hero,
+            start: () => `top top+=${heroOffset()}`,
+            end: () => `+=${window.innerHeight}`,
+            scrub: true,
+            pin: true,
+            pinSpacing: true,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+          } });
           glyphs.forEach((glyph, index) => {
             const side = index < glyphs.length / 2 ? -1 : 1;
             const inner = middle ? 1 - Math.abs(index - middle) / middle : 1;
-            exit.to(glyph, { x: () => side * window.innerWidth * (0.56 + inner * 0.26), y: () => window.innerHeight * 0.84, scale: 1.12, transformOrigin: '50% 0%', ease: 'power2.in' }, 0);
+            exit.to(glyph, {
+              x: () => side * window.innerWidth * (0.62 + inner * 0.3),
+              y: () => -window.innerHeight * 0.16,
+              scale: 1.12,
+              transformOrigin: '50% 0%',
+              ease: 'power2.in',
+              duration: 1,
+            }, 0);
           });
-          const media = hero.querySelector('.sil-hero-media');
-          if (media) exit.to(media, { scale: 1.16, transformOrigin: '50% 30%', ease: 'none' }, 0);
+          exit.to(glyphs, { opacity: 0, duration: 0.35, ease: 'power2.in' }, 0.6);
+          if (name) exit.to(name, { height: 0, marginTop: 0, paddingTop: 0, paddingBottom: 0, duration: 1, ease: 'power2.inOut' }, 0);
+          if (info) exit.to(info, { height: 0, paddingTop: 0, paddingBottom: 0, opacity: 0, borderWidth: 0, duration: 1, ease: 'power2.inOut' }, 0);
+          if (caption) exit.to(caption, { height: 0, paddingTop: 0, paddingBottom: 0, opacity: 0, borderWidth: 0, duration: 1, ease: 'power2.inOut' }, 0);
+          if (media) exit.to(media, { marginLeft: 0, marginRight: 0, duration: 1, ease: 'power2.inOut' }, 0);
         }
         const feature = root.querySelector('.sil-feature');
         const title = feature?.querySelector('h2');

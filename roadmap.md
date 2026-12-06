@@ -74,3 +74,7 @@
 # Enterprise presentation consolidation
 - [x] Remove the duplicate homepage workflow switcher in both languages, preserving enterprise summaries, outcomes, and arrows.
 - [x] Verify that all three enterprise links open their matching diagrams on desktop and phones in both languages; 13 targeted tests pass.
+
+# Pinned full-bleed hero
+- [x] Pin the desktop hero for one viewport while the stencil letters disperse and the featured image expands edge-to-edge.
+- [x] Verify the complete sequence, reverse scrolling, navigation, route cleanup, and unchanged mobile/reduced-motion behavior.
