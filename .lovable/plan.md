@@ -1,38 +1,26 @@
+# Implementing the full-bleed and system-view recommendations
 
+The hero dispersion (recommendation 1) is already built. Two recommendations remain. Each should solve a recruiter problem, not just add motion.
 
-# Generate Downloadable PDF — Portfolio Capabilities Summary
+## 1. Enterprise detail pages: move the diagram into "What I built" (recommended)
+- Remove the large 4-card "System views" block that sits between the header and "The goal".
+- Under "What I built", show the same four steps as one thin pipeline: hairline borders, small-caps labels and muted arrows, for example `Manual tracking → SharePoint + SQL → Tableau → Global visibility`.
+- Use only the existing step labels. Do not add new terms such as "mainframe" or "DoD legacy", because they make claims that aren't in your case studies.
+- Pages read Goal → Problem → What I built (with the pipeline) → Constraints → What I did. That's about 250px less to scroll before the story.
+- Phones: the pipeline wraps into a compact vertical list with no sideways scroll.
 
-## Overview
+## 2. Homepage: one full-bleed divider before Air Force + Boeing
+- Add a full-width dark band between the project grid and "Air Force + Boeing". It holds two poster lines that slide in from opposite edges and meet in the middle as you scroll, like the template's manifesto.
+- Copy uses wording you've already approved, not absolutes like "zero margin for error". Draft: "Before small business software / C-17 schedules and records". You can swap this later.
+- Desktop above 1100px only: the band scrubs without pinning, so scrolling never stops. Phones, tablets, reduced motion and paused mode show the two lines static.
+- The project grid itself stays normal width so recruiters can scan it quickly.
 
-Generate a comprehensive PDF document that consolidates your capabilities, case study summaries, and technical skills matrix into a polished, downloadable file. This is a **script-based artifact generation task** — not a UI feature.
+## Not doing
+- No full-bleed flagship project and no pinned feature stage. The hero already provides that moment, and a second pin would add scroll fatigue.
 
-## Content Structure (6-8 pages)
-
-| Page | Content |
-|------|---------|
-| **1. Cover** | Name, title, tagline, contact info |
-| **2. Impact Overview** | 3 hero metrics (26,000+ hrs saved, 90% error reduction, 5,200% ROI), core competencies grid with subtitles and methods |
-| **3. Technical Skills Matrix** | 4 categories (UX Research, UX Design, Full Stack Dev, AI/Automation) with skill names, proficiency levels, percentages |
-| **4-5. Case Study Summaries** | All 6 case studies: title, role, problem, solution, key outcomes, metrics |
-| **6. Certifications & Career** | Google UX Certificate, IBM badges, career progression highlights |
-
-## Technical Approach
-
-- Use **ReportLab** (Python) to generate the PDF directly via `code--exec`
-- Pull content by reading the existing TypeScript data files and hardcoding the extracted values into the generation script
-- Apply the portfolio's dark premium aesthetic: dark headers, accent colors matching the theme
-- Output to `/mnt/documents/Margery_Funes_Capabilities_Summary.pdf`
-- Visual QA via `pdftoppm` before delivery
-
-## Design
-
-- US Letter (8.5x11)
-- Color palette: Navy/dark slate headers, primary accent for highlights, clean white body
-- Professional typography: section headers bold, body 11pt
-- Each case study as a compact card-style block with metrics callouts
-- Skills shown as horizontal bar indicators or percentage listings by category
-
-## Files
-
-No project files modified — this is a standalone script execution task. The PDF is generated and placed in `/mnt/documents/`.
-
+## Technical details
+- `SillageExperience.tsx`: remove `<EnterpriseFlow>` from its current spot and render it inside the "What I built" block. Add a compact `variant="inline"` to `EnterpriseFlow.tsx` and drop the unused homepage Tabs branch.
+- `sillage.css`: add `.sil-flow-inline` (flex wrap, 1px rules, arrow separators, vertical at ≤700px) and `.sil-divider` (100vw dark band, clamp type size).
+- `SillagePreview.tsx`: add the divider section with an aria-label and Spanish strings in `localization.ts`.
+- `useSillageMotion.ts`: in the desktop branch, add a scrubbed xPercent ±40→0 tween on the divider lines inside the existing route GSAP context. It is reverted on exit.
+- Update `enterpriseFlows.test.js` (each page still renders 4 labels, with no tabs). Check with Playwright at 390/768/1368/1440 in both languages: no overflow, divider static on touch and reduced motion. Update AGENTS.md (diagram rule) and roadmap.md.
