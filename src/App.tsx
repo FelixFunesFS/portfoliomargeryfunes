@@ -22,7 +22,8 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<SillagePreview />} />
+          <Route path="/classic" element={<Home />} />
           <Route path="/case-studies" element={<CaseStudies />} />
           <Route path="/case-studies/soul-trains-eatery" element={<SoulTrainsCaseStudy />} />
           <Route path="/insights" element={<Insights />} />

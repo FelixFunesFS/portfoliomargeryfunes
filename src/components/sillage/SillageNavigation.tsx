@@ -13,7 +13,7 @@ export default function SillageNavigation() {
       <nav aria-label="Portfolio navigation" className="sil-nav-bar">
         <a href="#sil-top" className="sil-label sil-home">MF<span aria-hidden="true">®</span></a>
         <div className="sil-desktop-nav">{links.map((label) => <a key={label} href={`#sil-${label.toLowerCase()}`} className="sil-label">{label}</a>)}</div>
-        <Link to="/" className="sil-original sil-label">Original portfolio <ArrowUpRight aria-hidden="true" size={16} /></Link>
+        <Link to="/classic" className="sil-original sil-label">Original portfolio <ArrowUpRight aria-hidden="true" size={16} /></Link>
         <Dialog.Root open={open} onOpenChange={setOpen}>
           <Dialog.Trigger asChild><Button variant="ghost" size="icon" className="sil-menu-toggle sil-control" aria-label="Open navigation"><Menu /></Button></Dialog.Trigger>
           <Dialog.Portal>
@@ -22,7 +22,7 @@ export default function SillageNavigation() {
               <div className="sil-menu-head"><Dialog.Title className="sil-label">Margery Funes</Dialog.Title><Dialog.Close asChild><Button variant="ghost" size="icon" className="sil-control" aria-label="Close navigation"><X /></Button></Dialog.Close></div>
               <nav aria-label="Mobile portfolio navigation">{links.map((label) => <a key={label} href={`#sil-${label.toLowerCase()}`} onClick={() => setOpen(false)}>{label}<ArrowUpRight aria-hidden="true" /></a>)}</nav>
               <a href={`mailto:${contactEmail}`} className="sil-email">{contactEmail}</a>
-              <Link to="/" className="sil-label">Original portfolio ↗</Link>
+              <Link to="/classic" className="sil-label">Original portfolio ↗</Link>
             </Dialog.Content>
           </Dialog.Portal>
         </Dialog.Root>
