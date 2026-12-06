@@ -6,9 +6,22 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import SillageNavigation from '@/components/sillage/SillageNavigation';
 import { selectedProjects } from '@/components/sillage/pwaProjects';
+import type { ProjectScreen } from '@/components/sillage/projectScreens';
 import '@/components/sillage/sillage.css';
 
 const number = (index: number) => String(index + 1).padStart(2, '0');
+
+/** One real screen; opens full size in a new tab so small text stays readable. */
+function Screen({ screen, lead = false }: { screen: ProjectScreen; lead?: boolean }) {
+  // Lowercase attribute: React 18 does not recognize the camelCase fetchPriority prop.
+  const loading = lead ? { fetchpriority: 'high' } : { loading: 'lazy' as const };
+  return (
+    <figure className="sil-detail-screen">
+      <a href={screen.src} target="_blank" rel="noopener noreferrer" aria-label={`Open full size: ${screen.alt} (opens in a new tab)`}><img src={screen.src} alt={screen.alt} {...loading} /></a>
+      <figcaption>{screen.caption}{screen.sampleData && ' Shown with sample data.'}</figcaption>
+    </figure>
+  );
+}
 
 /** Drill-down for one project: result, real screens, then decisions, edge cases, journey, and what was built. */
 export default function SillageProject() {
@@ -52,16 +65,15 @@ export default function SillageProject() {
         </header>
 
         <div className="sil-detail-body">
-          <figure className="sil-detail-screen"><img src={mainScreen.src} alt={mainScreen.alt} fetchPriority="high" /><figcaption>{mainScreen.caption}{mainScreen.sampleData && ' Shown with sample data.'}</figcaption></figure>
+          <div className="sil-detail-screens">
+            <Screen screen={mainScreen} lead />
+            {moreScreens.length > 0 && <div className="sil-detail-more">{moreScreens.map((screen) => <Screen screen={screen} key={screen.src} />)}</div>}
+          </div>
           <div className="sil-detail-story">
             <div><h2 className="sil-kicker">Where I came in</h2><p>{project.intro}</p></div>
             <div><h2 className="sil-kicker">The problem that mattered most</h2><p>{project.problem}</p></div>
           </div>
         </div>
-
-        {moreScreens.length > 0 && <section className="sil-detail-gallery" aria-label="More screens from the app">
-          {moreScreens.map((screen) => <figure className="sil-detail-screen" key={screen.src}><img src={screen.src} alt={screen.alt} loading="lazy" /><figcaption>{screen.caption}{screen.sampleData && ' Shown with sample data.'}</figcaption></figure>)}
-        </section>}
 
         <section className="sil-detail-tabs" aria-labelledby="sil-breakdown-title">
           <h2 id="sil-breakdown-title" className="sr-only">Project breakdown</h2>

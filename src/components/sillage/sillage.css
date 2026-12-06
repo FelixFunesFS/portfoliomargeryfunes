@@ -278,7 +278,8 @@
 .sillage-preview .sil-project-facts dt { color: hsl(var(--sil-secondary)); padding-top: 3px; }
 .sillage-preview .sil-project-facts dd { font-size: 16px; line-height: 1.5; }
 .sillage-preview .sil-feature-more { margin-top: 20px; }
-.sillage-preview .sil-facts-title { margin: 40px 0 0; }
+.sillage-preview .sil-facts-title { margin: 48px 0 0; }
+.sillage-preview .sil-about > div:first-child .sil-facts { max-width: 460px; }
 .sillage-preview .sil-facts { list-style: none; padding: 0; margin: 12px 0 0; border-top: 1px solid hsl(var(--sil-rule)); }
 .sillage-preview .sil-facts li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid hsl(var(--sil-rule)); }
 .sillage-preview .sil-facts .sil-label { color: hsl(var(--sil-secondary)); }
@@ -295,7 +296,8 @@
 .sillage-preview .sil-detail-screen figcaption { font-size: 14px; line-height: 1.5; color: hsl(var(--sil-secondary)); padding-top: 10px; }
 .sillage-preview .sil-detail-story > div + div { margin-top: 36px; padding-top: 36px; border-top: 1px solid hsl(var(--sil-rule)); }
 .sillage-preview .sil-detail-story p { font-size: 20px; line-height: 1.45; }
-.sillage-preview .sil-detail-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; padding: 0 var(--sil-gutter) 100px; }
+.sillage-preview .sil-detail-screen a { display: block; }
+.sillage-preview .sil-detail-more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 28px; }
 .sillage-preview .sil-detail-tabs { border-top: 1px solid hsl(var(--sil-ink)); }
 .sillage-preview .sil-tabs-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; height: auto; padding: 0; border-radius: 0; background: hsl(var(--sil-paper)); color: hsl(var(--sil-ink)); border-bottom: 1px solid hsl(var(--sil-ink)); }
 .sillage-preview .sil-tab { justify-content: flex-start; min-height: 56px; padding: 16px var(--sil-gutter); border-radius: 0; border-right: 1px solid hsl(var(--sil-ink)); background: hsl(var(--sil-paper)); color: hsl(var(--sil-ink)); font-weight: 600; text-transform: uppercase; text-align: left; box-shadow: none; }
@@ -339,7 +341,6 @@
   .sillage-preview .sil-detail-head h1 { font-size: 46px; margin: 28px 0 36px; }
   .sillage-preview .sil-detail-facts { grid-template-columns: 1fr; gap: 20px; }
   .sillage-preview .sil-detail-body { grid-template-columns: 1fr; padding-bottom: 72px; }
-  .sillage-preview .sil-detail-gallery { padding-bottom: 72px; gap: 24px; }
   .sillage-preview .sil-tabs-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sillage-preview .sil-tab:nth-child(2n) { border-right: 0; }
   .sillage-preview .sil-tab:nth-child(-n+2) { border-bottom: 1px solid hsl(var(--sil-ink)); }
@@ -353,7 +354,7 @@
   .sillage-preview .sil-detail-head { padding-top: 24px; }
   .sillage-preview .sil-detail-head h1 { font-size: 34px; }
   .sillage-preview .sil-detail-story p, .sillage-preview .sil-tab-intro { font-size: 18px; }
-  .sillage-preview .sil-detail-gallery { grid-template-columns: 1fr; }
+  .sillage-preview .sil-detail-more { gap: 16px; }
   .sillage-preview .sil-tab { padding: 14px 16px; font-size: 13px; }
   .sillage-preview .sil-tab-panel { padding: 40px var(--sil-gutter) 56px; }
   .sillage-preview :is(.sil-decisions, .sil-edges) h3 { font-size: 20px; }

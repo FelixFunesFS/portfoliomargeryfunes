@@ -42,7 +42,7 @@ export default function SillagePreview() {
             <p className="sil-label">Booking, quoting, check-in + billing tools</p>
             <div className="sil-hero-actions"><a href="#sil-work" className="sil-label sil-inline">See the work <ArrowDown aria-hidden="true" size={16} /></a><Button variant="ghost" size="icon" className="sil-control sil-motion-toggle" aria-label={motionPaused ? 'Resume animations' : 'Pause animations'} title={motionPaused ? 'Resume animations' : 'Pause animations'} aria-pressed={motionPaused} onClick={() => setMotionPaused((value) => !value)}>{motionPaused ? <Play aria-hidden="true" size={16} /> : <Pause aria-hidden="true" size={16} />}</Button></div>
           </div>
-          {featured && <figure className="sil-hero-media"><div className="sil-hero-window"><img src={featured.screens[0].src} alt={featured.screens[0].alt} fetchPriority="high" /></div><figcaption><span className="sil-label">{featured.title} / {featured.resultTitle}</span><Link to={`/sillage-preview/work/${featured.id}`} aria-label={`Read the ${featured.title} breakdown`}><ArrowUpRight aria-hidden="true" size={22} /></Link></figcaption></figure>}
+          {featured && <figure className="sil-hero-media"><div className="sil-hero-window"><img src={featured.screens[0].src} alt={featured.screens[0].alt} {...{ fetchpriority: 'high' }} /></div><figcaption><span className="sil-label">{featured.title} / {featured.resultTitle}</span><Link to={`/sillage-preview/work/${featured.id}`} aria-label={`Read the ${featured.title} breakdown`}><ArrowUpRight aria-hidden="true" size={22} /></Link></figcaption></figure>}
         </section>
 
         <section className="sil-intro sil-section" aria-labelledby="sil-positioning">
@@ -89,12 +89,13 @@ export default function SillagePreview() {
         <section id="sil-approach" className="sil-approach sil-section" aria-labelledby="sil-approach-title"><div className="sil-section-head"><h2 id="sil-approach-title">How a project<br />goes.</h2><p>Start with the problem. Keep people involved. Test what gets built.</p></div><ol className="sil-process">{approach.map((step, index) => <li key={step.title}><span className="sil-step-number">0{index + 1}</span><h3>{step.title}</h3><p>{step.description}</p></li>)}</ol></section>
 
         <section id="sil-about" className="sil-about sil-section" aria-labelledby="sil-about-title">
-          <div><p className="sil-label">About / Margery Funes</p><h2 id="sil-about-title">Planner first.<br />Builder now.</h2></div>
+          <div><p className="sil-label">About / Margery Funes</p><h2 id="sil-about-title">Planner first.<br />Builder now.</h2>
+            <h3 className="sil-kicker sil-facts-title">Off the clock</h3>
+            <ul className="sil-facts">{funFacts.map((fact, index) => <li key={fact}><span className="sil-label" aria-hidden="true">0{index + 1}</span><span>{fact}</span></li>)}</ul>
+          </div>
           <div className="sil-about-copy">
             <p>In the Air Force, everyone had a critical job, and the administrative work had to be accurate and on time, especially in wartime. Aircraft broke, crews ran up against crew rest, and several organizations planned around our data, so one change set off a chain of others. Mistakes were going to happen at that pace. Automation and better tools reduced them and built trust in the systems we used.</p>
             <p>I bring that to small-business software now. I learn how the work really gets done, find where the errors come from, and build the tool around that.</p>
-            <h3 className="sil-kicker sil-facts-title">Off the clock</h3>
-            <ul className="sil-facts">{funFacts.map((fact, index) => <li key={fact}><span className="sil-label" aria-hidden="true">0{index + 1}</span><span>{fact}</span></li>)}</ul>
             <div className="sil-about-links"><Link to="/capabilities" className="sil-text-link">Capabilities deck <ArrowUpRight aria-hidden="true" size={18} /></Link><Link to="/servicios" className="sil-text-link" lang="es">Servicios en español <ArrowUpRight aria-hidden="true" size={18} /></Link></div>
           </div>
         </section>

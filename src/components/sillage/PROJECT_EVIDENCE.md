@@ -1,6 +1,6 @@
 # PWA portfolio evidence
 
-Selection principle: prioritize a central user task, operational complexity, error prevention, maintainability, and distinct engineering evidence. These are implemented capabilities found in source snapshots, not user-research findings or verified business results. Private authenticated application flows were not tested. Screenshots show only public screens.
+Selection principle: prioritize a central user task, operational complexity, error prevention, maintainability, and distinct engineering evidence. These are implemented capabilities found in source snapshots, not user-research findings or verified business results. Private authenticated flows were not tested against live accounts. Screens marked `sampleData` in `projectScreens.ts` were rendered from each app's own source snapshot on a local build, with every backend request stubbed and made-up records supplied (no live backend, account, or customer data was touched); other screens are public pages.
 
 ## Soul Train’s Eatery
 Snapshot `c4c8d2d1-63da-4772-a95b-bf211f87a132`, commit `8a0a23f6`.
@@ -33,7 +33,7 @@ Snapshot `73d74ce0-d039-4710-8bcb-aab58ca4c550`, commit `e3bec600`.
 3. Language: `src/hooks/useLanguage.tsx` reads profile language and bilingual PDF preferences.
 4. Customer portal: `src/pages/CustomerPortalPage.tsx`, `src/hooks/useDocumentShare.ts`, `supabase/functions/create-checkout-session`.
 5. Follow-up: `src/hooks/useStatusLog.ts`, `supabase/functions/send-follow-up-reminders`, `process-email-queue`.
-Only the public sign-in screen is shown. No private customer documents are exposed.
+The estimate screen is rendered locally with sample records. No private customer documents are exposed.
 
 ## Melanated Campout
 Snapshot `ef267ba2-ed9c-4f26-ba78-213f1bfa0a9b`, commit `8db559c1`.
@@ -44,5 +44,14 @@ Snapshot `ef267ba2-ed9c-4f26-ba78-213f1bfa0a9b`, commit `8db559c1`.
 5. Sync/reports: `supabase/functions/regfox-reconcile`, `regfox-sync`; `src/pages/Reports.tsx`.
 Offline queue support does not imply that all operations work offline or that NFC hardware was tested.
 
+## Decisions and edge cases
+Each project's decisions, edge cases, and journey in `pwaProjects.ts` trace to the same snapshots.
+- Soul Train's: 500 ms debounced drafts kept 7 days (`useFormDraftPersistence.ts`); 3 attempts with backoff, network failures only (`useSubmissionRetry.ts`); unresolved submissions list (`pages/admin/SubmissionFailures.tsx`); milestones regenerate on total change and keep paid ones (`usePaymentScheduleSync.ts`); one payment source for all screens (`usePaymentSnapshots.ts`); change requests update the invoice workflow (`useChangeRequest.ts`). Result title quotes case study 6's first key outcome.
+- Drake: `book_class_atomic` / `cancel_booking_atomic` return booked, waitlist position, or refunded credits (`useClassBooking.ts`); kiosk roster returns names and classes only and check-in can be reset (`pages/Kiosk.tsx`); 30-day window and 15-minute cutoff (`lib/billingRules.ts`).
+- Rooted: shared browser/server rules (`_shared/selfBookingRules.ts`); carryover, no borrowing, next-month checks, overage flags, plan-change handling (`lib/sessionBank.test.ts`, `useMembershipUsage.ts`); one-time, expiring waiver tokens with PDF receipt (`functions/waiver-submit`).
+- Ernest's: three billing modes, hidden-price lines excluded, legacy fallback (`lib/totals.ts`, imported by the form, detail view, email, and PDF); expiring share links (`functions/get-shared-document`); approve / request changes in EN/ES (`CustomerPortalPage.tsx`); rate-limit cooldown and 5 retries (`functions/process-email-queue`).
+- Campout: per-scan client ID, local queue, duplicate rejection (`stationTransactionService.ts`, `lib/offlineScanQueue.ts`); 15-second repeat-scan guard (`MainGateStation.tsx`); already-assigned wristband message (`rfidService.ts`); check-out/check-in by last status (equipment station pages).
+The four non-Soul result titles describe behavior found in code; they are not measured outcomes.
+
 ## Enterprise foundation
-Career titles and dates come from `src/components/CareerProgression.tsx`. Boeing logistics, OQAR extraction, and DOD/Boeing GUI automation come from existing case studies 1, 2, and 5. The portfolio owner confirmed on December 6, 2026 that their authored Air Force and Boeing claims are factual. The preview displays each study's original `keyOutcomes` directly, preserving the owner's figures without requiring proprietary implementation code. GUI automation reports approximately 2 hours/day saved per user; the 2.5 hours/day figure describes the original task duration, not the time saved. Prospective reflection improvements remain separate from achieved outcomes. No new metrics, endorsement, safety certifications, or regulatory-compliance claims are invented, and no internal screenshots or operational data are exposed.
+Career dates come from `src/components/CareerProgression.tsx`; role descriptions follow the owner's own account (C-17 production maintenance management as planner and documentation specialist in the Air Force; C-17 engine maintenance tracking with Boeing), not avionics or flight-line work. Boeing logistics, OQAR extraction, and DOD/Boeing GUI automation come from existing case studies 1, 2, and 5. The portfolio owner confirmed on December 6, 2026 that their authored Air Force and Boeing claims are factual. The preview displays each study's original `keyOutcomes` directly, preserving the owner's figures without requiring proprietary implementation code. GUI automation reports approximately 2 hours/day saved per user; the 2.5 hours/day figure describes the original task duration, not the time saved. Prospective reflection improvements remain separate from achieved outcomes. No new metrics, endorsement, safety certifications, or regulatory-compliance claims are invented, and no internal screenshots or operational data are exposed.
