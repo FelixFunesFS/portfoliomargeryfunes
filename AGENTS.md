@@ -10,4 +10,4 @@
 - Show private app screens only as local renders of the source snapshot with stubbed sample data, flagged in the screen dataset, so no live account or customer record ever appears in the portfolio.
 - Keep Sillage education and selected credentials in its dataset in a compact band after career context; keep research and engineering evidence within project details rather than linking archived presentations, so the recruiter path stays focused.
 - Use balanced Sillage project columns and compact navigation at tablet widths, then a single reading column on small tablets and phones; keep responsive rules scoped so the original portfolio remains unchanged.
-- Render personal About photos from CDN asset pointers in a shared bilingual strip with native horizontal scrolling on phones, so personal imagery stays compact without duplicating language layouts.
+- Render personal photos from CDN asset pointers in the shared bilingual About strip and desktop expertise aside; keep portrait blending in scoped CSS and text outside the image, so personal imagery stays compact and legible.

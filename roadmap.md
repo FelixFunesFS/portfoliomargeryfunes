@@ -56,3 +56,7 @@
 # About personal photos
 - [x] Replace the first personal fact with motherhood and add all three uploaded photos in both languages.
 - [x] Verify photo loading and compact phone/tablet/desktop presentation.
+
+# Portrait and volcano caption
+- [x] Blend the uploaded portrait beneath the desktop Shared context / Clear decisions statement and update the volcano caption in both languages.
+- [x] Verify portrait loading, text separation, and bilingual captions on desktop and phones.

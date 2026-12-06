@@ -13,6 +13,7 @@ import { portfolioHome, portfolioWork, type PortfolioLanguage } from '@/componen
 import familyPhoto from '@/assets/margery-daughters-macaws.jpg.asset.json';
 import fishingPhoto from '@/assets/margery-catch-fish.jpg.asset.json';
 import craterPhoto from '@/assets/crater-rim-peace.jpg.asset.json';
+import profilePhoto from '@/assets/margery-macaws.jpg.asset.json';
 import '@/components/sillage/sillage.css';
 
 function Wordmark() {
@@ -99,7 +100,7 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
 
         <section id="sil-expertise" className="sil-expertise sil-section" aria-labelledby="sil-expertise-title">
           <div className="sil-section-head"><h2 id="sil-expertise-title">{t('Research, design')}<br />{t('& engineering.')}</h2><p>{t('I can carry a project from research to release or contribute within a team. I make the problem, decisions, and next steps clear for the people building alongside me.')}</p></div>
-          <div className="sil-expertise-body"><div className="sil-expertise-aside"><p className="sil-label">{t('How I work')}</p><p className="sil-aside-statement">{t('Shared context.')}<br />{t('Clear decisions.')}</p></div><div className="sil-service-rows">{copy.services.map((service, index) => <article className="sil-service" key={service.title}><div className="sil-service-title"><span className="sil-label">0{index + 1}</span><h3>{service.title}</h3></div><p>{service.description}</p><ul className="sil-methods sil-label">{service.methods.map((method) => <li key={method}>{method}</li>)}</ul><p className="sil-deliverable"><span className="sil-label">{t('Deliverables / ')}</span>{service.output}</p></article>)}</div></div>
+          <div className="sil-expertise-body"><div className="sil-expertise-aside"><p className="sil-label">{t('How I work')}</p><p className="sil-aside-statement">{t('Shared context.')}<br />{t('Clear decisions.')}</p><img className="sil-profile-portrait" src={profilePhoto.url} width={768} height={777} loading="lazy" decoding="async" alt={t('Margery smiling with colorful macaws.')} /></div><div className="sil-service-rows">{copy.services.map((service, index) => <article className="sil-service" key={service.title}><div className="sil-service-title"><span className="sil-label">0{index + 1}</span><h3>{service.title}</h3></div><p>{service.description}</p><ul className="sil-methods sil-label">{service.methods.map((method) => <li key={method}>{method}</li>)}</ul><p className="sil-deliverable"><span className="sil-label">{t('Deliverables / ')}</span>{service.output}</p></article>)}</div></div>
         </section>
 
         <section id="sil-approach" className="sil-approach sil-section" aria-labelledby="sil-approach-title"><div className="sil-section-head"><h2 id="sil-approach-title">{t('How a project')}<br />{t('goes.')}</h2><p>{t('Start with the problem. Keep people involved. Test what gets built.')}</p></div><ol className="sil-process">{copy.approach.map((step, index) => <li key={step.title}><span className="sil-step-number">0{index + 1}</span><h3>{step.title}</h3><p>{step.description}</p></li>)}</ol></section>
@@ -117,7 +118,7 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
           <div className="sil-about-photos" role="region" aria-label={t('Life off the clock')} tabIndex={0}>
             <figure><img src={familyPhoto.url} width={768} height={1024} loading="lazy" decoding="async" alt={t('Margery with her twin daughters and colorful macaws.')} /><figcaption className="sil-label">{t('My twin daughters & me')}</figcaption></figure>
             <figure><img src={fishingPhoto.url} width={768} height={1366} loading="lazy" decoding="async" alt={t('Margery holding her catch on a fishing boat.')} /><figcaption className="sil-label">{t('Out fishing')}</figcaption></figure>
-            <figure><img src={craterPhoto.url} width={768} height={1025} loading="lazy" decoding="async" alt={t('Two travelers overlooking a volcanic crater, raising peace signs.')} /><figcaption className="sil-label">{t('A moment outdoors')}</figcaption></figure>
+            <figure><img src={craterPhoto.url} width={768} height={1025} loading="lazy" decoding="async" alt={t('Two travelers overlooking a volcanic crater in El Salvador, raising peace signs.')} /><figcaption className="sil-label">{t('On top of a volcano in El Salvador')}</figcaption></figure>
           </div>
         </section>
 
