@@ -1,4 +1,7 @@
 # Sillage preview
+- [x] Review all five PWA source snapshots and select five defensible highlights per app.
+- [x] Add progressive project details, real screenshots, and Air Force/Boeing career context to the isolated preview.
+- [x] Verify project details, filtering, keyboard behavior, and phone/tablet/desktop layouts; save without publishing.
 - [x] Review original template, portfolio content, screenshots, and licensing.
 - [x] Build isolated /sillage-preview with selected work, expertise, approach, about, and contact.
 - [x] Verify desktop, tablet, phone, filters, navigation, links, and reduced motion.

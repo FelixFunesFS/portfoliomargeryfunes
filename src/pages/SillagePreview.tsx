@@ -5,8 +5,9 @@ import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import SillageNavigation from '@/components/sillage/SillageNavigation';
+import PwaProject from '@/components/sillage/PwaProject';
 import { useSillageMotion } from '@/components/sillage/useSillageMotion';
-import { approach, contactEmail, contactLinkedIn, disciplines, enterpriseProjects, selectedProjects, services, type Discipline } from '@/components/sillage/previewData';
+import { approach, careerFoundation, contactEmail, contactLinkedIn, disciplines, enterpriseProjects, selectedProjects, services, type Discipline } from '@/components/sillage/previewData';
 import '@/components/sillage/sillage.css';
 
 function Wordmark() {
@@ -18,7 +19,7 @@ export default function SillagePreview() {
   const [motionPaused, setMotionPaused] = useState(false);
   useSillageMotion(rootRef, motionPaused);
   const [filter, setFilter] = useState<Discipline>('All work');
-  const featured = selectedProjects.find((project) => project.study.id === 6);
+  const featured = selectedProjects.find((project) => project.id === 'soul-trains');
   const projects = selectedProjects.filter((project) => filter === 'All work' || project.categories.includes(filter));
   useEffect(() => {
     const oldTitle = document.title;
@@ -46,21 +47,14 @@ export default function SillagePreview() {
         </section>
 
         <section id="sil-work" className="sil-work" aria-labelledby="sil-work-title">
-          <div className="sil-section sil-section-head"><h2 id="sil-work-title">Selected<br />work.</h2><p>One connected practice, different contexts.<br />A focused selection of websites and product experiences.</p></div>
+          <div className="sil-section sil-section-head"><h2 id="sil-work-title">Selected<br />work.</h2><p>Five products. Real operational challenges.<br />Customer experiences connected to the systems behind them.</p></div>
           <div className="sil-filters" role="group" aria-label="Filter selected work">{disciplines.map((category) => <Button key={category} variant="ghost" className="sil-filter sil-control" aria-pressed={filter === category} onClick={() => setFilter(category)}>{category}</Button>)}</div>
           <p className="sr-only" aria-live="polite">Showing {projects.length} of {selectedProjects.length} projects</p>
-          <div className="sil-project-grid">{projects.map((project) => <article key={project.study.id} className="sil-project">
-            <Link to={project.study.id === 6 ? '/case-studies/soul-trains-eatery' : '/case-studies'} state={project.study.id === 6 ? undefined : { selectedStudyId: project.study.id }} className="sil-project-link">
-              <div className="sil-project-plate"><div className="sil-project-image"><img src={project.image} alt={project.alt} loading="lazy" /></div></div>
-              <div className="sil-project-meta sil-label"><span>{project.study.id === 6 ? 'Product & operations' : project.study.id === 12 ? 'Travel & discovery' : 'Community & access'}</span><ArrowUpRight aria-hidden="true" size={20} /></div>
-              <h3>{project.study.title}</h3>
-            </Link>
-            <p className="sil-project-role">{project.study.myRole.title}</p><p className="sil-project-note">{project.note}</p>
-          </article>)}</div>
-          <div className="sil-enterprise sil-section"><div><p className="sil-label">Enterprise practice</p><h3>Behind the interface,<br />a better workflow.</h3></div><div>{enterpriseProjects.map((study) => <Link to="/case-studies" state={{ selectedStudyId: study.id }} key={study.id} className="sil-enterprise-link"><span>{study.title}<small>{study.myRole.title}</small></span><ArrowUpRight aria-hidden="true" size={24} /></Link>)}</div></div>
+          <div className="sil-project-grid">{projects.map((project, index) => <PwaProject project={project} index={index} key={project.id} />)}</div>
+          <div className="sil-enterprise sil-section"><div><p className="sil-label">Air Force + Boeing / The foundation</p><h3>Operational precision.<br />Human-centered systems.</h3><p className="sil-foundation-intro">From aircraft systems to enterprise logistics, my foundation is understanding the work before changing the tool.</p><div className="sil-career-foundation">{careerFoundation.map((item) => <article key={item.organization}><p className="sil-label">{item.years} / {item.organization}</p><h4>{item.role}</h4><p>{item.perspective}</p></article>)}</div></div><div><p className="sil-label">Enterprise case studies</p>{enterpriseProjects.map((study) => <Link to="/case-studies" state={{ selectedStudyId: study.id }} key={study.id} className="sil-enterprise-link"><span>{study.title}<small>{study.myRole.title}</small></span><ArrowUpRight aria-hidden="true" size={24} /></Link>)}<p className="sil-image-note">Experience, not organizational endorsement. Case studies describe workflows without exposing internal operational data.</p></div></div>
         </section>
 
-        {featured && <section className="sil-feature sil-section" aria-labelledby="sil-feature-title">
+        {featured?.study && <section className="sil-feature sil-section" aria-labelledby="sil-feature-title">
           <div className="sil-feature-top sil-label"><span>In focus / North Charleston, SC</span><span>Research → product → operations</span></div>
           <h2 id="sil-feature-title">Soul Train’s<br />Eatery.</h2>
           <div className="sil-feature-body"><p>{featured.study.problem}</p><div><p>{featured.study.solution}</p><p className="sil-feature-artifacts">Personas · customer journeys · quote flows · portal architecture · automated workflows</p><Button asChild variant="outline" className="sil-cta sil-control"><Link to="/case-studies/soul-trains-eatery">Explore the case study <ArrowUpRight aria-hidden="true" /></Link></Button></div></div>

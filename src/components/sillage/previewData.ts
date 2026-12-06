@@ -1,25 +1,10 @@
 import { caseStudiesData } from '@/data/caseStudies';
-import { webDevelopmentStudies } from '@/data/caseStudies/webDevelopmentStudies';
-import soulTrain from '@/assets/soul-train-homepage.png';
-import visions from '@/assets/visions-of-hope-hero.png';
-import benefits from '@/assets/bbvaw-hero.png';
-import travel from '@/assets/el-salvador-tourism.png';
-
-export const disciplines = ['All work', 'UX Research', 'UX Design', 'Development', 'Automation'] as const;
-export type Discipline = typeof disciplines[number];
-const sources = [...caseStudiesData, ...webDevelopmentStudies];
-const selection = [
-  { id: 6, image: soulTrain, categories: ['UX Research', 'UX Design', 'Development', 'Automation'], note: 'Intake forms · dashboards · event tracking', alt: "Soul Train’s Eatery website screenshot showing catering services and a Request Quote button" },
-  { id: 10, image: visions, categories: ['UX Research', 'UX Design', 'Development'], note: 'Service architecture · client journeys · content management', alt: 'Visions of Hope website screenshot showing youth services and program navigation' },
-  { id: 11, image: benefits, categories: ['UX Research', 'UX Design', 'Development'], note: 'Guided navigation · plain language · resource discovery', alt: 'Benefits Beyond the VA Wall website screenshot showing veteran support services' },
-  { id: 12, image: travel, categories: ['UX Design', 'Development'], note: 'Travel discovery · booking experience · mobile design', alt: 'Discover El Salvador website screenshot showing destination discovery and tour navigation' },
+export { disciplines, selectedProjects, type Discipline } from './pwaProjects';
+export const enterpriseProjects = caseStudiesData.filter((study) => [1, 2, 5].includes(study.id));
+export const careerFoundation = [
+  { organization: 'U.S. Air Force', role: 'Aircraft Systems Specialist', years: '2016–2018', perspective: 'Aircraft systems experience anchors my attention to clear procedures and the people using them.' },
+  { organization: 'DOD / Boeing Contract', role: 'Senior Systems Analyst', years: '2018–2021', perspective: 'Systems analysis connects operational needs, data, and the workflows behind the interface.' },
 ];
-
-export const selectedProjects = selection.flatMap((entry) => {
-  const study = sources.find((item) => item.id === entry.id);
-  return study ? [{ ...entry, study }] : [];
-});
-export const enterpriseProjects = caseStudiesData.filter((study) => [1, 2, 4].includes(study.id));
 export const contactEmail = 'envision@mkqconsulting.com';
 export const contactLinkedIn = 'https://www.linkedin.com/in/felixfunes';
 
