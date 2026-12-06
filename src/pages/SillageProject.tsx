@@ -1,8 +1,10 @@
 // Sillage design adaptation: Copyright (c) 2026 8B (https://8b.com).
 // MIT notice is retained in src/components/sillage/LICENSE.
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { useSillageMotion } from '@/components/sillage/useSillageMotion';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import SillageNavigation from '@/components/sillage/SillageNavigation';
 import { selectedProjects } from '@/components/sillage/pwaProjects';
@@ -26,6 +28,9 @@ function Screen({ screen, lead = false }: { screen: ProjectScreen; lead?: boolea
 /** Drill-down for one project: result, real screens, then decisions, edge cases, journey, and what was built. */
 export default function SillageProject() {
   const { projectId } = useParams();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [motionPaused, setMotionPaused] = useState(false);
+  useSillageMotion(rootRef, motionPaused, projectId);
   const index = selectedProjects.findIndex((item) => item.id === projectId);
   const project = selectedProjects[index];
   useEffect(() => {
@@ -44,7 +49,7 @@ export default function SillageProject() {
   const usesSampleData = project.screens.some((screen) => screen.sampleData);
 
   return (
-    <div className="sillage-preview sil-detail" id="sil-top">
+    <div className="sillage-preview sil-detail" id="sil-top" ref={rootRef}>
       <a className="sil-skip" href="#sil-main">Skip to content</a>
       <SillageNavigation subpage />
       <main id="sil-main">
@@ -52,6 +57,7 @@ export default function SillageProject() {
           <div className="sil-detail-crumbs sil-label">
             <Link to={{ pathname: '/sillage-preview', hash: '#sil-work' }} className="sil-inline"><ArrowLeft aria-hidden="true" size={16} /> All work</Link>
             <span>{number(index)} / {project.title} / {project.context}</span>
+            <Button variant="ghost" size="icon" className="sil-control sil-motion-toggle" aria-label={motionPaused ? 'Resume animations' : 'Pause animations'} title={motionPaused ? 'Resume animations' : 'Pause animations'} aria-pressed={motionPaused} onClick={() => setMotionPaused((value) => !value)}>{motionPaused ? <Play aria-hidden="true" size={16} /> : <Pause aria-hidden="true" size={16} />}</Button>
           </div>
           <h1>{project.resultTitle}</h1>
           <dl className="sil-detail-facts">

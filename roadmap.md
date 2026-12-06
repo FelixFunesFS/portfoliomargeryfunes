@@ -29,3 +29,9 @@
 - [ ] Give the Air Force and Boeing case studies Sillage-style drill-down pages (result, decisions, edge cases) like the five apps.
 - [ ] Add short screen recordings of each app's main flow to the drill-down pages.
 - [ ] Original homepage: a badge sits inside a paragraph and logs a browser warning; move it out.
+
+# Official Sillage GSAP motion
+- [x] Install the original template animation libraries without overwriting the existing portfolio.
+- [x] Adapt template reveals and desktop glide with native touch scrolling, live reduced-motion handling, and pause support.
+- [x] Verify browser motion, navigation, filtering, route teardown, desktop/mobile, and tests.
+- [ ] Purchased 21st CLI installation: blocked by interactive owner authentication; official MIT GSAP source adapted instead.
