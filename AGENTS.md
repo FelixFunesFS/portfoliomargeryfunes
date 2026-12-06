@@ -8,3 +8,4 @@
 - Render Sillage project cards and drill-down pages from the one shared project dataset on a single parameterized route, so results, decisions, edge cases, and screens cannot drift apart.
 - Show private app screens only as local renders of the source snapshot with stubbed sample data, flagged in the screen dataset, so no live account or customer record ever appears in the portfolio.
 - Keep the Sillage education and selected credentials in its preview dataset and a compact band after career context; retain the research link in the project drill-down to avoid duplicating a homepage feature.
+- Use balanced Sillage project columns and compact navigation at tablet widths, then a single reading column on small tablets and phones; keep responsive rules scoped so the original portfolio remains unchanged.

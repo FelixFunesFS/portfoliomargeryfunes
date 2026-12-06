@@ -41,3 +41,8 @@
 - [x] Balance independent delivery with teamwork; explicitly name applied AI engineering.
 - [x] Add compact WGU education (in progress) and four existing Google/IBM certifications.
 - [x] Verify desktop/mobile layout, research navigation, and existing tests; save without publishing.
+
+# Sillage responsive refinement
+- [x] Keep the existing UX research + design + engineering wording unchanged.
+- [x] Balance tablet grids, simplify narrow-screen reading layouts, and preserve touch-friendly controls.
+- [x] Verify all five project pages, filters, navigation, motion, and layouts from 320px to wide desktop.
