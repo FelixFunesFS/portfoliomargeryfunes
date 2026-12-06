@@ -60,3 +60,9 @@
 # Portrait and volcano caption
 - [x] Blend the uploaded portrait beneath the desktop Shared context / Clear decisions statement and update the volcano caption in both languages.
 - [x] Verify portrait loading, text separation, and bilingual captions on desktop and phones.
+
+# Career dates, mobile portrait, and app entry points
+- [x] Correct Air Force dates to 2001–2009 and Boeing dates to 2009–2021, including archived career displays.
+- [x] Show the blended profile portrait on phones and tablets without covering the statement.
+- [ ] Verify and link the five apps to their sign-in or staff-access entry pages.
+- [ ] Check bilingual dates, portrait loading, app links, and phone/tablet/desktop layouts.

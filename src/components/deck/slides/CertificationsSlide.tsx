@@ -14,8 +14,8 @@ const certs = [
 ];
 
 const career = [
-  { role: 'Aircraft Systems Specialist', years: '2016–2018', org: 'US Air Force' },
-  { role: 'Senior Systems Analyst', years: '2018–2021', org: 'DOD/Boeing Contract' },
+  { role: 'Aircraft Systems Specialist', years: '2001–2009', org: 'US Air Force' },
+  { role: 'Senior Systems Analyst', years: '2009–2021', org: 'DOD/Boeing Contract' },
   { role: 'UX Designer & Automation Lead', years: '2021–2023', org: 'Military Systems' },
   { role: 'UX/UI Designer', years: '2023–Present', org: 'Freelance/Contract' },
 ];

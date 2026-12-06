@@ -41,6 +41,12 @@ describe('measured, human wording', () => {
 });
 
 describe('background stays true to the owner’s account', () => {
+  test('Air Force service dates are 2001–2009', () => {
+    expect(careerFoundation.find((item) => item.organization === 'U.S. Air Force')?.years).toBe('2001–2009');
+  });
+  test('Boeing employment dates are 2009–2021', () => {
+    expect(careerFoundation.find((item) => item.organization.includes('Boeing'))?.years).toBe('2009–2021');
+  });
   test('Air Force role is C-17 maintenance planning and documentation, not avionics or flight-line work', () => {
     const airForce = careerFoundation.find((item) => item.organization === 'U.S. Air Force');
     expect(airForce.role).toBe('C-17 maintenance planner and documentation specialist');

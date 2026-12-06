@@ -220,7 +220,6 @@ html:has(.sillage-preview[data-sil-scroll='smooth']) { scroll-behavior: auto; }
   .sillage-preview .sil-intro-copy, .sillage-preview .sil-feature-body, .sillage-preview .sil-enterprise, .sillage-preview .sil-expertise-body, .sillage-preview .sil-about { gap: 40px; }
   .sillage-preview .sil-credentials { grid-template-columns: 1fr; gap: 28px; }
   .sillage-preview .sil-expertise-body { grid-template-columns: 1fr; margin-top: 48px; }
-  .sillage-preview .sil-expertise-aside { display: none; }
   .sillage-preview .sil-about { grid-template-columns: 1fr; }
   .sillage-preview .sil-contact-email { font-size: 28px; }
 }
@@ -342,7 +341,10 @@ html:has(.sillage-preview[data-sil-scroll='smooth']) { scroll-behavior: auto; }
   .sillage-preview .sil-filter:nth-child(n+4) { border-bottom: 0; }
   .sillage-preview .sil-enterprise, .sillage-preview .sil-credentials, .sillage-preview .sil-expertise-body { grid-template-columns: 1fr; gap: 32px; }
   .sillage-preview .sil-expertise-body { margin-top: 48px; }
-  .sillage-preview .sil-expertise-aside { display: none; }
+  .sillage-preview .sil-expertise-aside { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 24px; align-items: center; }
+  .sillage-preview .sil-expertise-aside > .sil-label { grid-column: 1; }
+  .sillage-preview .sil-aside-statement { grid-column: 1; font-size: 40px; margin-block: 12px; }
+  .sillage-preview .sil-profile-portrait { grid-column: 2; grid-row: 1 / span 2; max-width: 280px; justify-self: end; }
   .sillage-preview .sil-detail-head h1 { font-size: 60px; }
   .sillage-preview .sil-detail-body { gap: 40px; }
   .sillage-preview .sil-decisions li { grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1fr); }
@@ -389,6 +391,8 @@ html:has(.sillage-preview[data-sil-scroll='smooth']) { scroll-behavior: auto; }
   .sillage-preview .sil-contact h2 > svg { width: 56px; height: 56px; right: 0; }
   .sillage-preview .sil-credential-list { grid-template-columns: 1fr; gap: 16px; }
   .sillage-preview .sil-service-title h3 { font-size: 27px; }
+  .sillage-preview .sil-expertise-aside { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .sillage-preview .sil-profile-portrait { grid-column: 1; grid-row: auto; width: 100%; max-width: 240px; justify-self: start; }
 }
 @media (pointer: coarse) {
   .sillage-preview.sil-menu-panel nav a, .sillage-preview.sil-menu-panel > a { min-height: 44px; }
