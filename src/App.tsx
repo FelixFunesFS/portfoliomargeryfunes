@@ -11,6 +11,7 @@ import SoulTrainsCaseStudy from "./pages/SoulTrainsCaseStudy";
 import CapabilitiesDeck from "./pages/CapabilitiesDeck";
 import Servicios from "./pages/Servicios";
 import SillagePreview from "./pages/SillagePreview";
+import SillageProject from "./pages/SillageProject";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -31,6 +32,7 @@ const App = () => (
           <Route path="/capabilities" element={<CapabilitiesDeck />} />
           <Route path="/servicios" element={<Servicios />} />
           <Route path="/sillage-preview" element={<SillagePreview />} />
+          <Route path="/sillage-preview/work/:projectId" element={<SillageProject />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

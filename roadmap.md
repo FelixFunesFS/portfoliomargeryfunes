@@ -14,3 +14,11 @@
 
 # Homepage switch
 - [x] Keep the original design as the homepage; add a visible button that opens the Sillage design.
+
+# Sillage senior rebuild
+- [ ] Lead with niche and "what I do"; correct Air Force/Boeing role to C-17 maintenance planning and documentation; measured wording.
+- [ ] Rework five project cards: result title, critical problem, where it stands, real working screen.
+- [ ] Add drill-down page per project with tabs: problem, decisions, edge cases, user journey, what I built.
+- [ ] Capture signed-in screens (kiosk, session bank, estimate builder, admin, stations) from the other projects' code with sample data only.
+- [ ] Add fun facts (rock climbing, fishing, hosting trips to El Salvador) to the About section.
+- [ ] Tests for project rules and measured wording; verify phone/tablet/desktop.

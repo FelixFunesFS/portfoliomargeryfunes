@@ -1,14 +1,58 @@
 import { describe, expect, test } from 'bun:test';
 import { selectedProjects } from './pwaProjects';
+import { careerFoundation, funFacts } from './previewData';
+
+const ids = ['soul-trains', 'drake', 'rooted', 'ernest', 'campout'];
+const copyOf = (project) => JSON.stringify({ ...project, study: undefined, screens: project.screens.map(({ alt, caption }) => ({ alt, caption })) });
 
 describe('five highest-impact capabilities per requested PWA', () => {
-  for (const id of ['soul-trains', 'drake', 'rooted', 'ernest', 'campout']) {
+  for (const id of ids) {
     test(`${id} has exactly five highlights`, () => {
-      const project = selectedProjects.find((item) => item.id === id);
-      expect(project?.highlights).toHaveLength(5);
+      expect(selectedProjects.find((item) => item.id === id)?.highlights).toHaveLength(5);
     });
   }
   test('the selected roster includes all five requested apps', () => {
-    expect(selectedProjects.map((project) => project.id).sort()).toEqual(['campout', 'drake', 'ernest', 'rooted', 'soul-trains']);
+    expect(selectedProjects.map((project) => project.id).sort()).toEqual([...ids].sort());
+  });
+});
+
+describe('each project leads with its result, problem, decisions, and current standing', () => {
+  for (const id of ids) {
+    test(`${id} carries the full senior write-up`, () => {
+      const project = selectedProjects.find((item) => item.id === id);
+      for (const field of ['resultTitle', 'role', 'intro', 'problemShort', 'problem', 'status']) expect(project[field].trim().length).toBeGreaterThan(10);
+      expect(project.resultTitle).not.toBe(project.title);
+      expect(project.decisions.length).toBeGreaterThanOrEqual(2);
+      for (const decision of project.decisions) for (const part of ['choice', 'over', 'why']) expect(decision[part].trim().length).toBeGreaterThan(10);
+      expect(project.edgeCases.length).toBeGreaterThanOrEqual(3);
+      expect(project.journey.length).toBeGreaterThanOrEqual(4);
+      expect(new Set(project.journey.map((step) => step.actor)).size).toBeGreaterThanOrEqual(2);
+      expect(project.screens.length).toBeGreaterThanOrEqual(1);
+    });
+  }
+});
+
+describe('measured, human wording', () => {
+  const banned = /\b(never|always|zero|guarantee\w*|eliminat\w*|flawless|perfect\w*|seamless\w*|cutting-edge|game-chang\w*|passionate|leverag\w*|testament)\b|100%/i;
+  test('project and background copy avoids absolutes and marketing phrases', () => {
+    const copy = [...selectedProjects.map(copyOf), JSON.stringify(careerFoundation), JSON.stringify(funFacts)].join(' ');
+    expect(copy.match(banned)?.[0]).toBeUndefined();
+  });
+});
+
+describe('background stays true to the owner’s account', () => {
+  test('Air Force role is C-17 maintenance planning and documentation, not avionics or flight-line work', () => {
+    const airForce = careerFoundation.find((item) => item.organization === 'U.S. Air Force');
+    expect(airForce.role).toBe('C-17 maintenance planner and documentation specialist');
+    expect(JSON.stringify(careerFoundation)).not.toMatch(/avionics|flight line|flight-line|Aircraft Systems Specialist/i);
+  });
+  test('Boeing role is tied to C-17 engines', () => {
+    expect(careerFoundation.find((item) => item.organization.includes('Boeing')).role).toContain('C-17 engines');
+  });
+  test('fun facts are rock climbing, fishing, and hosting trips to El Salvador', () => {
+    expect(funFacts).toHaveLength(3);
+    expect(funFacts.join(' ')).toMatch(/rock climb/i);
+    expect(funFacts.join(' ')).toMatch(/fish/i);
+    expect(funFacts.join(' ')).toMatch(/El Salvador.*host and guide/i);
   });
 });
