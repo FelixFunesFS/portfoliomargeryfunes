@@ -370,9 +370,6 @@ html:has(.sillage-preview[data-sil-scroll='smooth']) { scroll-behavior: auto; }
 /* Small tablets need reading width, not compressed desktop columns. */
 @media (max-width: 700px) {
   .sillage-preview .sil-name { padding-block: 12px 24px; }
-  .sillage-preview .sil-wordmark { font-size: 28px; line-height: 1.25; }
-  .sillage-preview .sil-ink { -webkit-text-stroke: 0; }
-  .sillage-preview .sil-ink::before, .sillage-preview .sil-ink::after { display: none; }
   .sillage-preview .sil-hero-actions { width: 100%; }
   .sillage-preview .sil-project-grid { grid-template-columns: minmax(0, 1fr); }
   .sillage-preview .sil-project:nth-child(n) { grid-column: 1; }
