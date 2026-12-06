@@ -118,7 +118,7 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
           <div className="sil-about-photos" role="region" aria-label={t('Life off the clock')} tabIndex={0}>
             <figure><img src={familyPhoto.url} width={768} height={1024} loading="lazy" decoding="async" alt={t('Margery with her twin daughters and colorful macaws.')} /><figcaption className="sil-label">{t('My twin daughters & me')}</figcaption></figure>
             <figure><img src={fishingPhoto.url} width={768} height={1366} loading="lazy" decoding="async" alt={t('Margery holding her catch on a fishing boat.')} /><figcaption className="sil-label">{t('Out fishing')}</figcaption></figure>
-            <figure><img src={craterPhoto.url} width={768} height={1025} loading="lazy" decoding="async" alt={t('Two travelers overlooking a volcanic crater in El Salvador, raising peace signs.')} /><figcaption className="sil-label">{t('On top of a volcano in El Salvador')}</figcaption></figure>
+            <figure><img src={craterPhoto.url} width={768} height={1025} loading="lazy" decoding="async" alt={t('Two travelers overlooking a volcanic crater in El Salvador, raising peace signs.')} /><figcaption className="sil-label">{t('Climbed Volcán Izalco, El Salvador')}</figcaption></figure>
           </div>
         </section>
 

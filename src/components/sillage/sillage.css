@@ -226,8 +226,9 @@ html:has(.sillage-preview[data-sil-scroll='smooth']) { scroll-behavior: auto; }
 }
 @media (max-width: 540px) {
   .sillage-preview { --sil-gutter: 18px; }
-  .sillage-preview .sil-about-photos { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 12px; }
-  .sillage-preview .sil-about-photos figure { flex: 0 0 72%; scroll-snap-align: start; }
+  .sillage-preview .sil-about-photos { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 0; }
+  .sillage-preview .sil-about-photos::-webkit-scrollbar { display: none; }
+  .sillage-preview .sil-about-photos figure { flex: 0 0 72%; scroll-snap-align: center; scroll-snap-stop: always; }
   .sillage-preview .sil-section { padding-block: 56px; }
   .sillage-preview h2 { font-size: 40px; }
   .sillage-preview .sil-hero { padding-top: 14px; }

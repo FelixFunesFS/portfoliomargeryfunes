@@ -57,7 +57,7 @@ const spanish: Record<string, string> = {
   'I rock climb.': 'Me gusta escalar.', 'I fish.': 'Me gusta pescar.', 'I like to fish and rock climb.': 'Me gusta pescar y escalar.', 'Air Force + Boeing': 'Fuerza Aérea + Boeing', 'Results': 'Resultados', 'Tools': 'Herramientas', 'The goal': 'El objetivo', 'Constraints': 'Restricciones', 'What I did': 'Lo que hice', 'What I learned': 'Lo que aprendí',
   'I’m a mother of twin daughters.': 'Soy mamá de dos hijas gemelas.',
   'Life off the clock': 'Mi vida fuera del trabajo',
-  'My twin daughters & me': 'Mis hijas gemelas y yo', 'Out fishing': 'De pesca', 'On top of a volcano in El Salvador': 'En la cima de un volcán en El Salvador',
+  'My twin daughters & me': 'Mis hijas gemelas y yo', 'Out fishing': 'De pesca', 'Climbed Volcán Izalco, El Salvador': 'Escalé el Volcán de Izalco, El Salvador',
   'Margery smiling with colorful macaws.': 'Margery sonriendo con guacamayas de colores.',
   'Margery with her twin daughters and colorful macaws.': 'Margery con sus hijas gemelas y guacamayas de colores.',
   'Margery holding her catch on a fishing boat.': 'Margery mostrando su pesca en un barco.',
