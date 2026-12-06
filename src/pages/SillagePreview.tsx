@@ -6,6 +6,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import SillageNavigation from '@/components/sillage/SillageNavigation';
 import PwaProject from '@/components/sillage/PwaProject';
+import EnterpriseFlow from '@/components/sillage/EnterpriseFlow';
 import { useSillageMotion } from '@/components/sillage/useSillageMotion';
 import { approach, careerFoundation, contactEmail, contactLinkedIn, disciplines, education, enterpriseProjects, funFacts, selectedCredentials, services, type Discipline } from '@/components/sillage/previewData';
 import { localizedProjects, translator, translateData } from '@/components/sillage/localization';
@@ -80,6 +81,7 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
             </div>
             <div>
               <p className="sil-label">{t('Enterprise case studies')}</p>
+              <EnterpriseFlow language={language} />
               {enterpriseProjects.map((study) => <Link to={portfolioExperience(language, study.id)} key={study.id} className="sil-enterprise-link"><span>{t(study.title)}<small>{t(study.myRole.title)}</small>{study.keyOutcomes.map((outcome) => <small key={outcome}>{t(outcome)}</small>)}</span><ArrowUpRight aria-hidden="true" size={24} /></Link>)}
               <p className="sil-image-note">{t('Experience, not organizational endorsement. Case studies describe workflows without exposing internal operational data.')}</p>
             </div>

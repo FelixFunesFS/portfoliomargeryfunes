@@ -66,3 +66,7 @@
 - [x] Show the blended profile portrait on phones and tablets without covering the statement.
 - [x] Verify and link the five apps to their sign-in or staff-access entry pages.
 - [x] Check bilingual dates, portrait loading, app links, and phone/tablet/desktop layouts.
+# Enterprise visual artifacts
+- [x] Add evidence-based visuals for the three separate Air Force/Boeing workflows without new claims or internal data.
+- [x] Verify bilingual labels, keyboard access, and phone/tablet/desktop layouts.
+- [x] List the remaining motion and typography refinements not included in this pass.

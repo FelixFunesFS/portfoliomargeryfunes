@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import SillageNavigation from '@/components/sillage/SillageNavigation';
+import EnterpriseFlow from '@/components/sillage/EnterpriseFlow';
 import { useSillageMotion } from '@/components/sillage/useSillageMotion';
 import { enterpriseProjects } from '@/components/sillage/previewData';
 import { translator } from '@/components/sillage/localization';
@@ -50,6 +51,7 @@ export default function SillageExperience({ language = 'en' }: { language?: Port
             <div><dt className="sil-label">{t('Tools')}</dt><dd>{study.tools.join(' · ')}</dd></div>
           </dl>
         </header>
+        <EnterpriseFlow language={language} studyId={study.id} />
         <div className="sil-detail-body">
           <div className="sil-detail-story">
             <div><h2 className="sil-kicker">{t('The goal')}</h2><p>{t(study.projectGoal)}</p></div>
