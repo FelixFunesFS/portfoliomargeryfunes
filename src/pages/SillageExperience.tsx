@@ -51,14 +51,13 @@ export default function SillageExperience({ language = 'en' }: { language?: Port
             <div><dt className="sil-label">{t('Tools')}</dt><dd>{study.tools.join(' · ')}</dd></div>
           </dl>
         </header>
-        <EnterpriseFlow language={language} studyId={study.id} />
         <div className="sil-detail-body">
           <div className="sil-detail-story">
             <div><h2 className="sil-kicker">{t('The goal')}</h2><p>{t(study.projectGoal)}</p></div>
             <div><h2 className="sil-kicker">{t('The problem that mattered most')}</h2><p>{t(study.problem)}</p></div>
           </div>
           <div className="sil-detail-story">
-            <div><h2 className="sil-kicker">{t('What I built')}</h2><p>{t(study.solution)}</p></div>
+            <div><h2 className="sil-kicker">{t('What I built')}</h2><p>{t(study.solution)}</p><EnterpriseFlow language={language} studyId={study.id} /></div>
             <div><h2 className="sil-kicker">{t('Constraints')}</h2><p>{t(study.limitations)}</p></div>
           </div>
         </div>

@@ -118,6 +118,10 @@ export function useSillageMotion(rootRef: RefObject<HTMLDivElement>, paused: boo
         if (feature && title && !touch.matches) {
           gsap.fromTo(title, { xPercent: 38 }, { xPercent: 0, ease: 'power1.out', scrollTrigger: { trigger: feature, start: 'top bottom', end: 'top 20%', scrub: true } });
         }
+        const divider = root.querySelector('.sil-divider');
+        if (divider && policy.smoothScroll) divider.querySelectorAll('.sil-divider-line').forEach((line, index) => {
+          gsap.fromTo(line, { xPercent: index % 2 ? 40 : -40 }, { xPercent: 0, ease: 'none', scrollTrigger: { trigger: divider, start: 'top bottom', end: 'center center', scrub: true } });
+        });
         const arrow = root.querySelector('.sil-contact h2 > svg');
         if (arrow) gsap.fromTo(arrow, { rotate: -45, scale: 0.8 }, { rotate: 0, scale: 1, ease: 'power2.out', scrollTrigger: { trigger: arrow, start: 'top 95%', end: 'top 50%', scrub: true } });
       });

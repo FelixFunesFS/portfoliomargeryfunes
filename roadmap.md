@@ -78,3 +78,7 @@
 # Pinned full-bleed hero
 - [x] Pin the desktop hero for one viewport while the stencil letters disperse and the featured image expands edge-to-edge.
 - [x] Verify the complete sequence, reverse scrolling, navigation, route cleanup, and unchanged mobile/reduced-motion behavior.
+
+# Inline system views and enterprise divider
+- [x] Move enterprise diagrams into a compact pipeline under "What I built".
+- [x] Add a bilingual full-bleed divider before Air Force + Boeing with desktop-only scroll scrub.

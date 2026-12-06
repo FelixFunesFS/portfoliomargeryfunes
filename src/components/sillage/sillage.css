@@ -433,3 +433,22 @@ html:has(.sillage-preview[data-sil-scroll='smooth']) { scroll-behavior: auto; }
 @media (pointer: coarse) {
   .sillage-preview.sil-menu-panel nav a, .sillage-preview.sil-menu-panel > a { min-height: 44px; }
 }
+
+/* Inline enterprise pipeline (detail pages) */
+.sillage-preview .sil-flow-inline { margin: 28px 0 0; padding-top: 16px; border-top: 1px solid hsl(var(--sil-ink) / .2); }
+.sillage-preview .sil-flow-inline figcaption { margin-bottom: 12px; opacity: .7; }
+.sillage-preview .sil-flow-inline ol { display: flex; flex-wrap: wrap; gap: 8px 0; list-style: none; margin: 0; padding: 0; }
+.sillage-preview .sil-flow-inline li { display: flex; align-items: center; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+.sillage-preview .sil-flow-inline li strong { font-weight: 600; padding: 6px 10px; border: 1px solid hsl(var(--sil-ink) / .35); }
+.sillage-preview .sil-flow-inline li span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.sillage-preview .sil-flow-inline li + li::before { content: '→'; padding: 0 10px; opacity: .5; }
+@media (max-width: 700px) {
+  .sillage-preview .sil-flow-inline ol { flex-direction: column; align-items: flex-start; }
+  .sillage-preview .sil-flow-inline li + li::before { content: '↓'; padding: 4px 10px; }
+  .sillage-preview .sil-flow-inline li { flex-direction: column; align-items: flex-start; }
+}
+/* Full-bleed editorial divider before Air Force + Boeing */
+.sillage-preview .sil-divider { width: 100%; overflow: hidden; background: hsl(var(--sil-ink)); color: hsl(var(--sil-paper)); padding: clamp(48px, 9vw, 120px) 0; text-align: center; }
+.sillage-preview .sil-divider-line { margin: 0; font-family: 'Mozilla Headline', sans-serif; font-weight: 300; text-transform: uppercase; line-height: 1; font-size: clamp(26px, 6.2vw, 96px); white-space: nowrap; }
+.sillage-preview .sil-divider-line + .sil-divider-line { margin-top: .2em; opacity: .55; }
+@media (max-width: 700px) { .sillage-preview .sil-divider-line { white-space: normal; } }

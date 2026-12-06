@@ -12,4 +12,4 @@
 - Use balanced Sillage project columns and compact navigation at tablet widths, then a single reading column on small tablets and phones; keep responsive rules scoped so the original portfolio remains unchanged.
 - Render personal photos from CDN asset pointers in the shared bilingual About strip and responsive expertise aside; keep portrait blending in scoped CSS and text outside the image, so personal imagery stays compact and legible on phones, tablets, and desktops.
 - Render Air Force/Boeing enterprise studies at /experience/:studyId (and /servicios/experience/:studyId) from the existing case-study data, so enterprise detail stays in the Sillage style without reviving archived pages.
-- Keep enterprise workflow diagrams on their corresponding detail pages only; homepage summaries and arrows provide a single scannable entry point without duplicate evidence.
+- Keep enterprise workflow diagrams as a compact inline pipeline inside "What I built" on their detail pages only; the homepage uses one scrubbed full-bleed divider (desktop only, static elsewhere) before the enterprise summaries, so evidence is never duplicated.

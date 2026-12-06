@@ -71,6 +71,7 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
           <div className="sil-filters" role="group" aria-label={t('Filter selected work')}>{disciplines.map((category) => <Button key={category} variant="ghost" className="sil-filter sil-control" aria-pressed={filter === category} onClick={() => setFilter(category)}>{t(category)}</Button>)}</div>
           <p className="sr-only" aria-live="polite">{language === 'es' ? `${projects.length} de ${selectedProjects.length} proyectos` : `Showing ${projects.length} of ${selectedProjects.length} projects`}</p>
           <div className="sil-project-grid">{projects.map((project, index) => <PwaProject language={language} project={project} index={index} key={project.id} />)}</div>
+          <div className="sil-divider" role="presentation" aria-hidden="true"><p className="sil-divider-line">{t('Before small business software')}</p><p className="sil-divider-line">{t('C-17 schedules and records')}</p></div>
           <div className="sil-enterprise sil-section">
             <div>
               <p className="sil-label">{t('Air Force + Boeing / Where I learned it')}</p>
