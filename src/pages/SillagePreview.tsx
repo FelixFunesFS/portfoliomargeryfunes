@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import SillageNavigation from '@/components/sillage/SillageNavigation';
 import PwaProject from '@/components/sillage/PwaProject';
 import { useSillageMotion } from '@/components/sillage/useSillageMotion';
-import { approach, careerFoundation, contactEmail, contactLinkedIn, disciplines, enterpriseProjects, funFacts, selectedProjects, services, type Discipline } from '@/components/sillage/previewData';
+import { approach, careerFoundation, contactEmail, contactLinkedIn, disciplines, education, enterpriseProjects, funFacts, selectedCredentials, selectedProjects, services, type Discipline } from '@/components/sillage/previewData';
 import '@/components/sillage/sillage.css';
 
 function Wordmark() {
@@ -75,15 +75,21 @@ export default function SillagePreview() {
           </div>
         </section>
 
-        {featured?.study && <section className="sil-feature sil-section" aria-labelledby="sil-feature-title">
-          <div className="sil-feature-top sil-label"><span>In focus / North Charleston, SC</span><span>Research → product → operations</span></div>
-          <h2 id="sil-feature-title">Soul Train’s<br />Eatery.</h2>
-          <div className="sil-feature-body"><p>{featured.study.problem}</p><div><p>{featured.study.solution}</p><p className="sil-feature-artifacts">Personas · customer journeys · quote flows · portal architecture · automated workflows</p><Button asChild variant="outline" className="sil-cta sil-control"><Link to="/case-studies/soul-trains-eatery">Read the research <ArrowUpRight aria-hidden="true" /></Link></Button><p className="sil-feature-more"><Link to={`/sillage-preview/work/${featured.id}`} className="sil-text-link">See the build decisions <ArrowRight aria-hidden="true" size={18} /></Link></p></div></div>
-        </section>}
+        <section className="sil-credentials" aria-labelledby="sil-credentials-title">
+          <div className="sil-education">
+            <h2 id="sil-credentials-title" className="sil-label">Education & selected certifications</h2>
+            <h3>{education.institution}</h3>
+            <p>{education.program} · {education.pathway}</p>
+            <p className="sil-label sil-education-status">{education.status}</p>
+          </div>
+          <ul className="sil-credential-list" aria-label="Selected certifications">
+            {selectedCredentials.map((credential) => <li key={`${credential.issuer}-${credential.name}`}><span className="sil-label">{credential.issuer}</span><span>{credential.name}</span></li>)}
+          </ul>
+        </section>
 
         <section id="sil-expertise" className="sil-expertise sil-section" aria-labelledby="sil-expertise-title">
-          <div className="sil-section-head"><h2 id="sil-expertise-title">Research,<br />design, build.</h2><p>I do all three, so less gets lost between handoffs.</p></div>
-          <div className="sil-expertise-body"><div className="sil-expertise-aside"><p className="sil-label">How I work</p><p className="sil-aside-statement">One person.<br />Problem<br />to working<br />app.</p><Link to="/capabilities" className="sil-text-link">Capabilities deck <ArrowUpRight aria-hidden="true" size={18} /></Link></div><div className="sil-service-rows">{services.map((service, index) => <article className="sil-service" key={service.title}><div className="sil-service-title"><span className="sil-label">0{index + 1}</span><h3>{service.title}</h3></div><p>{service.description}</p><ul className="sil-methods sil-label">{service.methods.map((method) => <li key={method}>{method}</li>)}</ul><p className="sil-deliverable"><span className="sil-label">Deliverables / </span>{service.output}</p></article>)}</div></div>
+          <div className="sil-section-head"><h2 id="sil-expertise-title">Research, design<br />& engineering.</h2><p>I can carry a project from research to release or contribute within a team. I make the problem, decisions, and next steps clear for the people building alongside me.</p></div>
+          <div className="sil-expertise-body"><div className="sil-expertise-aside"><p className="sil-label">How I work</p><p className="sil-aside-statement">Shared context.<br />Clear decisions.</p><Link to="/capabilities" className="sil-text-link">Capabilities deck <ArrowUpRight aria-hidden="true" size={18} /></Link></div><div className="sil-service-rows">{services.map((service, index) => <article className="sil-service" key={service.title}><div className="sil-service-title"><span className="sil-label">0{index + 1}</span><h3>{service.title}</h3></div><p>{service.description}</p><ul className="sil-methods sil-label">{service.methods.map((method) => <li key={method}>{method}</li>)}</ul><p className="sil-deliverable"><span className="sil-label">Deliverables / </span>{service.output}</p></article>)}</div></div>
         </section>
 
         <section id="sil-approach" className="sil-approach sil-section" aria-labelledby="sil-approach-title"><div className="sil-section-head"><h2 id="sil-approach-title">How a project<br />goes.</h2><p>Start with the problem. Keep people involved. Test what gets built.</p></div><ol className="sil-process">{approach.map((step, index) => <li key={step.title}><span className="sil-step-number">0{index + 1}</span><h3>{step.title}</h3><p>{step.description}</p></li>)}</ol></section>

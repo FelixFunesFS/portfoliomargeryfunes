@@ -25,7 +25,7 @@
 
 # Ready next
 - [ ] Replace the four behavior-based result titles with measured results once the owner supplies numbers (Drake, Rooted, Ernest's, Campout).
-- [ ] Align the original portfolio's Air Force title ("Aircraft Systems Specialist" in the career timeline) with the owner's account once she confirms the wording.
+- [x] Keep the original portfolio's Air Force title unchanged, as the owner requested.
 - [ ] Give the Air Force and Boeing case studies Sillage-style drill-down pages (result, decisions, edge cases) like the five apps.
 - [ ] Add short screen recordings of each app's main flow to the drill-down pages.
 - [ ] Original homepage: a badge sits inside a paragraph and logs a browser warning; move it out.
@@ -35,3 +35,9 @@
 - [x] Adapt template reveals and desktop glide with native touch scrolling, live reduced-motion handling, and pause support.
 - [x] Verify browser motion, navigation, filtering, route teardown, desktop/mobile, and tests.
 - [ ] Purchased 21st CLI installation: blocked by interactive owner authentication; official MIT GSAP source adapted instead.
+
+# Sillage recruiter clarity
+- [x] Remove the repeated In focus section and retain Soul Train's research link in its drill-down.
+- [x] Balance independent delivery with teamwork; explicitly name applied AI engineering.
+- [x] Add compact WGU education (in progress) and four existing Google/IBM certifications.
+- [x] Verify desktop/mobile layout, research navigation, and existing tests; save without publishing.

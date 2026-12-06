@@ -15,11 +15,25 @@ export const funFacts = [
 export const contactEmail = 'envision@mkqconsulting.com';
 export const contactLinkedIn = 'https://www.linkedin.com/in/felixfunes';
 
+// Education status is owner-confirmed; selected certificates match the original portfolio.
+export const education = {
+  institution: 'Western Governors University',
+  program: 'Software Engineering',
+  pathway: 'Bachelor’s-to-master’s pathway',
+  status: 'Currently enrolled · In progress',
+};
+export const selectedCredentials = [
+  { issuer: 'Google', name: 'UX Design' },
+  { issuer: 'Google', name: 'UX Research & Test Early Designs' },
+  { issuer: 'IBM', name: 'Full Stack Software Developer' },
+  { issuer: 'IBM', name: 'AI Developer' },
+];
+
 export const services = [
   { title: 'UX Research', description: 'Understand what people need, where they get stuck, and what the product should solve first.', methods: ['User interviews', 'Journey mapping', 'Usability testing'], output: 'Research synthesis, personas, and prioritized opportunities.' },
   { title: 'UX Design', description: 'Turn complex tasks into clear, accessible experiences that work across screens.', methods: ['User flows', 'Prototyping', 'Design systems'], output: 'Wireframes, interactive prototypes, and interface specifications.' },
   { title: 'Full Stack Development', description: 'Connect the interface to the information and workflows behind it.', methods: ['React & TypeScript', 'APIs & databases', 'Low-code delivery'], output: 'Working applications, connected forms, and operational dashboards.' },
-  { title: 'AI Development & Automation', description: 'Reduce repetitive work with practical automation, and AI where it helps.', methods: ['Python & scripting', 'Workflow automation', 'AI integration'], output: 'Automated processes, validation checkpoints, and maintainable integrations.' },
+  { title: 'Applied AI Engineering & Automation', description: 'Use AI where it helps the task, and scripting where a clear rule is enough. Keep outputs reviewable and check the result.', methods: ['Python & scripting', 'Workflow automation', 'AI integration'], output: 'Automated processes, validation checkpoints, and maintainable integrations.' },
 ];
 export const approach = [
   { title: 'Understand', description: 'Interview users and stakeholders. Map the current experience and define the problem before choosing a solution.' },
