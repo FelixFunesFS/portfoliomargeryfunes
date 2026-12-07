@@ -504,6 +504,16 @@ html:has(.sillage-preview[data-sil-scroll='smooth']) { scroll-behavior: auto; }
 .sillage-preview .sil-work-shortcut-detail { color: hsl(var(--sil-secondary)); font-size: 14px; font-weight: 400; line-height: 1.4; text-transform: none; }
 .sillage-preview .sil-work-shortcut:is(:hover, [aria-current='location']) .sil-work-shortcut-detail { color: hsl(var(--sil-inverse-secondary)); }
 .sillage-preview .sil-work-shortcut:focus-visible { outline-offset: -4px; }
+.sillage-preview .sil-work-block { --sil-nav-h: 64px; }
+@media (min-width: 701px) {
+  .sillage-preview .sil-work-shortcuts { position: sticky; top: var(--sil-nav-h); z-index: 20; }
+  .sillage-preview .sil-work-shortcuts[data-stuck] .sil-work-shortcut { min-height: 52px; padding-block: 10px; }
+  .sillage-preview .sil-work-shortcuts[data-stuck] .sil-work-shortcut-detail { display: none; }
+  .sillage-preview .sil-work-list > .sil-work-row { scroll-margin-top: calc(var(--sil-nav-h) + 76px); }
+}
+@media (min-width: 701px) and (max-width: 1100px) {
+  .sillage-preview .sil-work-list > .sil-work-row { scroll-margin-top: calc(var(--sil-nav-h) + 128px); }
+}
 .sillage-preview .sil-work-stage { padding: 48px var(--sil-gutter) 0; }
 .sillage-preview .sil-work-list { display: grid; gap: 96px; }
 .sillage-preview .sil-work-row { min-width: 0; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: center; scroll-margin-top: 84px; }

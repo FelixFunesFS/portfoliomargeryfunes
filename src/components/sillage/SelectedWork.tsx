@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -34,12 +34,30 @@ function Shot({ project, eager = false }: { project: Project; eager?: boolean })
 export default function SelectedWork({ projects, language }: { projects: Project[]; language: PortfolioLanguage }) {
   const t = translator(language);
   const [active, setActive] = useState(projects[0]?.id ?? '');
+  const [stuck, setStuck] = useState(false);
+  const stripRef = useRef<HTMLElement>(null);
+  const lockUntil = useRef(0);
+  const fullHeight = useRef(0);
+
+  // Compacting the stuck strip must not shift the rows below, so the lost height is returned as margin.
+  useLayoutEffect(() => {
+    const strip = stripRef.current;
+    if (!strip) return;
+    if (!stuck) { strip.style.marginBottom = ''; fullHeight.current = strip.offsetHeight; return; }
+    strip.style.marginBottom = `${Math.max(0, fullHeight.current - strip.offsetHeight)}px`;
+  }, [stuck]);
 
   useEffect(() => {
     let frame = 0;
     const update = () => {
       frame = 0;
       const navigationHeight = document.querySelector('.sil-navigation')?.getBoundingClientRect().height ?? 60;
+      const strip = stripRef.current;
+      strip?.parentElement?.style.setProperty('--sil-nav-h', `${navigationHeight}px`);
+      const stripTop = strip?.getBoundingClientRect().top ?? Infinity;
+      const blockTop = strip?.parentElement?.getBoundingClientRect().top ?? Infinity;
+      setStuck(stripTop <= navigationHeight + 1 && blockTop < navigationHeight - 1);
+      if (performance.now() < lockUntil.current) return;
       const threshold = navigationHeight + window.innerHeight * 0.3;
       let current = projects[0]?.id ?? '';
       for (const project of projects) {
@@ -63,11 +81,11 @@ export default function SelectedWork({ projects, language }: { projects: Project
   }, [projects]);
 
   return (
-    <>
-      <nav className="sil-work-shortcuts" aria-label={t('Jump to a project')}>
+    <div className="sil-work-block">
+      <nav ref={stripRef} data-stuck={stuck || undefined} className="sil-work-shortcuts" aria-label={t('Jump to a project')}>
         {projects.map((project, index) => (
           <Button asChild variant="ghost" key={project.id} className="sil-control sil-work-shortcut">
-            <a href={`#sil-work-${project.id}`} aria-current={active === project.id ? 'location' : undefined} onClick={() => setActive(project.id)}>
+            <a href={`#sil-work-${project.id}`} aria-current={active === project.id ? 'location' : undefined} onClick={() => { lockUntil.current = performance.now() + 1400; setActive(project.id); }}>
               <span className="sil-work-shortcut-heading"><span className="sil-label">0{index + 1}</span><span>{t(project.shortcut.domain)}</span></span>
               <span className="sil-work-shortcut-detail">{t(project.shortcut.detail)}</span>
             </a>
@@ -78,12 +96,12 @@ export default function SelectedWork({ projects, language }: { projects: Project
         <div className="sil-work-list">
           {projects.map((project, index) => (
             <article className="sil-work-row" id={`sil-work-${project.id}`} aria-labelledby={`sil-work-title-${project.id}`} tabIndex={-1} key={project.id} style={{ ['--i' as string]: index }}>
-              <Shot project={project} eager={index === 0} />
+              <Shot project={project} eager />
               <Summary project={project} index={index} language={language} />
             </article>
           ))}
         </div>
       </div>
-    </>
+    </div>
   );
 }
