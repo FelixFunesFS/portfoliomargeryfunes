@@ -23,7 +23,10 @@ function Summary({ project, index, language, compact = false }: { project: Proje
     <div className="sil-wl-copy">
       <p className="sil-label">0{index + 1} / {project.title} — {project.context}</p>
       <h3><Link to={to}>{project.resultTitle}</Link></h3>
-      {!compact && <p className="sil-wl-problem">{project.problemShort}</p>}
+      {!compact && <dl className="sil-project-facts sil-wl-facts">
+        <div><dt className="sil-label">{t('The problem')}</dt><dd>{project.problemShort}</dd></div>
+        <div><dt className="sil-label">{t('What I decided')}</dt><dd>{project.decisions[0].choice}.</dd></div>
+      </dl>}
       <div className="sil-project-actions">
         <Link to={to} className="sil-text-link">{t('Decisions, edge cases, user journey ')}<ArrowRight aria-hidden="true" size={18} /></Link>
         {!compact && <a href={project.signInUrl} target="_blank" rel="noopener noreferrer" className="sil-text-link">{t('Open sign-in page ')}<ArrowUpRight aria-hidden="true" size={18} /></a>}

@@ -73,7 +73,7 @@ export const selectedProjects: PwaProject[] = [
     ],
   },
   {
-    id: 'drake', title: "Drake Movement Studio", context: "Fitness studio / Members, coaches, front desk", url: "https://www.drake.fitness", signInUrl: "https://www.drake.fitness/auth", site: "drake.fitness",
+    id: 'drake', title: "Drake Fitness", context: "Fitness studio / Charleston, SC", url: "https://www.drake.fitness", signInUrl: "https://www.drake.fitness/auth", site: "drake.fitness",
     categories: ['UX Design', 'Systems Architecture', 'Automation', 'PWA & Field'], screens: projectScreens["drake"],
     resultTitle: "Bookings, credits, and check-ins that match",
     role: 'UX research, design, and engineering',
@@ -108,7 +108,7 @@ export const selectedProjects: PwaProject[] = [
     ],
   },
   {
-    id: 'ernest', title: "Ernest’s Easy Invoices", context: "Contractors / Estimates and invoices", url: "https://contractorchs.com", signInUrl: "https://contractorchs.com/login", site: "contractorchs.com",
+    id: 'ernest', title: "ContractorPro", context: "Ernest’s Easy Invoices / Charleston, SC", url: "https://contractorchs.com", signInUrl: "https://contractorchs.com/login", site: "contractorchs.com",
     categories: ['UX Design', 'Systems Architecture', 'Automation', 'PWA & Field'], screens: projectScreens["ernest"],
     resultTitle: "The same total on the estimate, the invoice, and the PDF",
     role: 'UX research, design, and engineering',
@@ -143,7 +143,7 @@ export const selectedProjects: PwaProject[] = [
     ],
   },
   {
-    id: 'campout', title: "Melanated Campout", context: "Outdoor event / Check-in and stations", url: "https://go.melanatedcampout.com", signInUrl: "https://go.melanatedcampout.com/staff", site: "go.melanatedcampout.com",
+    id: 'campout', title: "Melanated Campout", context: "Outdoor event / Atlanta, GA", url: "https://go.melanatedcampout.com", signInUrl: "https://go.melanatedcampout.com/staff", site: "go.melanatedcampout.com",
     categories: ['UX Design', 'Systems Architecture', 'Automation', 'PWA & Field'], screens: projectScreens["campout"],
     resultTitle: "Scans that hold until the signal comes back",
     role: 'UX research, design, and engineering',

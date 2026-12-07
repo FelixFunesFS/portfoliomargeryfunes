@@ -57,6 +57,20 @@ describe('background stays true to the owner’s account', () => {
   });
 });
 
+describe('owner-confirmed business names and locations', () => {
+  const expected = {
+    'soul-trains': ["Soul Train’s Eatery", 'Catering / North Charleston, SC'],
+    drake: ['Drake Fitness', 'Fitness studio / Charleston, SC'],
+    ernest: ['ContractorPro', 'Ernest’s Easy Invoices / Charleston, SC'],
+    campout: ['Melanated Campout', 'Outdoor event / Atlanta, GA'],
+  };
+  for (const [id, [title, context]] of Object.entries(expected)) test(`${id} uses the confirmed business identity`, () => {
+    const project = selectedProjects.find((item) => item.id === id);
+    expect(project.title).toBe(title);
+    expect(project.context).toBe(context);
+  });
+});
+
 describe('live app links open the real sign-in pages', () => {
   const expected = { 'soul-trains': 'https://www.soultrainseatery.com/admin/auth', drake: 'https://www.drake.fitness/auth', ernest: 'https://contractorchs.com/login', campout: 'https://go.melanatedcampout.com/staff' };
   for (const [id, url] of Object.entries(expected)) test(`${id} links to its sign-in page`, () => {

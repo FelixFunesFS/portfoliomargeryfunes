@@ -87,3 +87,7 @@
 - [x] Add English and Spanish Software & AI pages with a persistent track switch and evidence-backed technical selection.
 - [x] Reuse shared project details, opening implementation first and preserving track across project/language navigation.
 - [x] Verify track switching, implementation and edge-case tabs, Spanish project identity, phone menu, and five viewport widths; 41 regression tests pass.
+
+# Work layout comparison
+- [x] Correct business names and locations; show only the problem and main decision on cards.
+- [x] Compare Editorial rows and Split index in English and Spanish on desktop and phones; verify motion, reduced motion, selection, and overflow.

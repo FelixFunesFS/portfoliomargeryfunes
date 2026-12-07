@@ -154,7 +154,7 @@ const spanishProjects: Record<string, ProjectCopy> = {
     ],
   },
   drake: {
-    context: 'Estudio de fitness / Miembros, entrenadores y recepción', resultTitle: 'Reservas, créditos y asistencia que coinciden', role: 'Investigación UX, diseño e ingeniería',
+    context: 'Estudio de fitness / Charleston, Carolina del Sur', resultTitle: 'Reservas, créditos y asistencia que coinciden', role: 'Investigación UX, diseño e ingeniería',
     intro: 'Diseñé y desarrollé las áreas de miembros, entrenadores y recepción, desde el calendario público hasta la facturación.',
     problemShort: 'Una plaza, un crédito y un registro de asistencia deben coincidir.',
     problem: 'Una plaza en clase, un crédito y un registro de asistencia son tres registros que deben coincidir. Si dos personas reservan la última plaza a la vez o alguien cancela, la recepción acaba resolviendo cualquier diferencia.',
@@ -218,7 +218,7 @@ const spanishProjects: Record<string, ProjectCopy> = {
     ],
   },
   ernest: {
-    context: 'Contratistas / Presupuestos y facturas', resultTitle: 'El mismo total en el presupuesto, la factura y el PDF', role: 'Investigación UX, diseño e ingeniería',
+    context: 'Ernest’s Easy Invoices / Charleston, Carolina del Sur', resultTitle: 'El mismo total en el presupuesto, la factura y el PDF', role: 'Investigación UX, diseño e ingeniería',
     intro: 'Diseñé y desarrollé ContractorPro, una aplicación de presupuestos y facturación para contratistas que trabajan en inglés y español.',
     problemShort: 'Si cada pantalla calcula por su cuenta, el presupuesto, la factura y el PDF pueden diferir.',
     problem: 'Los contratistas cobran de distintas maneras: mano de obra y materiales, o solo mano de obra con materiales como referencia. Si cada pantalla calcula por separado, los documentos pueden mostrar totales distintos y el cliente nota la diferencia.',
@@ -250,7 +250,7 @@ const spanishProjects: Record<string, ProjectCopy> = {
     ],
   },
   campout: {
-    context: 'Evento al aire libre / Registro y estaciones', resultTitle: 'Escaneos que se conservan hasta recuperar la señal', role: 'Investigación UX, diseño e ingeniería',
+    context: 'Evento al aire libre / Atlanta, GA', resultTitle: 'Escaneos que se conservan hasta recuperar la señal', role: 'Investigación UX, diseño e ingeniería',
     intro: 'Diseñé y desarrollé las herramientas de registro y estaciones para el personal: pulseras, entrada, comidas, bebidas y equipos.',
     problemShort: 'Un escaneo que falla sin aviso puede duplicar u omitir un registro.',
     problem: 'En un evento al aire libre no siempre hay conexión estable. El personal escanea pulseras en la entrada y en las estaciones. Un fallo sin aviso puede contar a alguien dos veces o dejarlo sin registrar.',

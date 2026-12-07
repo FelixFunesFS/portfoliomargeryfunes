@@ -20,7 +20,6 @@ export default function PwaProject({ project, index, language = 'en' }: { projec
       <dl className="sil-project-facts">
         <div><dt className="sil-label">{t('The problem')}</dt><dd>{project.problemShort}</dd></div>
         <div><dt className="sil-label">{t('What I decided')}</dt><dd>{project.decisions[0].choice}.</dd></div>
-        <div><dt className="sil-label">{t('Where it stands')}</dt><dd>{project.status}</dd></div>
       </dl>
       <div className="sil-project-actions">
         <Link to={to} className="sil-text-link">{t('Decisions, edge cases, user journey ')}<ArrowRight aria-hidden="true" size={18} /></Link>
