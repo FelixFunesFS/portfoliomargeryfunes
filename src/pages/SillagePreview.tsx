@@ -7,6 +7,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import SillageNavigation from '@/components/sillage/SillageNavigation';
 import SelectedWork from '@/components/sillage/SelectedWork';
+import { resolveMobilePreview } from '@/components/sillage/mobilePreview';
 import CareerRecognition from '@/components/sillage/CareerRecognition';
 import { useSillageMotion } from '@/components/sillage/useSillageMotion';
 import { careerFoundation, contactEmail, contactLinkedIn, education, enterpriseProjects, funFacts, priorEducation, selectedCredentials, services } from '@/components/sillage/previewData';
@@ -28,9 +29,7 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
   const offerings = t('Field workflows + cloud applications + internal tools');
   const { hash } = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
-  const requestedPreview = searchParams.get('mobile-preview');
-  const mobilePreview = requestedPreview === 'editorial' || requestedPreview === 'visual'
-    ? requestedPreview : import.meta.env.DEV ? 'editorial' : undefined;
+  const mobilePreview = resolveMobilePreview(searchParams.get('mobile-preview'));
   const choosePreview = (variant: 'editorial' | 'visual') => {
     const next = new URLSearchParams(searchParams);
     next.set('mobile-preview', variant);
