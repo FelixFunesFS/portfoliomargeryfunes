@@ -130,10 +130,7 @@
 .sillage-preview .sil-award-docket > li { min-width: 0; padding: 28px; border-top: 1px solid hsl(var(--sil-rule)); }
 .sillage-preview .sil-award-docket > li:nth-child(odd) { border-right: 1px solid hsl(var(--sil-rule)); padding-left: 0; }
 .sillage-preview .sil-award-docket > li:nth-child(even) { padding-right: 0; }
-.sillage-preview .sil-award-meta { display: flex; align-items: start; gap: 16px; color: hsl(var(--sil-secondary)); }
-.sillage-preview .sil-award-meta .sil-label { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; }
-.sillage-preview .sil-award-meta > span { flex-shrink: 0; }
-.sillage-preview .sil-award-docket h3 { font-size: 22px; line-height: 1.2; margin: 16px 0; }
+.sillage-preview .sil-award-docket h3 { font-size: 22px; line-height: 1.2; margin: 0 0 16px; }
 .sillage-preview .sil-award-docket blockquote p { font-size: 16px; line-height: 1.55; max-width: 65ch; }
 .sillage-preview .sil-award-docket figcaption { margin-top: 16px; color: hsl(var(--sil-secondary)); font-size: 12px; }
 .sillage-preview .sil-recognition-section > .sil-image-note { font-size: 12px; }

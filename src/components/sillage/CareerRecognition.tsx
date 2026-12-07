@@ -14,10 +14,9 @@ export default function CareerRecognition({ language }: { language: PortfolioLan
       <figcaption className="sil-label">{t(careerRecognition.airForce.source)}</figcaption>
     </figure>
     <ol className="sil-award-docket">
-      {careerRecognition.boeing.documents.map((document, index) => <li key={document.title}>
-        <div className="sil-award-meta"><span className="sil-label" aria-hidden="true">0{index + 1}</span><p className="sil-label">{t(document.program)}</p></div>
+      {careerRecognition.boeing.documents.map((document) => <li key={document.title}>
         <h3>{t(document.title)}</h3>
-        <figure><blockquote><p>“{t(document.excerpt)}”</p></blockquote><figcaption className="sil-label">{t(document.authority)}</figcaption></figure>
+        <figure><blockquote><p>“{t(document.excerpt)}”</p></blockquote><figcaption className="sil-label">{t(document.award)}{document.authority ? <> · {t(document.authority)}</> : null}</figcaption></figure>
       </li>)}
     </ol>
   </section>;

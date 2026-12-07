@@ -122,3 +122,7 @@
 - [x] Broaden the bilingual introduction and hero descriptor beyond case-study feature lists.
 - [x] Consolidate the career origin story in About and remove the recognition heading tally across tracks.
 - [x] Verify the updated sections at phone, tablet, and desktop widths and run existing tests.
+
+# Recognition attribution cleanup
+- [x] State the company name once in the recognition header; cards lead with their title and close with award type plus signing authority; the résumé line drops the award tally.
+- [x] Regenerate both résumé PDFs and verify both tracks and languages at desktop and phone widths; 4 attribution tests pass.
