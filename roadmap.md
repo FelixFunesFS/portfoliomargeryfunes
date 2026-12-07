@@ -149,3 +149,7 @@
 # Consolidated engineering discipline
 - [x] Combine full-stack development and applied AI into one bilingual discipline, retaining automation and the scripting-to-AI career context.
 - [x] Regenerate both two-page résumé PDFs; verify the three disciplines and explicit applied AI heading in both languages at 320, 390, 768, and 1189px, with no overflow or runtime errors; all 60 tests pass.
+
+# Expertise clarity
+- [x] Keep How I work and the portrait, remove the competing slogan, and streamline the bilingual section introduction and engineering description.
+- [x] Verify both languages and portfolio tracks at 1189, 768, and 390px with loaded portraits, no horizontal overflow or runtime errors, and all 60 tests passing.

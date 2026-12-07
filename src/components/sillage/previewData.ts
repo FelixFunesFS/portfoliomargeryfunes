@@ -51,7 +51,7 @@ export const selectedCredentials = [
 export const services = [
   { title: 'UX Research', description: 'Understand what people need, where they get stuck, and what the product should solve first.', methods: ['User interviews', 'Journey mapping', 'Usability testing'], output: 'Research synthesis, personas, and prioritized opportunities.' },
   { title: 'UX Design', description: 'Turn complex tasks into clear, accessible experiences that work across screens.', methods: ['User flows', 'Prototyping', 'Design systems'], output: 'Wireframes, interactive prototypes, and interface specifications.' },
-  { title: 'Full-Stack & Applied AI Engineering', description: 'I build applications, connect systems, and automate repetitive work. My automation experience started with scripting; today I also use AI to handle tasks beyond fixed rules, with checks people can review.', methods: ['React & TypeScript', 'APIs & databases', 'Python & scripting', 'Workflow automation', 'AI integration'], output: 'Working applications, connected workflows, and AI-assisted tools with validation checkpoints.' },
+  { title: 'Full-Stack & Applied AI Engineering', description: 'Build resilient applications, connect backend systems, and automate workflows using code, APIs, and AI with human review checkpoints.', methods: ['React & TypeScript', 'APIs & databases', 'Python & scripting', 'Workflow automation', 'AI integration'], output: 'Working applications, connected workflows, and AI-assisted tools with validation checkpoints.' },
 ];
 export const approach = [
   { title: 'Understand', description: 'Interview users and stakeholders. Map the current experience and define the problem before choosing a solution.' },

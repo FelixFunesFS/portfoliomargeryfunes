@@ -202,8 +202,7 @@
 .sillage-preview .sil-expertise { background: hsl(var(--sil-ink)); color: hsl(var(--sil-paper)); }
 .sillage-preview .sil-expertise .sil-section-head > p { color: hsl(var(--sil-inverse-secondary)); }
 .sillage-preview .sil-expertise-body { display: grid; grid-template-columns: 1fr 1.5fr; gap: 80px; margin-top: 80px; }
-.sillage-preview .sil-aside-statement { font-family: 'Sillage Mozilla', Arial, sans-serif; font-size: 56px; line-height: 1; text-transform: uppercase; margin-block: 36px; }
-.sillage-preview .sil-expertise-aside { isolation: isolate; background: hsl(var(--sil-ink)); }
+.sillage-preview .sil-expertise-aside { display: flex; flex-direction: column; gap: 24px; isolation: isolate; background: hsl(var(--sil-ink)); }
 .sillage-preview .sil-profile-portrait { width: 100%; max-width: 420px; height: auto; aspect-ratio: 768 / 777; object-fit: cover; mix-blend-mode: luminosity; mask-image: linear-gradient(to bottom, hsl(var(--sil-paper)) 0%, hsl(var(--sil-paper)) 65%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, hsl(var(--sil-paper)) 0%, hsl(var(--sil-paper)) 65%, transparent 100%); }
 .sillage-preview .sil-service { padding: 32px 0; border-top: 1px solid hsl(var(--sil-inverse-rule)); }
 .sillage-preview .sil-service:last-child { border-bottom: 1px solid hsl(var(--sil-inverse-rule)); }
@@ -410,8 +409,7 @@ html:has(.sillage-preview[data-sil-scroll='smooth']) { scroll-behavior: auto; }
   .sillage-preview .sil-expertise-body { margin-top: 48px; }
   .sillage-preview .sil-expertise-aside { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 24px; align-items: center; }
   .sillage-preview .sil-expertise-aside > .sil-label { grid-column: 1; }
-  .sillage-preview .sil-aside-statement { grid-column: 1; font-size: 40px; margin-block: 12px; }
-  .sillage-preview .sil-profile-portrait { grid-column: 2; grid-row: 1 / span 2; max-width: 280px; justify-self: end; }
+  .sillage-preview .sil-profile-portrait { grid-column: 2; grid-row: 1; max-width: 280px; justify-self: end; }
   .sillage-preview .sil-detail-head h1 { font-size: 60px; }
   .sillage-preview .sil-detail-body { gap: 40px; }
   .sillage-preview .sil-decisions li { grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1fr); }
