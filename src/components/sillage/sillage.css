@@ -114,6 +114,13 @@
 .sillage-preview .sil-career-foundation article { border-top: 1px solid hsl(var(--sil-rule)); padding-block: 24px; }
 .sillage-preview .sil-career-foundation h4 { font-size: 20px; margin: 12px 0; line-height: 1.3; }
 .sillage-preview .sil-career-foundation article > p:last-child { font-size: 16px; color: hsl(var(--sil-secondary)); }
+.sillage-preview .sil-career-foundation article > p:not(.sil-label) { font-size: 16px; color: hsl(var(--sil-secondary)); }
+.sillage-preview .sil-recognition { margin: 20px 0 0; padding-left: 18px; border-left: 2px solid hsl(var(--sil-rule)); }
+.sillage-preview .sil-recognition .sil-label { color: hsl(var(--sil-secondary)); font-size: 12px; line-height: 1.5; }
+.sillage-preview .sil-recognition blockquote { margin: 0; }
+.sillage-preview .sil-recognition blockquote p { font-size: 23px; line-height: 1.35; font-weight: 500; color: hsl(var(--sil-ink)); }
+.sillage-preview .sil-recognition figcaption { margin-top: 10px; }
+.sillage-preview .sil-recognition .sil-recognition-summary { margin-top: 8px; font-size: 15px; line-height: 1.5; color: hsl(var(--sil-secondary)); }
 .sillage-preview .sil-enterprise { display: grid; grid-template-columns: 1fr 1.4fr; gap: 80px; }
 .sillage-preview .sil-enterprise h3 { margin-top: 24px; font-size: 32px; }
 .sillage-preview .sil-enterprise-list { margin-top: 32px; }
@@ -155,6 +162,7 @@
 .sillage-preview .sil-credential-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px; list-style: none; padding: 0; margin: 0; align-content: center; }
 .sillage-preview .sil-credential-list li { min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 16px; }
 .sillage-preview .sil-credential-list .sil-label { color: hsl(var(--sil-secondary)); }
+.sillage-preview .sil-credential-list .sil-credential-honors { grid-column: 1 / -1; border-top: 1px solid hsl(var(--sil-rule)); padding-top: 16px; }
 .sillage-preview .sil-feature { border-top: 1px solid hsl(var(--sil-ink)); }
 .sillage-preview .sil-feature-top { display: flex; justify-content: space-between; gap: 24px; }
 .sillage-preview .sil-feature h2 { font-family: 'Sillage Mozilla', Arial, sans-serif; font-size: 112px; font-weight: 300; margin-block: 40px; }

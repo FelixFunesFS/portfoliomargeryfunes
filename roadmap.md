@@ -96,3 +96,7 @@
 - [x] Keep Editorial Rows and replace the layout preview with four bilingual domain shortcuts.
 - [x] Connect smooth anchor navigation and scroll-spy states without hiding any project.
 - [x] Verify English/Spanish navigation, reduced motion, keyboard access, and phone/tablet/desktop layouts.
+
+# Career recognition
+- [x] Add the owner-supplied USAF review quote and Boeing recognition to both portfolio editions and enterprise details.
+- [x] Include recognition in the compact credentials band and verify bilingual phone/tablet/desktop presentation.

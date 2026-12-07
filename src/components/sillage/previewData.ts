@@ -6,6 +6,11 @@ export const careerFoundation = [
   { organization: 'U.S. Air Force', role: 'C-17 maintenance planner and documentation specialist', years: '2001–2009', perspective: 'Production maintenance management for the C-17. I kept maintenance from going overdue and kept flight schedules and records accurate. A late or wrong entry reached the crews, their crew rest, and the other units that planned around us.' },
   { organization: 'DOD / Boeing Contract', role: 'Senior Systems Analyst, C-17 engines', years: '2009–2021', perspective: 'I tracked and documented maintenance for the C-17’s engines. When the manual work showed a pattern, I learned the rule behind it (if this, then that) and automated it to reduce errors and speed up the work.' },
 ];
+/** Owner-supplied career recognition; no project-specific award attribution is implied. */
+export const careerRecognition = {
+  airForce: { quote: 'Known for making the seemingly impossible possible.', source: 'U.S. Air Force performance review' },
+  boeing: { source: 'The Boeing Company', summary: 'Kudos and certificates for automation, process improvement, and continuous improvement initiatives.' },
+};
 /** Supplied by the owner; do not add details she has not given. */
 export const funFacts = [
   'I’m a mother of twin daughters.',
