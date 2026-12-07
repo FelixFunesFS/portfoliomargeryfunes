@@ -184,3 +184,8 @@
 # Four additional mobile review directions
 - [x] Build Artifact, Recruiter deck, Bespoke editorial, and Tracks alongside the existing mobile options, using shared real project evidence.
 - [x] Verify switching, project links, track jumps, bilingual layouts at 320, 390, 394, 700, and 1440px, keyboard selection and reduced motion; 79 tests pass with no runtime errors; save without publishing.
+
+# Desktop hero comparison
+- [x] Build Single screen, A / Steady fan and B / Scroll spread hero variants from the four real project screens.
+- [x] Make the scroll spread actually open: the fan starts as a tight hand of cards and widens to the full fan while the name disperses, so B reads differently from A.
+- [x] Verify both languages at the preview window size with no overflow, no runtime errors, and the steady fan unchanged; 82 tests pass.

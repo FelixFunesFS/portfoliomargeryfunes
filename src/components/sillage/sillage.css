@@ -714,12 +714,16 @@ html:has(.sillage-preview[data-sil-scroll='smooth']) { scroll-behavior: auto; }
 .sillage-preview .sil-desktop-chooser { display: flex; gap: 8px; justify-content: flex-end; padding: 8px var(--sil-gutter); border-bottom: 1px solid hsl(var(--sil-rule)); }
 .sillage-preview .sil-desktop-chooser .sil-control { min-height: 40px; font-size: 13px; border: 1px solid hsl(var(--sil-rule)); }
 .sillage-preview .sil-desktop-chooser [aria-pressed='true'] { background: hsl(var(--sil-ink)); color: hsl(var(--sil-paper)); }
-.sillage-preview .sil-hero-fan { position: relative; height: clamp(320px, calc(100svh - 390px), 640px); --sil-spread: 0; }
-.sillage-preview .sil-fan-card { position: absolute; top: 50%; left: 50%; width: 31%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 10px; background: hsl(var(--sil-paper)); box-shadow: 0 30px 60px -28px hsl(var(--sil-ink) / 0.5), 0 2px 6px hsl(var(--sil-ink) / 0.12); z-index: calc(4 - var(--i)); translate: calc((var(--i) - 1.5) * 4% * var(--sil-spread) * 10) 0; transform: translate(calc(-50% + (var(--i) - 1.5) * 70%), calc(-50% + var(--i) * 1.5%)) rotate(calc((var(--i) - 1.5) * 4deg)); transition: transform 0.4s cubic-bezier(.2,.8,.2,1), box-shadow 0.4s ease; }
+.sillage-preview .sil-hero-fan { position: relative; height: clamp(320px, calc(100svh - 390px), 640px); --sil-fan-base: 70%; --sil-fan-tilt: 4deg; }
+/* B / Scroll spread starts as a tight hand of cards and opens to the full fan as the hero releases. */
+.sillage-preview[data-desktop-preview='spread'] .sil-hero-fan { --sil-fan-base: 34%; --sil-fan-tilt: 8deg; }
+.sillage-preview .sil-fan-card { position: absolute; top: 50%; left: 50%; width: 31%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 10px; background: hsl(var(--sil-paper)); box-shadow: 0 30px 60px -28px hsl(var(--sil-ink) / 0.5), 0 2px 6px hsl(var(--sil-ink) / 0.12); z-index: calc(4 - var(--i)); translate: calc((var(--i) - 1.5) * 36% * var(--sil-spread, 0)) 0; transform: translate(calc(-50% + (var(--i) - 1.5) * var(--sil-fan-base, 70%)), calc(-50% + var(--i) * 1.5%)) rotate(calc((var(--i) - 1.5) * (var(--sil-fan-tilt, 4deg) - 4deg * var(--sil-spread, 0)))); transition: transform 0.4s cubic-bezier(.2,.8,.2,1), box-shadow 0.4s ease; }
 .sillage-preview .sil-fan-card img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
-.sillage-preview .sil-fan-card[data-active] { z-index: 6; transform: translate(calc(-50% + (var(--i) - 1.5) * 70%), -56%) rotate(0deg) scale(1.08); box-shadow: 0 40px 80px -30px hsl(var(--sil-ink) / 0.6); }
+.sillage-preview .sil-fan-card[data-active] { z-index: 6; transform: translate(calc(-50% + (var(--i) - 1.5) * var(--sil-fan-base, 70%)), -56%) rotate(0deg) scale(1.08); box-shadow: 0 40px 80px -30px hsl(var(--sil-ink) / 0.6); }
 .sillage-preview .sil-fan-card:focus-visible { outline: 2px solid hsl(var(--sil-ink)); outline-offset: 4px; }
 .sillage-preview[data-desktop-preview='fan'] .sil-hero-media { --sil-spread: 0 !important; }
+/* The scroll-linked transform must track the scrub directly, so spread mode carries no transform easing. */
+.sillage-preview[data-desktop-preview='spread'] .sil-fan-card { transition: box-shadow 0.4s ease; }
 @media (prefers-reduced-motion: reduce) { .sillage-preview .sil-fan-card { animation: none; transition: none; } }
 @media (min-width: 1101px) and (hover: hover) and (pointer: fine) {
   .sillage-preview[data-sil-scroll='smooth'] .sil-hero-fan { height: 100%; }
