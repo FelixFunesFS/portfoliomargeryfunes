@@ -7,8 +7,9 @@ import { contactEmail } from './previewData';
 import { translator } from './localization';
 import { portfolioHome, portfolioWork, type PortfolioTrack, type PortfolioLanguage } from './portfolioRoutes';
 import { activeNavigationChapter, navigationChapters } from './navigationChapters';
+import { resumePath } from './resumeData';
 
-export default function SillageNavigation({ subpage = false, language = 'en', projectId, track = 'ux' }: { subpage?: boolean; language?: PortfolioLanguage; projectId?: string; track?: PortfolioTrack }) {
+export default function SillageNavigation({ subpage = false, language = 'en', projectId, track = 'ux', resume = false }: { subpage?: boolean; language?: PortfolioLanguage; projectId?: string; track?: PortfolioTrack; resume?: boolean }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
   const headerRef = useRef<HTMLElement>(null);
@@ -42,7 +43,7 @@ export default function SillageNavigation({ subpage = false, language = 'en', pr
     };
   }, [language, track, subpage]);
   const other = language === 'es' ? 'en' : 'es';
-  const languageLink = projectId ? portfolioWork(other, projectId, track) : portfolioHome(other, track);
+  const languageLink = resume ? resumePath(other) : projectId ? portfolioWork(other, projectId, track) : portfolioHome(other, track);
   const languageLabel = language === 'es' ? 'English' : 'Español';
   const item = (id: string, className: string | undefined, children: ReactNode, onClick?: () => void) => subpage
     ? <Button asChild variant="ghost" className={className} key={id}><a href={`${portfolioHome(language, track)}#sil-${id}`} onClick={onClick}>{children}</a></Button>
@@ -55,6 +56,7 @@ export default function SillageNavigation({ subpage = false, language = 'en', pr
         <div className="sil-desktop-nav">{chapters.map(chapter => item(chapter.id, 'sil-label sil-chapter-link sil-control', chapter.label))}</div>
         {!subpage && <Button variant="ghost" className="sil-current-chapter sil-control" onClick={() => setOpen(true)} aria-label={language === 'es' ? 'Abrir capítulos de la página' : 'Open page chapters'} aria-haspopup="dialog"><span aria-hidden="true">/</span><span>{chapters.find(chapter => chapter.id === active)?.label ?? (language === 'es' ? 'Portafolio' : 'Portfolio')}</span><ChevronDown size={14} aria-hidden="true" /></Button>}
         {tracks}
+        <Button asChild variant="ghost" className="sil-control sil-resume-nav"><Link to={resumePath(language)} aria-current={resume ? 'page' : undefined}>{language === 'es' ? 'CV' : 'Résumé'}</Link></Button>
         <Link to={languageLink} lang={other} hrefLang={other} className="sil-language sil-label">{languageLabel}</Link>
         <Dialog.Root open={open} onOpenChange={setOpen}>
           <Dialog.Trigger asChild><Button variant="ghost" size="icon" className="sil-menu-toggle sil-control" aria-label={t('Open navigation')}><Menu /></Button></Dialog.Trigger>
@@ -64,6 +66,7 @@ export default function SillageNavigation({ subpage = false, language = 'en', pr
               <div className="sil-menu-head"><Dialog.Title className="sil-label">Margery Funes</Dialog.Title><Dialog.Close asChild><Button variant="ghost" size="icon" className="sil-control" aria-label={t('Close navigation')}><X /></Button></Dialog.Close></div>
               {tracks}
               <nav aria-label={t('Mobile portfolio navigation')}>{chapters.map(chapter => item(chapter.id, 'sil-control sil-chapter-link', <>{chapter.label}<ArrowUpRight aria-hidden="true" /></>, () => setOpen(false)))}</nav>
+              <Button asChild variant="ghost" className="sil-control sil-text-link"><Link to={resumePath(language)} onClick={() => setOpen(false)} aria-current={resume ? 'page' : undefined}>{language === 'es' ? 'Currículum' : 'Résumé'}<ArrowUpRight size={18} aria-hidden="true" /></Link></Button>
               <a href={`mailto:${contactEmail}`} className="sil-email">{contactEmail}</a>
               <a href="https://github.com/felixfunesfs" target="_blank" rel="noopener noreferrer" className="sil-label">GitHub ↗</a>
               <Link to={languageLink} lang={other} hrefLang={other} className="sil-label" onClick={() => setOpen(false)}>{languageLabel} ↗</Link>

@@ -1,0 +1,49 @@
+.sillage-preview .sil-resume { max-width: 1160px; margin-inline: auto; padding: 64px var(--sil-gutter) 80px; }
+.sillage-preview .sil-resume-head { border-bottom: 1px solid hsl(var(--sil-ink)); padding-bottom: 36px; }
+.sillage-preview .sil-resume-topline { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; margin-bottom: 24px; }
+.sillage-preview .sil-resume h1 { font-family: 'Sillage Mozilla', Arial, sans-serif; font-size: 72px; font-weight: 300; line-height: 1.05; text-transform: uppercase; }
+.sillage-preview .sil-resume-title { font-size: 24px; margin-top: 16px; }
+.sillage-preview .sil-resume-summary { max-width: 740px; margin-top: 28px; }
+.sillage-preview .sil-resume-contacts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 24px; font-size: 15px; }
+.sillage-preview .sil-resume-section { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 40px; padding-block: 40px; border-bottom: 1px solid hsl(var(--sil-rule)); }
+.sillage-preview .sil-resume-section > h2 { font-size: 14px; line-height: 1.5; }
+.sillage-preview .sil-resume-entry + .sil-resume-entry { margin-top: 36px; padding-top: 28px; border-top: 1px solid hsl(var(--sil-rule)); }
+.sillage-preview .sil-resume-entry h3 { font-size: 24px; text-transform: none; }
+.sillage-preview .sil-resume-entry-head { display: flex; justify-content: space-between; gap: 20px; align-items: baseline; margin-bottom: 8px; }
+.sillage-preview .sil-resume-entry-head > span { flex-shrink: 0; }
+.sillage-preview .sil-resume-role { color: hsl(var(--sil-secondary)); margin-bottom: 16px; }
+.sillage-preview .sil-resume-client-label { margin-top: 28px; }
+.sillage-preview .sil-resume-clients { list-style: none; margin: 12px 0 0; padding: 0; }
+.sillage-preview .sil-resume-clients li { border-top: 1px solid hsl(var(--sil-rule)); padding-block: 20px; }
+.sillage-preview .sil-resume-clients h4 { font-size: 18px; margin: 0; font-weight: 600; }
+.sillage-preview .sil-resume-clients h4 a { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 44px; }
+.sillage-preview .sil-resume-context { font-size: 14px; color: hsl(var(--sil-secondary)); }
+.sillage-preview .sil-resume-clients p:last-child { margin-top: 8px; font-size: 16px; }
+.sillage-preview .sil-resume-outcomes { padding-left: 20px; margin: 16px 0 0; }
+.sillage-preview .sil-resume-outcomes li + li { margin-top: 8px; }
+.sillage-preview .sil-resume-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+.sillage-preview .sil-resume-list strong { display: block; font-weight: 600; }
+.sillage-preview .sil-resume-education { display: grid; gap: 24px; }
+.sillage-preview .sil-resume-education h3 { font-size: 20px; text-transform: none; margin-bottom: 8px; }
+.sillage-preview .sil-resume-status { font-size: 14px; color: hsl(var(--sil-secondary)); margin-top: 6px; }
+.sillage-preview .sil-resume-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; margin-top: 32px; }
+@media (max-width: 800px) {
+  .sillage-preview .sil-resume { padding-top: 40px; }
+  .sillage-preview .sil-resume-section { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .sillage-preview .sil-resume h1 { font-size: 48px; }
+}
+@media (max-width: 480px) {
+  .sillage-preview .sil-resume h1 { font-size: 36px; }
+  .sillage-preview .sil-resume-title { font-size: 20px; }
+  .sillage-preview .sil-resume-entry-head { flex-direction: column; gap: 8px; }
+  .sillage-preview .sil-resume-entry h3 { font-size: 22px; }
+}
+@media print {
+  @page { size: A4; margin: 14mm; }
+  .sil-resume-page { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .sil-resume-page .sil-navigation, .sil-resume-page .sil-skip, .sil-resume-page .sil-resume-topline, .sil-resume-page .sil-resume-footer { display: none; }
+  .sillage-preview .sil-resume { padding: 0; max-width: none; font-size: 10pt; }
+  .sillage-preview .sil-resume h1 { font-size: 30pt; }
+  .sillage-preview .sil-resume-section { grid-template-columns: 130px minmax(0, 1fr); gap: 24px; padding-block: 18px; }
+  .sillage-preview .sil-resume-clients li, .sillage-preview .sil-resume-education > div { break-inside: avoid; }
+}

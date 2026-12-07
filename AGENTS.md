@@ -1,4 +1,5 @@
 # Project architecture
+- Serve bilingual résumé pages at /resume and /servicios/resume from resumeData, grouping current client engagements under the consulting employer; regenerate the same-origin PDFs with scripts/generate-resume-pdfs.py whenever that dataset changes so page and downloads stay aligned.
 - Serve Sillage at / with project details at /work/:projectId; redirect retired portfolio URLs to / (their source has been removed), so old bookmarks still land on the one public presentation.
 - Render /servicios and /servicios/work/:projectId through the same Sillage layouts with authored Spanish copy and shared evidence/screens; preserve project identity when switching languages so the two editions stay equivalent.
 - Source preview project titles and roles from existing case-study data; use only real project screenshots for project imagery, so summaries remain traceable to portfolio evidence.

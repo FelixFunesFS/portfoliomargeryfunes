@@ -7,6 +7,7 @@ import SillagePreview from './pages/SillagePreview';
 import SillageEngineering from './pages/SillageEngineering';
 import SillageProject from './pages/SillageProject';
 import SillageExperience from './pages/SillageExperience';
+import SillageResume from './pages/SillageResume';
 import NotFound from './pages/NotFound';
 import { archivedRoutes, portfolioWork } from './components/sillage/portfolioRoutes';
 
@@ -25,6 +26,8 @@ const App = () => (
         <Routes>
           <Route path="/" element={<SillagePreview />} />
           <Route path="/servicios" element={<SillagePreview language="es" />} />
+          <Route path="/resume" element={<SillageResume />} />
+          <Route path="/servicios/resume" element={<SillageResume language="es" />} />
           <Route path="/engineering" element={<SillageEngineering />} />
           <Route path="/servicios/engineering" element={<SillageEngineering language="es" />} />
           <Route path="/engineering/work/:projectId" element={<SillageProject track="engineering" />} />

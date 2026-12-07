@@ -1,4 +1,7 @@
 # Sillage preview
+- [x] Apply the owner-confirmed 2021 consulting start year to both résumé editions and PDFs.
+- [x] Add a bilingual résumé page grouping current engagements under MKQ Consulting LLC, with verified history and education.
+- [x] Generate and verify same-origin downloadable PDFs and résumé navigation on phone, tablet, and desktop (320–1920px); inspect every PDF page and pass the evidence tests.
 - [x] Review all five PWA source snapshots and select five defensible highlights per app.
 - [x] Add progressive project details, real screenshots, and Air Force/Boeing career context to the isolated preview.
 - [x] Verify project details, filtering, keyboard behavior, and phone/tablet/desktop layouts; save without publishing.

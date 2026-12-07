@@ -1,0 +1,61 @@
+import { careerFoundation, careerRecognition, contactEmail, contactLinkedIn, education, enterpriseProjects, priorEducation, selectedCredentials, services } from './previewData';
+import { localizedProjects, translateData, translator } from './localization';
+import type { PortfolioLanguage } from './portfolioRoutes';
+
+export const consultingEmployer = 'MKQ Consulting LLC';
+export const resumePath = (language: PortfolioLanguage) => language === 'es' ? '/servicios/resume' : '/resume';
+export const resumeDownload = (language: PortfolioLanguage) => `/downloads/margery-funes-resume-${language}.pdf`;
+
+/** Shared by the reading page and the prebuilt PDFs; current engagements are not employers. */
+export function resumeData(language: PortfolioLanguage) {
+  const es = language === 'es';
+  const t = translator(language);
+  const data = translateData({ careerFoundation, education, priorEducation, selectedCredentials, services }, language);
+  const projects = localizedProjects(language);
+  return {
+    name: 'Margery Funes',
+    title: t('UX research + design + engineering'),
+    location: t('Charleston, South Carolina'),
+    email: contactEmail,
+    linkedin: contactLinkedIn,
+    website: 'https://margeryfunes.com',
+    github: 'https://github.com/felixfunesfs',
+    summary: es
+      ? 'Investigo, diseño y desarrollo herramientas de reservas, cotizaciones, registro y facturación a través de MKQ Consulting LLC. Mi experiencia en planificación de mantenimiento del C-17 y automatización de registros de motores en Boeing orienta mi trabajo con flujos complejos, datos y equipos pequeños.'
+      : 'I research, design, and build booking, quoting, check-in, and billing tools through MKQ Consulting LLC. My background in C-17 maintenance planning and Boeing engine-record automation informs how I work with complex workflows, data, and small teams.',
+    labels: {
+      resume: es ? 'Currículum' : 'Résumé',
+      experience: es ? 'Experiencia profesional' : 'Professional experience',
+      clients: es ? 'Proyectos de clientes seleccionados' : 'Selected client engagements',
+      education: t('Education & certifications'),
+      skills: es ? 'Competencias' : 'Capabilities',
+      recognition: t('Career recognition'),
+      download: es ? 'Descargar PDF' : 'Download PDF',
+      portfolio: es ? 'Volver al portafolio' : 'Back to portfolio',
+      current: es ? 'Actualidad' : 'Current',
+    },
+    consulting: {
+      organization: consultingEmployer,
+      role: t('UX research + design + engineering'),
+      dates: es ? '2021–Actualidad' : '2021–Present',
+      scope: t('I research, design, and build booking, quoting, check-in, and billing tools for small businesses and event teams.'),
+      projects: projects.map(project => ({ id: project.id, title: project.title, context: project.context, result: project.resultTitle, summary: project.summary })),
+    },
+    previous: [...data.careerFoundation].reverse().map((item, index) => ({
+      ...item,
+      outcomes: index === 0
+        ? enterpriseProjects.filter(study => [2, 5].includes(study.id)).flatMap(study => study.keyOutcomes.filter(outcome => outcome.includes('$2M') || outcome.includes('30 seconds'))).map(t)
+        : [],
+    })),
+    education: [
+      { institution: data.education.institution, program: `${data.education.program} · ${data.education.pathway}`, status: data.education.status },
+      { institution: data.priorEducation.institution, program: data.priorEducation.credential, status: data.priorEducation.status },
+    ],
+    credentials: data.selectedCredentials,
+    skills: data.services.map(item => ({ title: item.title, methods: item.methods })),
+    recognition: [
+      { organization: t(careerRecognition.airForce.source), text: t(careerRecognition.airForce.quote) },
+      { organization: 'The Boeing Company', text: t(careerRecognition.boeing.summary) },
+    ],
+  };
+}
