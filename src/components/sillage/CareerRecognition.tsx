@@ -8,7 +8,6 @@ export default function CareerRecognition({ language }: { language: PortfolioLan
   return <section id="sil-recognition" className="sil-recognition-section sil-section" aria-labelledby="sil-recognition-title">
     <header className="sil-recognition-heading">
       <div><p className="sil-label">{t('U.S. Air Force')} / {t(careerRecognition.boeing.source)}</p><h2 id="sil-recognition-title">{t('Recognition.')}</h2></div>
-      <p className="sil-label">{t(careerRecognition.boeing.summary)}</p>
     </header>
     <figure className="sil-appraisal">
       <blockquote><p>“{t(careerRecognition.airForce.quote)}”</p></blockquote>

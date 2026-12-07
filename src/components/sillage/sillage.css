@@ -612,3 +612,6 @@ html:has(.sillage-preview[data-sil-scroll='smooth']) { scroll-behavior: auto; }
   .sillage-preview .sil-work-shortcut-heading { align-items: flex-start; gap: 8px; font-size: 12px; }
   .sillage-preview .sil-work-shortcut-detail { font-size: 12px; }
 }
+/* Keep long Spanish headline words intact on phones. */
+@media (max-width: 540px) { .sillage-preview[lang='es'] .sil-intro > h2 { font-size: 34px; overflow-wrap: normal; word-break: normal; } }
+@media (max-width: 360px) { .sillage-preview[lang='es'] .sil-intro > h2 { font-size: 30px; } }

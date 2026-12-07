@@ -51,10 +51,10 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
       <SillageNavigation language={language} />
       <main id="sil-main">
         <section className="sil-hero" aria-labelledby="sil-name">
-          <h1 id="sil-name" className="sil-name"><span className="sr-only">{t('Margery Funes. UX research, design, and engineering for the tools small teams run their day on.')}</span><Wordmark /></h1>
+          <h1 id="sil-name" className="sil-name"><span className="sr-only">{t('Margery Funes. UX research, design, and engineering for the tools teams run their day on.')}</span><Wordmark /></h1>
           <div className="sil-hero-info">
             <p className="sil-label">{t('UX research + design + engineering')}</p>
-            <p className="sil-label">{t('Booking, quoting, check-in + billing tools')}</p>
+            <p className="sil-label">{t('Operational software + client portals + custom tools')}</p>
             <div className="sil-hero-actions"><a href="#sil-work" className="sil-label sil-inline">{t('See the work ')}<ArrowDown aria-hidden="true" size={16} /></a><Button variant="ghost" size="icon" className="sil-control sil-motion-toggle" aria-label={motionPaused ? t('Resume animations') : t('Pause animations')} title={motionPaused ? t('Resume animations') : t('Pause animations')} aria-pressed={motionPaused} onClick={() => setMotionPaused((value) => !value)}>{motionPaused ? <Play aria-hidden="true" size={16} /> : <Pause aria-hidden="true" size={16} />}</Button></div>
           </div>
           {featured && <figure className="sil-hero-media"><div className="sil-hero-window"><img src={featured.screens[0].src} alt={featured.screens[0].alt} {...{ fetchpriority: 'high' }} /></div><figcaption><span className="sil-label">{featured.title} / {featured.resultTitle}</span><Link to={portfolioWork(language, featured.id)} aria-label={language === 'es' ? `Ver detalles de ${featured.title}` : `Read the ${featured.title} breakdown`}><ArrowUpRight aria-hidden="true" size={22} /></Link></figcaption></figure>}
@@ -62,10 +62,10 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
 
         <section className="sil-intro sil-section" aria-labelledby="sil-positioning">
           <p className="sil-label">{t('What I do')}</p>
-          <h2 id="sil-positioning">{t('Tools small teams run their day on.')}</h2>
+          <h2 id="sil-positioning">{t('Tools teams run their day on.')}</h2>
           <div className="sil-intro-copy">
-            <p>{t('I research, design, and build booking, quoting, check-in, and billing tools for small businesses and event teams.')}</p>
-            <p>{t('Before software, I was a C-17 maintenance planner and documentation specialist in the Air Force, then worked on C-17 engine maintenance records with Boeing. The job was keeping maintenance from going overdue and keeping schedules and data accurate while aircraft broke and plans changed. When I saw the same steps repeat, I learned the rules behind them and automated them. I still work that way.')}</p>
+            <p>{t('I research, design, and build operational software, client portals, and custom tools designed for real-world conditions.')}</p>
+            <p>{t('I spend time on the ground seeing where schedules slip, where handoffs break down, where data gets lost, and where workarounds start. Then I map the edge cases and build focused, resilient tools that reduce manual errors and give teams their time back.')}</p>
           </div>
           <div className="sil-verbs sil-label"><span>{t('Listen')}</span><span>{t('Map')}</span><span>{t('Design')}</span><span>{t('Build')}</span><span>{t('Test')}</span><span>{t('Refine')}</span></div>
         </section>
@@ -134,8 +134,7 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
             <ul className="sil-facts">{copy.funFacts.map((fact, index) => <li key={fact}><span className="sil-label" aria-hidden="true">0{index + 1}</span><span>{fact}</span></li>)}</ul>
           </div>
           <div className="sil-about-copy">
-            <p>{t('In the Air Force, everyone had a critical job, and the administrative work had to be accurate and on time, especially in wartime. Aircraft broke, crews ran up against crew rest, and several organizations planned around our data, so one change set off a chain of others. Mistakes were going to happen at that pace. Automation and better tools reduced them and built trust in the systems we used.')}</p>
-            <p>{t('I bring that to small-business software now. I learn how the work really gets done, find where the errors come from, and build the tool around that.')}</p>
+            <p>{t('Before software, I was a C-17 maintenance planner and documentation specialist in the Air Force, then worked on C-17 engine maintenance records with Boeing. The job was keeping maintenance from going overdue and keeping schedules and data accurate while aircraft broke and plans changed. When I saw the same steps repeat, I learned the rules behind them and automated them. I still work that way.')}</p>
             <div className="sil-about-links"><Link to={portfolioHome(language === 'es' ? 'en' : 'es')} className="sil-text-link" lang={language === 'es' ? 'en' : 'es'}>{language === 'es' ? 'View in English' : 'Servicios en español'} <ArrowUpRight aria-hidden="true" size={18} /></Link></div>
           </div>
           <div className="sil-about-photos" role="region" aria-label={t('Life off the clock')} tabIndex={0}>
