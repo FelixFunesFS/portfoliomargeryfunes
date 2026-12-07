@@ -209,7 +209,7 @@
 @media (min-width: 1101px) and (min-height: 1000px) and (hover: hover) and (pointer: fine) {
   .sillage-preview .sil-expertise-aside { position: sticky; top: 88px; }
 }
-.sillage-preview .sil-profile-portrait { width: 100%; max-width: 420px; height: auto; aspect-ratio: 768 / 777; object-fit: cover; mask-image: linear-gradient(to bottom, hsl(var(--sil-paper)) 0%, hsl(var(--sil-paper)) 65%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, hsl(var(--sil-paper)) 0%, hsl(var(--sil-paper)) 65%, transparent 100%); }
+.sillage-preview .sil-profile-portrait { width: 100%; max-width: 420px; height: auto; aspect-ratio: 768 / 777; object-fit: cover; }
 .sillage-preview .sil-service { padding: 32px 0; border-top: 1px solid hsl(var(--sil-inverse-rule)); }
 .sillage-preview .sil-service:last-child { border-bottom: 1px solid hsl(var(--sil-inverse-rule)); }
 .sillage-preview .sil-service-title { display: flex; align-items: baseline; margin-bottom: 20px; }
