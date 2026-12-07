@@ -23,7 +23,7 @@ function jumpToSection(event: MouseEvent<HTMLAnchorElement>, id: string) {
 }
 
 /** Mobile-only alternatives reuse the same translated facts and real screens as the main portfolio. */
-export default function MobileDirections({ variant, language, featured }: { variant: MobilePreview; language: PortfolioLanguage; featured?: PwaProject }) {
+export default function MobileDirections({ variant, language, featured, projects = [] }: { variant: MobilePreview; language: PortfolioLanguage; featured?: PwaProject; projects?: PwaProject[] }) {
   const t = translator(language);
   if (variant === 'editorial' || variant === 'visual') return null;
   const es = language === 'es';
@@ -32,6 +32,11 @@ export default function MobileDirections({ variant, language, featured }: { vari
     <p className="sil-direction-discipline">{t('UX research + design + engineering').split(' + ').join(' · ')}</p>
     {variant === 'bespoke' && <p className="sil-direction-offering sil-label">{es ? 'Operaciones de campo · Aplicaciones en la nube · Herramientas internas' : 'Field operations · Cloud applications · Internal tools'}</p>}
     <h2>{t('Tools teams run their day on.')}</h2>
+    {variant === 'bespoke' && projects.length > 0 && <div className="sil-screen-stack" aria-label={es ? 'Pantallas de proyectos' : 'Project screens'}>
+      {projects.slice(0, 4).map((project, index) => <Link key={project.id} to={portfolioWork(language, project.id)} className="sil-screen-card" style={{ ['--i' as string]: index }} aria-label={es ? `Ver ${project.title}` : `View ${project.title}`}>
+        <img src={project.screens[0].src} alt={project.screens[0].alt} loading={index ? 'lazy' : undefined} />
+      </Link>)}
+    </div>}
     {variant === 'artifact' && featured && <figure className="sil-direction-artifact">
       <Link to={portfolioWork(language, featured.id)} aria-label={es ? `Ver ${featured.title}` : `View ${featured.title}`}>
         <img src={featured.screens[0].src} alt={featured.screens[0].alt} fetchPriority="high" />

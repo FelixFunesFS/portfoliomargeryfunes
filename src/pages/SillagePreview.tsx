@@ -61,7 +61,7 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
         </Button>)}
       </div>
       <main id="sil-main">
-        <MobileDirections variant={mobilePreview} language={language} featured={featured} />
+        <MobileDirections variant={mobilePreview} language={language} featured={featured} projects={selectedProjects} />
         <section className="sil-hero" aria-labelledby="sil-name">
           <h1 id="sil-name" className="sil-name"><span className="sr-only">{t('Margery Funes. UX research, design, and engineering for the tools teams run their day on.')}</span><Wordmark /></h1>
           <div className="sil-hero-info">
