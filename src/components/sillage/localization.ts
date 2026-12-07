@@ -44,7 +44,7 @@ const spanish: Record<string, string> = {
   'The Boeing Company': 'The Boeing Company',
   'Career recognition': 'Reconocimiento profesional', 'Boeing career recognition': 'Reconocimiento profesional de Boeing',
   'Recognition.': 'Reconocimientos.',
-  'Cash Award': 'Premio económico', 'Pride@Boeing': 'Pride@Boeing', 'C-17 Chief Engineer': 'Ingeniero jefe del C-17',
+  'Boeing Cash Award': 'Premio económico Boeing', 'Pride@Boeing Award': 'Premio Pride@Boeing', 'C-17 Chief Engineer': 'Ingeniero jefe del C-17',
   'Cash awards and Pride@Boeing recognition for automation tools, OQAR processing, systems visibility, and base-level engine management.': 'Premios económicos y reconocimiento Pride@Boeing por herramientas de automatización, el procesamiento OQAR, la visibilidad de sistemas y la gestión de motores en las bases.',
   'Automation tools & leadership': 'Herramientas de automatización y liderazgo',
   'OQAR automation & continuous improvement': 'Automatización OQAR y mejora continua',

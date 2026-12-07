@@ -12,9 +12,9 @@ describe('recognition attribution stays un-repeated', () => {
   });
 
   test('award lines name the program, not the company again', () => {
-    expect(lines.filter((line) => line.startsWith('Cash Award'))).toHaveLength(3);
-    expect(lines).toContain('Cash Award · C-17 Chief Engineer');
-    expect(lines).toContain('Pride@Boeing');
+    expect(lines.filter((line) => line.startsWith('Boeing Cash Award'))).toHaveLength(3);
+    expect(lines).toContain('Boeing Cash Award · C-17 Chief Engineer');
+    expect(lines).toContain('Pride@Boeing Award');
     expect(lines.filter((line) => line.includes('Recognition Program'))).toEqual([]);
   });
 
