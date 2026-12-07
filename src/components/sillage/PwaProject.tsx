@@ -23,7 +23,6 @@ export default function PwaProject({ project, index, language = 'en' }: { projec
       </dl>
       <div className="sil-project-actions">
         <Link to={to} className="sil-text-link">{t('Decisions, edge cases, user journey ')}<ArrowRight aria-hidden="true" size={18} /></Link>
-        <a href={project.signInUrl} target="_blank" rel="noopener noreferrer" className="sil-text-link" aria-label={language === 'es' ? `Abrir el inicio de sesión de ${project.title} (se abre en otra pestaña)` : `Open the ${project.title} sign-in page (opens in a new tab)`}>{t('Open sign-in page ')}<ArrowUpRight aria-hidden="true" size={18} /></a>
       </div>
     </article>
   );

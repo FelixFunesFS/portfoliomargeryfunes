@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import type { PwaProject as Project } from './pwaProjects';
 import { translator } from './localization';
@@ -19,7 +19,6 @@ function Summary({ project, index, language }: { project: Project; index: number
       </dl>
       <div className="sil-project-actions">
         <Link to={to} className="sil-text-link">{t('Decisions, edge cases, user journey ')}<ArrowRight aria-hidden="true" size={18} /></Link>
-        <a href={project.signInUrl} target="_blank" rel="noopener noreferrer" className="sil-text-link">{t('Open sign-in page ')}<ArrowUpRight aria-hidden="true" size={18} /></a>
       </div>
     </div>
   );
