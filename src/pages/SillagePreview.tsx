@@ -76,9 +76,19 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
               <p className="sil-foundation-intro">{t('I was not on the flight line. I managed the systems the maintenance crews worked from: what was due, what was scheduled, and whether the record was right.')}</p>
               <div className="sil-career-foundation">{copy.careerFoundation.map((item) => <article key={item.organization}><p className="sil-label">{item.years} / {item.organization}</p><h4>{item.role}</h4><p>{item.perspective}</p></article>)}</div>
             </div>
-            <div>
+            <div className="sil-enterprise-cases">
               <p className="sil-label">{t('Enterprise case studies')}</p>
-              {enterpriseProjects.map((study) => <Link to={portfolioExperience(language, study.id)} key={study.id} className="sil-enterprise-link"><span>{t(study.title)}<small>{t(study.myRole.title)}</small>{study.keyOutcomes.map((outcome) => <small key={outcome}>{t(outcome)}</small>)}</span><ArrowUpRight aria-hidden="true" size={24} /></Link>)}
+              <h3>{t('Systems at scale.')}<br />{t('Tested in operations.')}</h3>
+              <div className="sil-enterprise-list">
+                {enterpriseProjects.map((study) => <Link to={portfolioExperience(language, study.id)} key={study.id} className="sil-enterprise-link">
+                  <span className="sil-enterprise-link-copy">
+                    <span className="sil-enterprise-role sil-label">{t(study.myRole.title)}</span>
+                    <strong className="sil-enterprise-title">{t(study.title)}</strong>
+                    <ul className="sil-enterprise-outcomes" aria-label={t('Results')}>{study.keyOutcomes.map((outcome) => <li key={outcome}>{t(outcome)}</li>)}</ul>
+                  </span>
+                  <ArrowUpRight aria-hidden="true" size={24} />
+                </Link>)}
+              </div>
               <p className="sil-image-note">{t('Experience, not organizational endorsement. Case studies describe workflows without exposing internal operational data.')}</p>
             </div>
           </div>

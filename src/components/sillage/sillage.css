@@ -116,9 +116,15 @@
 .sillage-preview .sil-career-foundation article > p:last-child { font-size: 16px; color: hsl(var(--sil-secondary)); }
 .sillage-preview .sil-enterprise { display: grid; grid-template-columns: 1fr 1.4fr; gap: 80px; }
 .sillage-preview .sil-enterprise h3 { margin-top: 24px; font-size: 32px; }
-.sillage-preview .sil-enterprise-link { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 0; border-top: 1px solid hsl(var(--sil-rule)); font-size: 19px; }
+.sillage-preview .sil-enterprise-list { margin-top: 32px; }
+.sillage-preview .sil-enterprise-link { display: grid; grid-template-columns: minmax(0, 1fr) 24px; align-items: start; gap: 24px; padding: 28px 0; border-top: 1px solid hsl(var(--sil-rule)); }
 .sillage-preview .sil-enterprise-link:last-child { border-bottom: 1px solid hsl(var(--sil-rule)); }
-.sillage-preview .sil-enterprise-link small { display: block; color: hsl(var(--sil-secondary)); font-size: 15px; margin-top: 6px; }
+.sillage-preview .sil-enterprise-link > svg { margin-top: 2px; }
+.sillage-preview .sil-enterprise-link-copy { min-width: 0; }
+.sillage-preview .sil-enterprise-role { display: block; color: hsl(var(--sil-secondary)); margin-bottom: 10px; }
+.sillage-preview .sil-enterprise-title { display: block; font-size: 20px; line-height: 1.3; font-weight: 600; }
+.sillage-preview .sil-enterprise-outcomes { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 18px 0 0; }
+.sillage-preview .sil-enterprise-outcomes li { max-width: 100%; padding: 7px 10px; border: 1px solid hsl(var(--sil-rule)); background: hsl(var(--sil-ink) / .04); color: hsl(var(--sil-ink)); font-size: 14px; line-height: 1.35; font-weight: 600; }
 .sillage-preview .sil-system-view { min-width: 0; margin: 28px 0 40px; }
 .sillage-preview .sil-system-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px 32px; margin-bottom: 16px; }
 .sillage-preview .sil-system-heading > p:last-child { max-width: 420px; color: hsl(var(--sil-secondary)); font-size: 13px; line-height: 1.5; }
