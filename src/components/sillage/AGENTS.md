@@ -1,0 +1,4 @@
+- Spanish copy overrides only authored text; screen descriptions are keyed by screen `key`, so facts cannot diverge by language.
+- Shared results (catering quote, GUI entry duration, résumé outcomes) are exported case-study constants, so Results, System view and résumé match.
+- Router paths, links and résumé PDF URLs come from routePatterns/absoluteUrl, so a moved page moves every link.
+- Titles and share tags come from pageMeta; scripts/publish-pages.ts writes per-page HTML at build and fails when public/downloads/resume-source.json is stale, so old PDFs cannot publish.
