@@ -16,19 +16,19 @@ describe('enterprise workflow visuals', () => {
   });
   test('OQAR automation retains validation before populating tracking systems', () => {
     expect(flowFor(2).steps.map((step) => step.label)).toEqual(['OQAR files', 'Parse + calculate', 'Validate', 'Populate']);
-    expect(flowFor(2).steps[0].detail).toContain('1,200+ engines');
+    expect(flowFor(2).steps[0].detail).toContain('1,313 engines');
   });
   test('GUI automation retains SQL, Excel, VBA, HTML mapping, and the authored duration', () => {
     expect(flowFor(5).steps.map((step) => step.label)).toEqual(['SQL + Excel', 'VBA + HTML mapping', 'Legacy GUI', 'Completed entry']);
     expect(flowFor(5).steps[2].detail).toBe('50+ screens');
-    expect(flowFor(5).steps[3].detail).toBe('Under 30 seconds');
+    expect(flowFor(5).steps[3].detail).toBe('~2.5 hours → under 30 seconds');
   });
   test('workflow controls and technical steps have authored Spanish labels', () => {
     const t = translator('es');
     expect(t('Engine tracking')).toBe('Seguimiento de motores');
     expect(t('OQAR files')).toBe('Archivos OQAR');
     expect(t('Review checkpoints & error logs')).toBe('Puntos de revisión y registros de errores');
-    expect(t('Under 30 seconds')).toBe('Menos de 30 segundos');
+    expect(t('~2.5 hours → under 30 seconds')).toBe('~2,5 horas → menos de 30 segundos');
     expect(t('SharePoint + SQL')).toBe('SharePoint + SQL');
   });
 });

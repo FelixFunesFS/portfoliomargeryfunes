@@ -9,7 +9,7 @@ import SillageNavigation from '@/components/sillage/SillageNavigation';
 import SelectedWork from '@/components/sillage/SelectedWork';
 import CareerRecognition from '@/components/sillage/CareerRecognition';
 import { useSillageMotion } from '@/components/sillage/useSillageMotion';
-import { approach, careerFoundation, contactEmail, contactLinkedIn, education, enterpriseProjects, funFacts, selectedCredentials, services } from '@/components/sillage/previewData';
+import { approach, careerFoundation, contactEmail, contactLinkedIn, education, enterpriseProjects, funFacts, priorEducation, selectedCredentials, services } from '@/components/sillage/previewData';
 import { localizedProjects, translator, translateData } from '@/components/sillage/localization';
 import { portfolioExperience, portfolioHome, portfolioWork, type PortfolioLanguage } from '@/components/sillage/portfolioRoutes';
 import familyPhoto from '@/assets/margery-daughters-macaws.jpg.asset.json';
@@ -26,7 +26,7 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
   const t = translator(language);
   const { hash } = useLocation();
   const selectedProjects = localizedProjects(language);
-  const copy = translateData({ approach, careerFoundation, education, funFacts, selectedCredentials, services }, language);
+  const copy = translateData({ approach, careerFoundation, education, funFacts, priorEducation, selectedCredentials, services }, language);
   const rootRef = useRef<HTMLDivElement>(null);
   const [motionPaused, setMotionPaused] = useState(false);
   useSillageMotion(rootRef, motionPaused, language);
@@ -105,9 +105,16 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
         <section id="sil-education" className="sil-credentials" aria-labelledby="sil-credentials-title">
           <div className="sil-education">
             <h2 id="sil-credentials-title" className="sil-label">{t('Education & certifications')}</h2>
-            <h3>{copy.education.institution}</h3>
-            <p>{copy.education.program} · {copy.education.pathway}</p>
-            <p className="sil-label sil-education-status">{copy.education.status}</p>
+            <div className="sil-education-record">
+              <h3>{copy.education.institution}</h3>
+              <p>{copy.education.program} · {copy.education.pathway}</p>
+              <p className="sil-label sil-education-status">{copy.education.status}</p>
+            </div>
+            <div className="sil-education-record">
+              <h3>{copy.priorEducation.institution}</h3>
+              <p>{copy.priorEducation.credential}</p>
+              <p className="sil-label sil-education-status">{copy.priorEducation.status}</p>
+            </div>
           </div>
           <ul className="sil-credential-list" aria-label={t('Selected certifications')}>
             {copy.selectedCredentials.map((credential) => <li key={`${credential.issuer}-${credential.name}`}><span className="sil-label">{credential.issuer}</span><span>{credential.name}</span></li>)}

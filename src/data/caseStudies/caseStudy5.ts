@@ -17,10 +17,9 @@ export const caseStudy5: CaseStudy = {
   problem: "Users had to manually enter identical data across 50+ screens daily (~2.5 hours/day), leading to frequent errors.",
   solution: "Built a VBA tool that populated GUI screens in under 30 seconds using SQL data and HTML mapping.",
   keyOutcomes: [
-    "80% time reduction",
-    "~2 hours/day saved per user",
-    "90% reduction in errors",
-    "26,000 hours saved annually across 50 users"
+    "GUI entry reduced from ~2.5 hours to under 30 seconds",
+    "~2 hours/day returned to 50 users",
+    "90% reduction in errors"
   ],
   assumptions: "Must work offline with no APIs available",
   limitations: "Legacy system constraints, limited access to source code",

@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import SillageNavigation from '@/components/sillage/SillageNavigation';
 import CareerRecognition from '@/components/sillage/CareerRecognition';
 import { engineeringCopy, engineeringProjectIds } from '@/components/sillage/engineeringData';
-import { careerFoundation, contactEmail, contactLinkedIn, education, enterpriseProjects, selectedCredentials, services } from '@/components/sillage/previewData';
+import { careerFoundation, contactEmail, contactLinkedIn, education, enterpriseProjects, priorEducation, selectedCredentials, services } from '@/components/sillage/previewData';
 import { localizedProjects, translateData, translator } from '@/components/sillage/localization';
 import { portfolioExperience, portfolioWork, type PortfolioLanguage } from '@/components/sillage/portfolioRoutes';
 import { useSillageMotion } from '@/components/sillage/useSillageMotion';
@@ -18,7 +18,7 @@ export default function SillageEngineering({ language = 'en' }: { language?: Por
   const t = translator(language);
   const projects = localizedProjects(language);
   const selected = engineeringProjectIds.flatMap(id => projects.filter(project => project.id === id));
-  const copy = translateData({ careerFoundation, education, selectedCredentials, services }, language);
+  const copy = translateData({ careerFoundation, education, priorEducation, selectedCredentials, services }, language);
   const rootRef = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
   useSillageMotion(rootRef, paused, `engineering-${language}`);
@@ -57,7 +57,14 @@ export default function SillageEngineering({ language = 'en' }: { language?: Por
       <section id="sil-approach" className="sil-section sil-software-ai" aria-labelledby="sil-software-ai"><div className="sil-section-head"><h2 id="sil-software-ai">{c.ai}</h2><div><p>{c.aiIntro}</p><p className="sil-image-note">{c.aiNote}</p></div></div></section>
       <section id="sil-corporate" className="sil-enterprise sil-section" aria-labelledby="sil-software-foundation"><div><h2 id="sil-software-foundation">{c.foundation}</h2><p className="sil-foundation-intro">{c.foundationIntro}</p><div className="sil-career-foundation">{copy.careerFoundation.map((item) => <article key={item.organization}><p className="sil-label">{item.years} / {item.organization}</p><h4>{item.role}</h4><p>{item.perspective}</p></article>)}</div></div><div><p className="sil-label">{t('Enterprise case studies')}</p>{enterpriseProjects.map(study => <Link className="sil-enterprise-link" to={portfolioExperience(language, study.id)} key={study.id}><span>{t(study.title)}{study.keyOutcomes.map(outcome => <small key={outcome}>{t(outcome)}</small>)}</span><ArrowUpRight size={24} aria-hidden="true" /></Link>)}</div></section>
       <CareerRecognition language={language} />
-      <section id="sil-education" className="sil-credentials" aria-labelledby="sil-software-education"><div className="sil-education"><h2 id="sil-software-education" className="sil-label">{t('Education & certifications')}</h2><h3>{copy.education.institution}</h3><p>{copy.education.program} · {copy.education.pathway}</p><p className="sil-label sil-education-status">{copy.education.status}</p></div><ul className="sil-credential-list" aria-label={t('Selected certifications')}>{copy.selectedCredentials.filter(item => item.issuer === 'IBM').map(item => <li key={item.name}><span className="sil-label">{item.issuer}</span><span>{item.name}</span></li>)}</ul></section>
+      <section id="sil-education" className="sil-credentials" aria-labelledby="sil-software-education">
+        <div className="sil-education">
+          <h2 id="sil-software-education" className="sil-label">{t('Education & certifications')}</h2>
+          <div className="sil-education-record"><h3>{copy.education.institution}</h3><p>{copy.education.program} · {copy.education.pathway}</p><p className="sil-label sil-education-status">{copy.education.status}</p></div>
+          <div className="sil-education-record"><h3>{copy.priorEducation.institution}</h3><p>{copy.priorEducation.credential}</p><p className="sil-label sil-education-status">{copy.priorEducation.status}</p></div>
+        </div>
+        <ul className="sil-credential-list" aria-label={t('Selected certifications')}>{copy.selectedCredentials.filter(item => item.issuer === 'IBM').map(item => <li key={item.name}><span className="sil-label">{item.issuer}</span><span>{item.name}</span></li>)}</ul>
+      </section>
       <section id="sil-contact" className="sil-contact sil-section"><h2>{c.contact}</h2><a className="sil-contact-email" href={`mailto:${contactEmail}`}>{contactEmail}<ArrowUpRight aria-hidden="true" /></a><div className="sil-contact-bottom"><a href={contactLinkedIn} target="_blank" rel="noopener noreferrer" className="sil-text-link">LinkedIn <ArrowUpRight size={18} aria-hidden="true" /></a><a href="https://github.com/felixfunesfs" target="_blank" rel="noopener noreferrer" className="sil-text-link">GitHub <ArrowUpRight size={18} aria-hidden="true" /></a><a href="#sil-top" className="sil-text-link">{t('Back to top ↑')}</a></div></section>
     </main>
     <footer className="sil-footer sil-label"><span>© {new Date().getFullYear()} Margery Funes</span><a href="https://8b.com/templates/sillage/" target="_blank" rel="noopener noreferrer">{t('Design: 8B / Sillage')}</a></footer>

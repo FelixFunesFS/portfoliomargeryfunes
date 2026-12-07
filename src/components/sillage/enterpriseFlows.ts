@@ -26,7 +26,7 @@ export const enterpriseFlows: EnterpriseFlow[] = [
     title: 'OQAR extraction & validation',
     summary: 'Repetitive extraction broken into parsing, calculation, and review.',
     steps: [
-      { label: 'OQAR files', detail: 'Data across 1,200+ engines' },
+      { label: 'OQAR files', detail: 'Data across 1,313 engines' },
       { label: 'Parse + calculate', detail: 'JavaScript + Excel VBA' },
       { label: 'Validate', detail: 'Review checkpoints & error logs' },
       { label: 'Populate', detail: 'Engine tracking systems' },
@@ -41,7 +41,7 @@ export const enterpriseFlows: EnterpriseFlow[] = [
       { label: 'SQL + Excel', detail: 'Pre-fill & user input' },
       { label: 'VBA + HTML mapping', detail: 'Repetitive entry automated' },
       { label: 'Legacy GUI', detail: '50+ screens' },
-      { label: 'Completed entry', detail: 'Under 30 seconds' },
+      { label: 'Completed entry', detail: '~2.5 hours → under 30 seconds' },
     ],
   },
 ];

@@ -4,7 +4,7 @@ import { CaseStudy } from '@/types/caseStudy';
 export const caseStudy1: CaseStudy = {
   id: 1,
   title: "UX Optimization for Boeing F117 Engine Logistics Tracking System",
-  projectGoal: "Modernize and automate the tracking process for F117 aircraft engines to improve visibility, reduce manual labor, and increase data accuracy.",
+  projectGoal: "Modernize tracking for F117 engines valued at $7.6 million each, improving visibility, reducing manual labor, and increasing data accuracy.",
   myRole: {
     title: "Lead UX Researcher & Systems Analyst",
     responsibilities: [

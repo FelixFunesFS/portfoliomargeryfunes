@@ -184,7 +184,8 @@
 .sillage-preview .sil-credentials { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 32px 80px; padding: 40px var(--sil-gutter); border-top: 1px solid hsl(var(--sil-rule)); }
 .sillage-preview .sil-education h2 { font-size: 13px; line-height: 1.4; }
 .sillage-preview .sil-education h3 { font-size: 23px; line-height: 1.25; text-transform: none; margin: 18px 0 8px; }
-.sillage-preview .sil-education > p { font-size: 16px; }
+.sillage-preview .sil-education-record > p { font-size: 16px; }
+.sillage-preview .sil-education-record + .sil-education-record { margin-top: 26px; padding-top: 22px; border-top: 1px solid hsl(var(--sil-rule)); }
 .sillage-preview .sil-education .sil-education-status { margin-top: 12px; font-size: 13px; color: hsl(var(--sil-secondary)); }
 .sillage-preview .sil-credential-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px; list-style: none; padding: 0; margin: 0; align-content: center; }
 .sillage-preview .sil-credential-list li { min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 16px; }

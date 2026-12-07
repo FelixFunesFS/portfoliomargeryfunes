@@ -108,3 +108,9 @@
 - [x] Move recognition out of career entries and education into one editorial section before education in both bilingual portfolio tracks.
 - [x] Feature the USAF quote and accurate Boeing certificate excerpts in a responsive docket; remove duplicated recognition from enterprise details.
 - [x] Verify placement, certificate wording, natural project scrolling, and desktop/tablet/phone presentation; both tracks and languages checked at 320–1368px, 42 tests pass.
+
+# Verified operational evidence
+- [x] Add resume-backed fleet and engine values, special-inspection scope, humanitarian coordination, and the awarded 2009 CCAF degree.
+- [x] Time-limit the historic C-17 fleet departure claim and correct OQAR recognition to the certificate's 1,313 engines and over 1.2 million cycles.
+- [x] Reframe OQAR and GUI outcomes around concrete task improvements; remove the annualized 26,000-hour extrapolation.
+- [x] Verify both languages and portfolio tracks, all three enterprise details, 49 passing tests, and responsive education and recognition layouts at 320–1189px.

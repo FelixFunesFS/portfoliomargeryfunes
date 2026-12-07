@@ -4,7 +4,7 @@ import { CaseStudy } from '@/types/caseStudy';
 export const caseStudy2: CaseStudy = {
   id: 2,
   title: "OQAR Data Extraction Automation",
-  projectGoal: "Automate engine cycle data processing from Optical Quick Access Recorder (OQAR) files across 1200+ engines.",
+  projectGoal: "Automate engine cycle data processing from Optical Quick Access Recorder (OQAR) files across 1,313 engines with over 1.2 million accumulated cycles.",
   myRole: {
     title: "Full-Stack Developer, UX Designer, Debugging Lead",
     responsibilities: [
@@ -14,13 +14,13 @@ export const caseStudy2: CaseStudy = {
     ]
   },
   tools: ["JavaScript", "Excel VBA", "Access", "SharePoint"],
-  problem: "Manual data entry led to inaccuracies and delays in engine cycle tracking, affecting leasing agreements and engine longevity.",
+  problem: "Manual data entry led to inaccuracies and delays in engine cycle tracking, creating a risk of overpayment on leased engines and affecting engine longevity.",
   solution: "Created a parsing and processing tool that extracted OQAR data, auto-calculated cycles, and populated tracking systems.",
   keyOutcomes: [
     "62% faster processing",
     "25% accuracy improvement",
-    "80% reduction in manual entries",
-    "$2M saved over 5 years"
+    "Engine-cycle records processed without manual transcription",
+    "$2M saved over 5 years by preventing lease overpayment"
   ],
   assumptions: "Needed to work offline with existing legacy systems.",
   limitations: "Could not integrate third-party tools due to security constraints.",
@@ -34,7 +34,7 @@ export const caseStudy2: CaseStudy = {
     whatWorkedWell: [
       "Comprehensive error logging caught edge cases during testing that would have caused production failures",
       "Created validation checkpoints that users could verify before committing data",
-      "Modular code structure made debugging and updates efficient across 1200+ engines"
+      "Modular code structure made debugging and updates efficient across 1,313 engines"
     ],
     lessonsLearned: "Building trust in automation requires transparency. Users need to see what's happening behind the scenes, not just get results. The validation checkpoints were the key to adoption.",
     wouldDoDifferently: [
@@ -64,7 +64,7 @@ export const caseStudy2: CaseStudy = {
     {
       type: 'flow-diagram',
       title: 'OQAR Data Extraction Logic Flow',
-      description: 'Technical documentation showing parsing logic, validation checkpoints, and data transformation rules for 1200+ engines',
+      description: 'Technical documentation showing parsing logic, validation checkpoints, and data transformation rules for 1,313 engines',
       image: '/assets/circuit-board.jpg',
       date: 'Week 1'
     },
