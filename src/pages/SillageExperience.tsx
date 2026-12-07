@@ -66,7 +66,6 @@ export default function SillageExperience({ language = 'en' }: { language?: Port
           <ol className="sil-journey">{study.myRole.responsibilities.map((r, i) => <li key={r}><span className="sil-num" aria-hidden="true">{number(i)}</span><p>{t(r)}</p></li>)}</ol>
           {study.reflection?.lessonsLearned && <div className="sil-detail-story" style={{ marginTop: 48 }}><div><h2 className="sil-kicker">{t('What I learned')}</h2><p>{t(study.reflection.lessonsLearned)}</p></div></div>}
         </section>
-        <p className="sil-detail-note">{t('Experience, not organizational endorsement. Case studies describe workflows without exposing internal operational data.')}</p>
         <nav className="sil-pager" aria-label={t('More projects')}>
           <Link to={portfolioExperience(language, previous.id)}><span className="sil-label"><ArrowLeft aria-hidden="true" size={16} /> {t('Previous / ')}</span><strong>{t(previous.title)}</strong></Link>
           <Link to={portfolioExperience(language, next.id)}><span className="sil-label">{t('Next / ')} <ArrowRight aria-hidden="true" size={16} /></span><strong>{t(next.title)}</strong></Link>
