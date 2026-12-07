@@ -52,7 +52,7 @@ export default function SillageNavigation({ subpage = false, language = 'en', pr
   return (
     <header className="sil-navigation" ref={headerRef}>
       <nav aria-label={t('Portfolio navigation')} className="sil-nav-bar">
-        {item('top', 'sil-label sil-home sil-control', <>MF<span aria-hidden="true">®</span><span className="sr-only">{t(' Margery Funes, top of page')}</span></>)}
+        {item('top', 'sil-label sil-home sil-control', <>MF<span className="sr-only">{t(' Margery Funes, top of page')}</span></>)}
         <div className="sil-desktop-nav">{chapters.map(chapter => item(chapter.id, 'sil-label sil-chapter-link sil-control', chapter.label))}</div>
         {!subpage && <Button variant="ghost" className="sil-current-chapter sil-control" onClick={() => setOpen(true)} aria-label={language === 'es' ? 'Abrir capítulos de la página' : 'Open page chapters'} aria-haspopup="dialog"><span aria-hidden="true">/</span><span>{chapters.find(chapter => chapter.id === active)?.label ?? (language === 'es' ? 'Portafolio' : 'Portfolio')}</span><ChevronDown size={14} aria-hidden="true" /></Button>}
         {tracks}

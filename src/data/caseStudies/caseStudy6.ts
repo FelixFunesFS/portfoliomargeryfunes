@@ -10,10 +10,10 @@ export const caseStudy6: CaseStudy = {
     responsibilities: [
       "Conducted interviews and empathy mapping",
       "Designed user flows and forms",
-      "Built front-end in Lovable.dev with Supabase backend"
+      "Built a cloud-deployed front end in React and TypeScript with a Supabase/PostgreSQL backend"
     ]
   },
-  tools: ["Lovable.dev", "Supabase", "Figma", "Notion"],
+  tools: ["React", "TypeScript", "Tailwind CSS", "Supabase", "Figma", "Notion"],
   problem: "Event requests were tracked manually, causing delays, missed leads, and confusion among staff.",
   solution: "Developed an app with intake forms, dashboards, and event tracking to streamline operations.",
   keyOutcomes: [
@@ -791,7 +791,7 @@ export const caseStudy6: CaseStudy = {
     {
       phase: 'Development',
       activities: [
-        'Built front-end in Lovable.dev',
+        'Built front end in React and TypeScript',
         'Configured Supabase backend with RLS',
         'Implemented Stripe payment integration',
         'Daily iteration with user feedback'
