@@ -493,3 +493,45 @@ html:has(.sillage-preview[data-sil-scroll='smooth']) { scroll-behavior: auto; }
 @media (max-width: 360px) {
   .sillage-preview .sil-nav-bar > .sil-track-switch { display: none; }
 }
+
+/* Selected Work layout preview */
+.sillage-preview .sil-wl-toggle { grid-template-columns: repeat(4, 1fr); }
+.sillage-preview .sil-wl-stage { padding: 48px var(--sil-gutter) 0; }
+.sillage-preview .sil-wl-stage[data-layout='grid'] { padding-inline: 0; padding-top: 0; }
+.sillage-preview .sil-wl-copy h3 { font-size: clamp(24px, 2.4vw, 34px); line-height: 1.15; margin-top: 14px; }
+.sillage-preview .sil-wl-problem { margin-top: 14px; font-size: 17px; line-height: 1.55; color: hsl(var(--sil-secondary)); max-width: 52ch; }
+.sillage-preview .sil-wl-shot img { transition: transform .6s var(--sil-ease); }
+.sillage-preview article:hover .sil-wl-shot img, .sillage-preview .sil-wl-media .sil-wl-shot img { transform: scale(1.02); }
+.sillage-preview .sil-wl-editorial { display: grid; gap: 96px; }
+.sillage-preview .sil-wl-row { display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; align-items: center; }
+.sillage-preview .sil-wl-row:nth-child(even) .sil-wl-shot { order: 2; }
+.sillage-preview .sil-wl-hero { display: grid; grid-template-columns: 1.6fr 1fr; gap: 56px; align-items: end; }
+.sillage-preview .sil-wl-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 80px; padding-top: 32px; border-top: 1px solid hsl(var(--sil-ink)); }
+.sillage-preview .sil-wl-trio .sil-wl-copy h3 { font-size: 21px; }
+.sillage-preview .sil-wl-trio .sil-wl-copy { margin-top: 16px; }
+.sillage-preview .sil-wl-split { display: grid; grid-template-columns: 1fr 1.5fr; gap: 56px; align-items: start; }
+.sillage-preview .sil-wl-index { list-style: none; margin: 0; padding: 0; position: sticky; top: 96px; }
+.sillage-preview .sil-wl-index button { width: 100%; min-height: 44px; display: grid; grid-template-columns: 40px 1fr; gap: 4px 12px; padding: 22px 0; border: 0; border-top: 1px solid hsl(var(--sil-rule)); background: none; color: hsl(var(--sil-secondary)); text-align: left; cursor: pointer; transition: color .3s var(--sil-ease), padding .4s var(--sil-ease); }
+.sillage-preview .sil-wl-index button > .sil-label:last-child { grid-column: 2; }
+.sillage-preview .sil-wl-index-title { font-size: clamp(22px, 2.2vw, 32px); line-height: 1.1; text-transform: uppercase; font-weight: 500; }
+.sillage-preview .sil-wl-index button[aria-pressed='true'] { color: hsl(var(--sil-ink)); padding-left: 12px; border-top-color: hsl(var(--sil-ink)); }
+.sillage-preview .sil-wl-media .sil-wl-copy { margin-top: 20px; }
+@media (prefers-reduced-motion: no-preference) {
+  .sillage-preview .sil-wl-row, .sillage-preview .sil-wl-hero, .sillage-preview .sil-wl-trio > article, .sillage-preview .sil-wl-index li { animation: sil-wl-rise .8s var(--sil-ease) both; animation-delay: calc(var(--i, 0) * 90ms); }
+  .sillage-preview .sil-wl-index li:nth-child(2) { --i: 1; } .sillage-preview .sil-wl-index li:nth-child(3) { --i: 2; } .sillage-preview .sil-wl-index li:nth-child(4) { --i: 3; }
+  .sillage-preview .sil-wl-row .sil-wl-shot, .sillage-preview .sil-wl-hero .sil-wl-shot { animation: sil-wl-unveil 1s var(--sil-ease) both; animation-delay: calc(var(--i, 0) * 90ms + 100ms); }
+  .sillage-preview .sil-wl-media { animation: sil-wl-swap .55s var(--sil-ease) both; }
+}
+@keyframes sil-wl-rise { from { opacity: 0; translate: 0 40px; } to { opacity: 1; translate: 0 0; } }
+@keyframes sil-wl-unveil { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes sil-wl-swap { from { opacity: 0; translate: 24px 0; } to { opacity: 1; translate: 0 0; } }
+@media (max-width: 1100px) {
+  .sillage-preview .sil-wl-row, .sillage-preview .sil-wl-hero, .sillage-preview .sil-wl-split { grid-template-columns: 1fr; gap: 24px; }
+  .sillage-preview .sil-wl-row:nth-child(even) .sil-wl-shot { order: 0; }
+  .sillage-preview .sil-wl-index { position: static; }
+}
+@media (max-width: 700px) {
+  .sillage-preview .sil-wl-toggle { grid-template-columns: repeat(2, 1fr); }
+  .sillage-preview .sil-wl-trio { grid-template-columns: 1fr; gap: 48px; }
+  .sillage-preview .sil-wl-editorial { gap: 64px; }
+}

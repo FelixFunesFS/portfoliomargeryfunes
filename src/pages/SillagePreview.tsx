@@ -5,9 +5,9 @@ import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import SillageNavigation from '@/components/sillage/SillageNavigation';
-import PwaProject from '@/components/sillage/PwaProject';
+import WorkLayouts from '@/components/sillage/WorkLayouts';
 import { useSillageMotion } from '@/components/sillage/useSillageMotion';
-import { approach, careerFoundation, contactEmail, contactLinkedIn, disciplines, education, enterpriseProjects, funFacts, selectedCredentials, services, type Discipline } from '@/components/sillage/previewData';
+import { approach, careerFoundation, contactEmail, contactLinkedIn, education, enterpriseProjects, funFacts, selectedCredentials, services } from '@/components/sillage/previewData';
 import { localizedProjects, translator, translateData } from '@/components/sillage/localization';
 import { portfolioExperience, portfolioHome, portfolioWork, type PortfolioLanguage } from '@/components/sillage/portfolioRoutes';
 import familyPhoto from '@/assets/margery-daughters-macaws.jpg.asset.json';
@@ -27,9 +27,7 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
   const rootRef = useRef<HTMLDivElement>(null);
   const [motionPaused, setMotionPaused] = useState(false);
   useSillageMotion(rootRef, motionPaused, language);
-  const [filter, setFilter] = useState<Discipline>('All work');
   const featured = selectedProjects.find((project) => project.id === 'soul-trains');
-  const projects = selectedProjects.filter((project) => filter === 'All work' || project.categories.includes(filter));
   useEffect(() => {
     const oldTitle = document.title;
     const oldLanguage = document.documentElement.lang;
@@ -68,9 +66,7 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
 
         <section id="sil-work" className="sil-work" aria-labelledby="sil-work-title">
           <div className="sil-section sil-section-head"><h2 id="sil-work-title">{t('Selected')}<br />{t('work.')}</h2><p>{t('Four live apps for real businesses. Each one opens with the problem that mattered most and what I decided to do about it.')}</p></div>
-          <div className="sil-filters" role="group" aria-label={t('Filter selected work')}>{disciplines.map((category) => <Button key={category} variant="ghost" className="sil-filter sil-control" aria-pressed={filter === category} onClick={() => setFilter(category)}>{t(category)}</Button>)}</div>
-          <p className="sr-only" aria-live="polite">{language === 'es' ? `${projects.length} de ${selectedProjects.length} proyectos` : `Showing ${projects.length} of ${selectedProjects.length} projects`}</p>
-          <div className="sil-project-grid">{projects.map((project, index) => <PwaProject language={language} project={project} index={index} key={project.id} />)}</div>
+          <WorkLayouts projects={selectedProjects} language={language} />
           <div className="sil-divider" role="presentation" aria-hidden="true"><p className="sil-divider-line">{t('Before small business software')}</p><p className="sil-divider-line">{t('C-17 schedules and records')}</p></div>
           <div className="sil-enterprise sil-section">
             <div>
