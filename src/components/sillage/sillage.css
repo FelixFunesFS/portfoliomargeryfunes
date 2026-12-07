@@ -121,6 +121,14 @@
 .sillage-preview .sil-recognition blockquote p { font-size: 23px; line-height: 1.35; font-weight: 500; color: hsl(var(--sil-ink)); }
 .sillage-preview .sil-recognition figcaption { margin-top: 10px; }
 .sillage-preview .sil-recognition .sil-recognition-summary { margin-top: 8px; font-size: 15px; line-height: 1.5; color: hsl(var(--sil-secondary)); }
+.sillage-preview .sil-recognition-trigger { display: inline-flex; justify-content: space-between; gap: 12px; margin-top: 8px; padding-inline: 0; text-align: left; }
+.sillage-preview .sil-recognition-trigger:hover { background: transparent; color: hsl(var(--sil-ink)); text-decoration: underline; text-underline-offset: 4px; }
+.sillage-preview .sil-recognition-chevron { flex-shrink: 0; }
+.sillage-preview .sil-recognition-chevron.is-open { transform: rotate(180deg); }
+.sillage-preview .sil-recognition-documents ul { list-style: none; margin: 16px 0 0; padding: 0; }
+.sillage-preview .sil-recognition-documents li { padding: 16px 0; border-top: 1px solid hsl(var(--sil-rule)); }
+.sillage-preview .sil-recognition-documents h4 { font-size: 17px; line-height: 1.35; margin: 8px 0; }
+.sillage-preview .sil-recognition-documents li > p:last-child { font-size: 15px; line-height: 1.5; color: hsl(var(--sil-secondary)); }
 .sillage-preview .sil-enterprise { display: grid; grid-template-columns: 1fr 1.4fr; gap: 80px; }
 .sillage-preview .sil-enterprise h3 { margin-top: 24px; font-size: 32px; }
 .sillage-preview .sil-enterprise-list { margin-top: 32px; }

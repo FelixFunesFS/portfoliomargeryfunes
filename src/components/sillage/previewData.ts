@@ -9,7 +9,16 @@ export const careerFoundation = [
 /** Owner-supplied career recognition; no project-specific award attribution is implied. */
 export const careerRecognition = {
   airForce: { quote: 'Known for making the seemingly impossible possible.', source: 'U.S. Air Force performance review' },
-  boeing: { source: 'The Boeing Company', summary: 'Kudos and certificates for automation, process improvement, and continuous improvement initiatives.' },
+  boeing: {
+    source: 'The Boeing Company',
+    summary: 'Four Boeing recognition certificates, including three Cash Awards, for automation, leadership, and C-17 engine management.',
+    documents: [
+      { title: 'Automation tools & leadership', program: 'Boeing Recognition Program · Cash Award', summary: 'Recognized for service, leadership, and automation tools that streamlined processes across base-level engine management.' },
+      { title: 'OQAR automation & continuous improvement', program: 'Boeing Recognition Program · Cash Award', summary: 'Recognized for work on OQAR automation processing and engine-health initiatives, supporting continuous improvement across bases.' },
+      { title: 'Inspection readiness & team coordination', program: 'Boeing Recognition Program · Cash Award', summary: 'Recognized for helping the C-17 engine management team prepare for inspection through staff coordination and record review.' },
+      { title: 'C-17 Base Level Engine Management Team', program: 'Boeing Recognition Program · Pride@Boeing', summary: 'Recognized for outstanding performance and contributions to C-17 base-level engine management.' },
+    ],
+  },
 };
 /** Supplied by the owner; do not add details she has not given. */
 export const funFacts = [
