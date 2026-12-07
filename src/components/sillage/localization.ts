@@ -4,7 +4,7 @@ import { selectedProjects, type PwaProject } from './pwaProjects';
 /** Authored Spanish copy; the English evidence dataset remains the source for facts and screens. */
 const spanish: Record<string, string> = {
   'Margery Funes. UX research, design, and engineering for the tools teams run their day on.': 'Margery Funes. Investigación UX, diseño e ingeniería para las herramientas que los equipos usan en su día a día.',
-  'Field operations + custom software + client portals': 'Operaciones de campo + software a medida + portales de clientes',
+  'Field operations + cloud applications + internal tools': 'Operaciones de campo + aplicaciones en la nube + herramientas internas',
   'Tools teams run their day on.': 'Herramientas para el día a día de los equipos.',
   'I spend time on the ground seeing where schedules slip, where handoffs break down, where data gets lost, and where workarounds start. Then I map the edge cases and build focused, resilient tools that reduce manual errors and give teams their time back.': 'Dedico tiempo a observar el trabajo de cerca: dónde se retrasan los horarios, dónde falla la coordinación entre personas, dónde se pierden datos y dónde empiezan las soluciones improvisadas. Después mapeo los casos límite y desarrollo herramientas concretas y resistentes que reducen los errores manuales y devuelven tiempo a los equipos.',
 
@@ -17,7 +17,7 @@ const spanish: Record<string, string> = {
   'Booking, quoting, check-in + billing tools': 'Reservas, cotizaciones, registro + facturación',
   'See the work': 'Ver proyectos', 'Pause animations': 'Pausar animaciones', 'Resume animations': 'Reanudar animaciones',
   'What I do': 'Lo que hago', 'Tools small teams run their day on.': 'Herramientas para el día a día de equipos pequeños.',
-  'I research, design, and build field operations software, client portals, and custom tools for small businesses and event teams.': 'Investigo, diseño y desarrollo software para operaciones de campo, portales de clientes y herramientas a medida para pequeños negocios y equipos de eventos.',
+  'I research, design, and build field operations software, cloud applications, and internal tools for small businesses and event teams.': 'Investigo, diseño y desarrollo software para operaciones de campo, aplicaciones en la nube y herramientas internas para pequeños negocios y equipos de eventos.',
   'Before software, I was a C-17 maintenance planner and documentation specialist in the Air Force, then worked on C-17 engine maintenance records with Boeing. The job was keeping maintenance from going overdue and keeping schedules and data accurate while aircraft broke and plans changed. When I saw the same steps repeat, I learned the rules behind them and automated them. I still work that way.': 'Antes de dedicarme al software, planificaba el mantenimiento y gestionaba la documentación del C-17 en la Fuerza Aérea. Después trabajé con los registros de mantenimiento de sus motores en Boeing. Mi trabajo era evitar retrasos en el mantenimiento y mantener los horarios y los datos correctos, incluso cuando fallaban los aviones y cambiaban los planes. Al ver que ciertos pasos se repetían, aprendí las reglas que los guiaban y los automaticé. Sigo trabajando así.',
   'Listen': 'Escuchar', 'Map': 'Mapear', 'Design': 'Diseñar', 'Build': 'Desarrollar', 'Test': 'Probar', 'Refine': 'Mejorar',
   'Selected': 'Proyectos', 'work.': 'seleccionados.',

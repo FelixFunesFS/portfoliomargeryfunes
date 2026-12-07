@@ -166,3 +166,7 @@
 - [x] Align static social metadata, bilingual résumé summaries and scopes, and software introductions with field operations, client portals, and custom tools.
 - [x] Remove the software introduction's extra GitHub arrow and let the consolidated engineering discipline use the full content width.
 - [x] Regenerate both two-page résumé PDFs; verify metadata, bilingual pages and downloads on desktop and phone, with no overflow or runtime errors and all 60 tests passing.
+
+# Recruiter-facing positioning
+- [x] Replace the broad client-portal wording with cloud applications and internal tools across the hero, metadata, software introductions, résumé, and PDFs.
+- [x] Verify both languages, static metadata, regenerated downloads, responsive layouts, and regression tests: all six pages checked on desktop and phone with no overflow or runtime errors, both two-page PDFs validated, and all 60 tests pass.

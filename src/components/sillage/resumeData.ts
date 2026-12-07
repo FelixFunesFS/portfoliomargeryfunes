@@ -21,8 +21,8 @@ export function resumeData(language: PortfolioLanguage) {
     website: 'https://margeryfunes.com',
     github: 'https://github.com/felixfunesfs',
     summary: es
-      ? 'Investigo, diseño y desarrollo software para operaciones de campo, portales de clientes y herramientas a medida a través de MKQ Consulting LLC. Mi experiencia en planificación de mantenimiento del C-17 y automatización de registros de motores en Boeing orienta mi trabajo con flujos complejos, datos y equipos pequeños.'
-      : 'I research, design, and build field operations software, client portals, and custom tools through MKQ Consulting LLC. My background in C-17 maintenance planning and Boeing engine-record automation informs how I work with complex workflows, data, and small teams.',
+      ? 'Investigo, diseño y desarrollo software para operaciones de campo, aplicaciones en la nube y herramientas internas a través de MKQ Consulting LLC. Mi experiencia en planificación de mantenimiento del C-17 y automatización de registros de motores en Boeing orienta mi trabajo con flujos complejos, datos y equipos pequeños.'
+      : 'I research, design, and build field operations software, cloud applications, and internal tools through MKQ Consulting LLC. My background in C-17 maintenance planning and Boeing engine-record automation informs how I work with complex workflows, data, and small teams.',
     labels: {
       resume: es ? 'Currículum' : 'Résumé',
       experience: es ? 'Experiencia profesional' : 'Professional experience',
@@ -38,7 +38,7 @@ export function resumeData(language: PortfolioLanguage) {
       organization: consultingEmployer,
       role: t('UX research + design + engineering'),
       dates: es ? '2021–Actualidad' : '2021–Present',
-      scope: t('I research, design, and build field operations software, client portals, and custom tools for small businesses and event teams.'),
+      scope: t('I research, design, and build field operations software, cloud applications, and internal tools for small businesses and event teams.'),
       projects: projects.map(project => ({ id: project.id, title: project.title, context: project.context, result: project.resultTitle, summary: project.summary })),
     },
     previous: [...data.careerFoundation].reverse().map((item, index) => ({

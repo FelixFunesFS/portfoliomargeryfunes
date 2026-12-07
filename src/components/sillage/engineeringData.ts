@@ -4,7 +4,7 @@ import type { PortfolioLanguage } from './portfolioRoutes';
 export const engineeringProjectIds = ['soul-trains', 'campout', 'ernest', 'drake'] as const;
 export const engineeringCopy = (language: PortfolioLanguage) => language === 'es' ? {
   title: 'Desarrollo de software y AI aplicada',
-  intro: 'Desarrollo software para operaciones de campo, portales de clientes y herramientas a medida. Me concentro en las reglas, los datos y lo que pasa cuando algo falla.',
+  intro: 'Desarrollo software para operaciones de campo, aplicaciones en la nube y herramientas internas. Me concentro en las reglas, los datos y lo que pasa cuando algo falla.',
   work: 'Sistemas en uso.', workIntro: 'Cuatro proyectos: recuperación sin conexión, reservas concurrentes, cálculos compartidos y coordinación de pagos.',
   inspect: 'Ver implementación', recovery: 'Casos límite', sample: 'Pantalla con datos de ejemplo.',
   expertise: 'Del código al trabajo diario.', expertiseIntro: 'Conecto la interfaz con las reglas del negocio y los servicios que necesita. Puedo llevar una implementación o contribuir dentro de un equipo.',
@@ -14,7 +14,7 @@ export const engineeringCopy = (language: PortfolioLanguage) => language === 'es
   contact: 'Hablemos del próximo sistema.', github: 'GitHub', more: 'Ver experiencia',
 } : {
   title: 'Software & applied AI engineering',
-  intro: 'I build field operations software, client portals, and custom tools. I focus on the rules, the data, and what happens when something fails.',
+  intro: 'I build field operations software, cloud applications, and internal tools. I focus on the rules, the data, and what happens when something fails.',
   work: 'Systems in use.', workIntro: 'Four projects: offline recovery, concurrent booking, shared calculations, and payment coordination.',
   inspect: 'Explore the implementation', recovery: 'Edge cases', sample: 'Screen shown with sample data.',
   expertise: 'From code to daily work.', expertiseIntro: 'I connect the interface to the business rules and services behind it. I can own an implementation or contribute within a team.',
