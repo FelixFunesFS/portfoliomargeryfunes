@@ -69,7 +69,10 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
         <section id="sil-work" className="sil-work" aria-labelledby="sil-work-title">
           <div className="sil-section sil-section-head"><h2 id="sil-work-title">{t('Selected')}<br />{t('work.')}</h2><p>{t('Four live apps for real businesses. Each one opens with the problem that mattered most and what I decided to do about it.')}</p></div>
           <SelectedWork projects={selectedProjects} language={language} />
-          <div className="sil-divider" role="presentation" aria-hidden="true" style={{ ['--sil-divider-img' as string]: `url(${c17Photo.url})` }}><p className="sil-divider-line">{t('Before small business software')}</p><p className="sil-divider-line">{t('C-17 schedules and records')}</p></div>
+          <div className="sil-divider">
+            <div className="sil-divider-copy"><p className="sil-divider-line">{t('Before small business software')}</p><p className="sil-divider-line">{t('C-17 schedules and records')}</p></div>
+            <img className="sil-divider-photo" src={c17Photo.url} width={1920} height={1280} loading="lazy" decoding="async" alt={language === 'es' ? 'Dos aviones C-17 de Charleston en un hangar al atardecer.' : 'Two Charleston C-17 aircraft in a hangar at sunset.'} />
+          </div>
           <div className="sil-enterprise sil-section">
             <div>
               <p className="sil-label">{t('Air Force + Boeing / Where I learned it')}</p>
