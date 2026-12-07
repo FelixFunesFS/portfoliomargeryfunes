@@ -24,6 +24,8 @@ function Wordmark() {
 
 export default function SillagePreview({ language = 'en' }: { language?: PortfolioLanguage }) {
   const t = translator(language);
+  const disciplines = t('UX research + design + engineering');
+  const offerings = t('Field workflows + cloud applications + internal tools');
   const { hash } = useLocation();
   const selectedProjects = localizedProjects(language);
   const copy = translateData({ careerFoundation, education, funFacts, priorEducation, selectedCredentials, services }, language);
@@ -51,8 +53,8 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
         <section className="sil-hero" aria-labelledby="sil-name">
           <h1 id="sil-name" className="sil-name"><span className="sr-only">{t('Margery Funes. UX research, design, and engineering for the tools teams run their day on.')}</span><Wordmark /></h1>
           <div className="sil-hero-info">
-            <p className="sil-label">{t('UX research + design + engineering')}</p>
-            <p className="sil-label">{t('Field workflows + cloud applications + internal tools')}</p>
+            <p className="sil-label sil-hero-disciplines"><span className="sil-desktop-positioning">{disciplines}</span><span className="sil-mobile-positioning">{disciplines.split(' + ').join(' · ')}</span></p>
+            <p className="sil-label sil-desktop-positioning">{offerings}</p>
             <div className="sil-hero-actions"><a href="#sil-work" className="sil-label sil-inline">{t('See the work ')}<ArrowDown aria-hidden="true" size={16} /></a><Button variant="ghost" size="icon" className="sil-control sil-motion-toggle" aria-label={motionPaused ? t('Resume animations') : t('Pause animations')} title={motionPaused ? t('Resume animations') : t('Pause animations')} aria-pressed={motionPaused} onClick={() => setMotionPaused((value) => !value)}>{motionPaused ? <Play aria-hidden="true" size={16} /> : <Pause aria-hidden="true" size={16} />}</Button></div>
           </div>
           {featured && <figure className="sil-hero-media"><div className="sil-hero-window"><img src={featured.screens[0].src} alt={featured.screens[0].alt} {...{ fetchpriority: 'high' }} /></div><figcaption><span className="sil-label">{featured.title} / {featured.resultTitle}</span><Link to={portfolioWork(language, featured.id)} aria-label={language === 'es' ? `Ver detalles de ${featured.title}` : `Read the ${featured.title} breakdown`}><ArrowUpRight aria-hidden="true" size={22} /></Link></figcaption></figure>}
@@ -61,6 +63,7 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
         <section className="sil-intro sil-section" aria-labelledby="sil-positioning">
           <p className="sil-label">{t('What I do')}</p>
           <h2 id="sil-positioning">{t('Tools teams run their day on.')}</h2>
+          <p className="sil-mobile-positioning sil-intro-offerings">{offerings.split(' + ').map((offering, index) => <span key={offering}>{index > 0 && <span aria-hidden="true"> · </span>}{offering}</span>)}</p>
           <div className="sil-intro-copy">
             <p>{t('I spend time on the ground seeing where schedules slip, where handoffs break down, where data gets lost, and where workarounds start. Then I map the edge cases and build focused, resilient tools that reduce manual errors and give teams their time back.')}</p>
           </div>

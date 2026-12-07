@@ -3,3 +3,4 @@
 - Router paths, links and résumé PDF URLs come from routePatterns/absoluteUrl, so a moved page moves every link.
 - Titles and share tags come from pageMeta; scripts/publish-pages.ts writes per-page HTML at build and fails when public/downloads/resume-source.json is stale, so old PDFs cannot publish.
 - Share cards: run scripts/generate-og-images.py (dev server up) whenever pageMeta titles, descriptions or first project screens change; publish-pages stamps each page's card into its HTML.
+- Homepage positioning uses shared translated strings in both placements; below 700px show disciplines in the hero and offerings in the introduction, so phone hierarchy does not duplicate the labels.
