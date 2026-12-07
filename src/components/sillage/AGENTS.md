@@ -2,3 +2,4 @@
 - Shared results (catering quote, GUI entry duration, résumé outcomes) are exported case-study constants, so Results, System view and résumé match.
 - Router paths, links and résumé PDF URLs come from routePatterns/absoluteUrl, so a moved page moves every link.
 - Titles and share tags come from pageMeta; scripts/publish-pages.ts writes per-page HTML at build and fails when public/downloads/resume-source.json is stale, so old PDFs cannot publish.
+- Share cards: run scripts/generate-og-images.py (dev server up) whenever pageMeta titles, descriptions or first project screens change; publish-pages stamps each page's card into its HTML.

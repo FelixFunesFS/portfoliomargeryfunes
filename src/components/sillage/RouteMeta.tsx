@@ -17,6 +17,9 @@ export default function RouteMeta() {
     setMeta('meta[property="og:url"]', 'content', meta.url);
     setMeta('meta[property="og:locale"]', 'content', meta.lang === 'es' ? 'es_US' : 'en_US');
     setMeta('link[rel="canonical"]', 'href', meta.url);
+    setMeta('meta[property="og:image"]', 'content', meta.image);
+    setMeta('meta[property="og:image:alt"]', 'content', meta.imageAlt);
+    setMeta('meta[name="twitter:image"]', 'content', meta.image);
   }, [pathname]);
   return null;
 }

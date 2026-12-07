@@ -34,7 +34,9 @@ export function publishPages(): Plugin {
             .replace(/(<meta (?:name|property)="(?:og:title|twitter:title)" content=")[^"]*"/g, `$1${esc(meta.title)}"`)
             .replace(/(<meta property="og:url" content=")[^"]*"/, `$1${meta.url}"`)
             .replace(/(<meta property="og:locale" content=")[^"]*"/, `$1${meta.lang === 'es' ? 'es_US' : 'en_US'}"`)
-            .replace(/(<link rel="canonical" href=")[^"]*"/, `$1${meta.url}"`);
+            .replace(/(<link rel="canonical" href=")[^"]*"/, `$1${meta.url}"`)
+            .replace(/(<meta (?:name|property)="(?:og:image|twitter:image)" content=")[^"]*"/g, `$1${meta.image}"`)
+            .replace(/(<meta property="og:image:alt" content=")[^"]*"/, `$1${esc(meta.imageAlt)}"`);
           const file = meta.path === '/' ? path.join(outDir, 'index.html') : path.join(outDir, meta.path, 'index.html');
           await mkdir(path.dirname(file), { recursive: true });
           await writeFile(file, html);
