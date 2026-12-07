@@ -3,20 +3,20 @@ export { disciplines, selectedProjects, type Discipline } from './pwaProjects';
 export const enterpriseProjects = caseStudiesData.filter((study) => [1, 2, 5].includes(study.id));
 // Roles as the owner describes them: production maintenance management, not flight-line or avionics work.
 export const careerFoundation = [
-  { organization: 'U.S. Air Force', role: 'C-17 maintenance planner and documentation specialist', years: '2001–2009', perspective: 'Production maintenance management for the C-17. I kept maintenance from going overdue and kept flight schedules and records accurate. A late or wrong entry reached the crews, their crew rest, and the other units that planned around us.' },
-  { organization: 'DOD / Boeing Contract', role: 'Senior Systems Analyst, C-17 engines', years: '2009–2021', perspective: 'I tracked and documented maintenance for the C-17’s engines. When the manual work showed a pattern, I learned the rule behind it (if this, then that) and automated it to reduce errors and speed up the work.' },
+  { organization: 'U.S. Air Force', role: 'C-17 maintenance planner and documentation specialist', years: '2001–2009', perspective: 'Production control, scheduling integrity, and multi-unit coordination for the C-17. I kept maintenance on schedule and records accurate so crews and other units could plan around changes.' },
+  { organization: 'DOD / Boeing Contract', role: 'Senior Systems Analyst, C-17 engines', years: '2009–2021', perspective: 'Rule-based workflow automation, discrepancy tracking, and continuous improvement in C-17 engine maintenance records. I turned recurring manual steps into automated workflows to reduce errors and speed up the work.' },
 ];
 /** Owner-supplied career recognition; no project-specific award attribution is implied. */
 export const careerRecognition = {
   airForce: { quote: 'Known for making the seemingly impossible possible.', source: 'U.S. Air Force performance review' },
   boeing: {
     source: 'The Boeing Company',
-    summary: 'Four Boeing recognition certificates, including three Cash Awards, for automation, leadership, and C-17 engine management.',
+    summary: '3 Cash Awards + 1 Pride@Boeing recognition',
     documents: [
-      { title: 'Automation tools & leadership', program: 'Boeing Recognition Program · Cash Award', summary: 'Recognized for service, leadership, and automation tools that streamlined processes across base-level engine management.' },
-      { title: 'OQAR automation & continuous improvement', program: 'Boeing Recognition Program · Cash Award', summary: 'Recognized for work on OQAR automation processing and engine-health initiatives, supporting continuous improvement across bases.' },
-      { title: 'Inspection readiness & team coordination', program: 'Boeing Recognition Program · Cash Award', summary: 'Recognized for helping the C-17 engine management team prepare for inspection through staff coordination and record review.' },
-      { title: 'C-17 Base Level Engine Management Team', program: 'Boeing Recognition Program · Pride@Boeing', summary: 'Recognized for outstanding performance and contributions to C-17 base-level engine management.' },
+      { title: 'Automation tools & leadership', program: 'Boeing Recognition Program · Cash Award', summary: 'Automation tools that streamlined base-level engine management, with recognition for service and leadership.' },
+      { title: 'OQAR automation & continuous improvement', program: 'Boeing Recognition Program · Cash Award', summary: 'OQAR automation processing and C-17 engine-health initiatives that supported continuous improvement and coordination across bases.' },
+      { title: 'Inspection readiness & team coordination', program: 'Boeing Recognition Program · Cash Award', summary: 'Staff coordination and record review for a C-17 engine-management inspection; the certificate includes recognition from the C-17 Chief Engineer.' },
+      { title: 'C-17 Base Level Engine Management Team', program: 'Boeing Recognition Program · Pride@Boeing', summary: 'Outstanding performance and contributions to the team’s 100% rating on its annual assessment.' },
     ],
   },
 };
