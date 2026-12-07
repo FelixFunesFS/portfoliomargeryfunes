@@ -447,9 +447,10 @@ html:has(.sillage-preview[data-sil-scroll='smooth']) { scroll-behavior: auto; }
   .sillage-preview .sil-flow-inline li { flex-direction: column; align-items: flex-start; }
 }
 /* Full-bleed editorial divider before Air Force + Boeing */
-.sillage-preview .sil-divider { width: 100%; overflow: hidden; background: hsl(var(--sil-ink)); color: hsl(var(--sil-paper)); padding: clamp(48px, 9vw, 120px) 0; text-align: center; }
+.sillage-preview .sil-divider { position: relative; isolation: isolate; width: 100%; overflow: hidden; margin-top: clamp(72px, 9vw, 128px); min-height: clamp(320px, 52vh, 560px); display: flex; flex-direction: column; justify-content: center; color: hsl(var(--sil-paper)); padding: clamp(56px, 8vw, 112px) 0; text-align: center; background: hsl(var(--sil-ink)) var(--sil-divider-img) center 55% / cover no-repeat; }
+.sillage-preview .sil-divider::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, hsl(var(--sil-ink) / .35), hsl(var(--sil-ink) / .7)); }
 .sillage-preview .sil-divider-line { margin: 0; font-family: 'Mozilla Headline', sans-serif; font-weight: 300; text-transform: uppercase; line-height: 1; font-size: clamp(26px, 6.2vw, 96px); white-space: nowrap; }
-.sillage-preview .sil-divider-line + .sil-divider-line { margin-top: .2em; opacity: .55; }
+.sillage-preview .sil-divider-line + .sil-divider-line { margin-top: .2em; opacity: .8; }
 @media (max-width: 700px) { .sillage-preview .sil-divider-line { white-space: normal; } }
 /* Two direct-link portfolio tracks share evidence, not homepage density. */
 .sillage-preview .sil-nav-bar { gap: 24px; }

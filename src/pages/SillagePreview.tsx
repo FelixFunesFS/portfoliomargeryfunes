@@ -1,6 +1,7 @@
 // Sillage design adaptation: Copyright (c) 2026 8B (https://8b.com).
 // MIT notice is retained in src/components/sillage/LICENSE.
 import { useEffect, useRef, useState } from 'react';
+import hangarAsset from '@/assets/c17-hangar-dusk.webp.asset.json';
 import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -67,7 +68,7 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
         <section id="sil-work" className="sil-work" aria-labelledby="sil-work-title">
           <div className="sil-section sil-section-head"><h2 id="sil-work-title">{t('Selected')}<br />{t('work.')}</h2><p>{t('Four live apps for real businesses. Each one opens with the problem that mattered most and what I decided to do about it.')}</p></div>
           <SelectedWork projects={selectedProjects} language={language} />
-          <div className="sil-divider" role="presentation" aria-hidden="true"><p className="sil-divider-line">{t('Before small business software')}</p><p className="sil-divider-line">{t('C-17 schedules and records')}</p></div>
+          <div className="sil-divider" role="presentation" aria-hidden="true" style={{ ['--sil-divider-img' as string]: `url(${hangarAsset.url})` }}><p className="sil-divider-line">{t('Before small business software')}</p><p className="sil-divider-line">{t('C-17 schedules and records')}</p></div>
           <div className="sil-enterprise sil-section">
             <div>
               <p className="sil-label">{t('Air Force + Boeing / Where I learned it')}</p>
