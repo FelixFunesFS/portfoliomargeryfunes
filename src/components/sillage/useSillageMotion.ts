@@ -88,7 +88,7 @@ export function useSillageMotion(rootRef: RefObject<HTMLDivElement>, paused: boo
           const exit = gsap.timeline({ scrollTrigger: {
             trigger: hero,
             start: () => `top top+=${heroOffset()}`,
-            end: () => `+=${Math.round(window.innerHeight * 0.6)}`,
+            end: () => `+=${Math.round(window.innerHeight * 0.45)}`,
             scrub: true,
             pin: true,
             pinSpacing: true,
@@ -113,7 +113,7 @@ export function useSillageMotion(rootRef: RefObject<HTMLDivElement>, paused: boo
           if (caption) exit.to(caption, { height: 0, paddingTop: 0, paddingBottom: 0, opacity: 0, borderWidth: 0, duration: 1, ease: 'power2.inOut' }, 0);
           // --sil-spread only affects the scroll-spread desktop fan; other heroes ignore it.
           const fan = hero.querySelector('.sil-hero-fan');
-          if (fan) exit.fromTo(fan, { yPercent: 0 }, { yPercent: -12, duration: 1, ease: 'power2.inOut' }, 0);
+          if (fan) exit.fromTo(fan, { yPercent: 0 }, { yPercent: -24, duration: 1, ease: 'power2.inOut' }, 0);
           if (media) exit.fromTo(media, { '--sil-spread': 0 }, { marginLeft: 0, marginRight: 0, '--sil-spread': 1, duration: 1, ease: 'power2.inOut' }, 0);
         }
         const feature = root.querySelector('.sil-feature');
