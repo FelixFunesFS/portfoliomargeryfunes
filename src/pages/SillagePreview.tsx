@@ -130,7 +130,7 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
               </div>
               <img className="sil-profile-portrait" src={profilePhoto.url} width={768} height={777} loading="lazy" decoding="async" alt={t('Margery smiling with colorful macaws.')} />
             </div>
-            <div className="sil-service-rows">{copy.services.map((service, index) => <article className="sil-service" key={service.title}><div className="sil-service-title"><span className="sil-label">0{index + 1}</span><h3>{service.title}</h3></div><p>{service.description}</p><ul className="sil-methods sil-label">{service.methods.map((method) => <li key={method}>{method}</li>)}</ul><p className="sil-deliverable"><span className="sil-label">{t('Deliverables / ')}</span>{service.output}</p></article>)}</div>
+            <div className="sil-service-rows">{copy.services.map((service) => <article className="sil-service" key={service.title}><div className="sil-service-title"><h3>{service.title}</h3></div><p>{service.description}</p><ul className="sil-methods sil-label">{service.methods.map((method) => <li key={method}>{method}</li>)}</ul><p className="sil-deliverable"><span className="sil-label">{t('Deliverables / ')}</span>{service.output}</p></article>)}</div>
           </div>
         </section>
 

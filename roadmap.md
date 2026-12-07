@@ -157,3 +157,7 @@
 # Expertise visual balance
 - [x] Group heading, introduction, and portrait beside the disciplines on one aligned grid with matching rules; keep all copy unchanged.
 - [x] Verify English and Spanish at 1189, 1440, 768, and 390px, including natural scrolling and tall-desktop sticky behavior; no overflow or runtime errors, build OK, and all 60 regression tests pass.
+
+# Discipline numbering removed
+- [x] Drop the 01-03 prefixes from the three discipline headings in both portfolio tracks and both languages; remove the now-unused numbering styles.
+- [x] Verify headings, portrait, methods, and deliverables in English and Spanish at 1189 and 390px with no numbering, overflow, or runtime errors; all 60 tests pass.
