@@ -54,7 +54,7 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
           <h1 id="sil-name" className="sil-name"><span className="sr-only">{t('Margery Funes. UX research, design, and engineering for the tools teams run their day on.')}</span><Wordmark /></h1>
           <div className="sil-hero-info">
             <p className="sil-label">{t('UX research + design + engineering')}</p>
-            <p className="sil-label">{t('Operational software + client portals + custom tools')}</p>
+            <p className="sil-label">{t('Field operations + custom software + client portals')}</p>
             <div className="sil-hero-actions"><a href="#sil-work" className="sil-label sil-inline">{t('See the work ')}<ArrowDown aria-hidden="true" size={16} /></a><Button variant="ghost" size="icon" className="sil-control sil-motion-toggle" aria-label={motionPaused ? t('Resume animations') : t('Pause animations')} title={motionPaused ? t('Resume animations') : t('Pause animations')} aria-pressed={motionPaused} onClick={() => setMotionPaused((value) => !value)}>{motionPaused ? <Play aria-hidden="true" size={16} /> : <Pause aria-hidden="true" size={16} />}</Button></div>
           </div>
           {featured && <figure className="sil-hero-media"><div className="sil-hero-window"><img src={featured.screens[0].src} alt={featured.screens[0].alt} {...{ fetchpriority: 'high' }} /></div><figcaption><span className="sil-label">{featured.title} / {featured.resultTitle}</span><Link to={portfolioWork(language, featured.id)} aria-label={language === 'es' ? `Ver detalles de ${featured.title}` : `Read the ${featured.title} breakdown`}><ArrowUpRight aria-hidden="true" size={22} /></Link></figcaption></figure>}

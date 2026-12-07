@@ -136,3 +136,8 @@
 - [x] Drop the taxonomy paragraph that repeated the hero labels; the field-story paragraph stands alone as one readable block above the verbs.
 - [x] Remove the retired English string and its Spanish dictionary entry, and re-scope the introduction styles for the single block.
 - [x] Verify both languages on desktop and phone with no horizontal overflow; all 60 existing tests pass.
+
+# Field-operations positioning
+- [x] Name field operations in the bilingual hero and frame project tabs around the operational work each tool supports.
+- [x] Keep the field-operations hero label visible at every width and make the selected project tab visually explicit without hover.
+- [x] Verify the longer bilingual tab labels and project switching at desktop, tablet, and phone widths with no overflow; all 60 existing tests pass.

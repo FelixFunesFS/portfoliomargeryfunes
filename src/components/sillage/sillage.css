@@ -278,7 +278,6 @@ html:has(.sillage-preview[data-sil-scroll='smooth']) { scroll-behavior: auto; }
   .sillage-preview .sil-menu-toggle { display: inline-flex; }
   .sillage-preview .sil-section { padding-block: 72px; }
   .sillage-preview .sil-hero-info { flex-wrap: wrap; gap: 8px 20px; }
-  .sillage-preview .sil-hero-info > p:nth-child(2) { display: none; }
   .sillage-preview .sil-filters { grid-template-columns: repeat(3, 1fr); }
   .sillage-preview .sil-filter { padding: 14px 18px; border-bottom: 1px solid hsl(var(--sil-ink)); }
   .sillage-preview .sil-filter:nth-child(3) { border-right: 0; }
@@ -564,11 +563,11 @@ html:has(.sillage-preview[data-sil-scroll='smooth']) { scroll-behavior: auto; }
 /* Selected Work: a compact domain index, then four uninterrupted editorial stories. */
 .sillage-preview .sil-work-shortcuts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: hsl(var(--sil-ink)); border-block: 1px solid hsl(var(--sil-ink)); }
 .sillage-preview .sil-work-shortcut { min-width: 0; min-height: 112px; height: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 10px; padding: 18px 24px; background: hsl(var(--sil-paper)); color: hsl(var(--sil-ink)); text-align: left; text-transform: uppercase; }
-.sillage-preview .sil-work-shortcut[aria-current='location'] { background: hsl(var(--sil-ink)); color: hsl(var(--sil-paper)); }
+.sillage-preview .sil-work-shortcut[aria-selected='true'] { background: hsl(var(--sil-ink)); color: hsl(var(--sil-paper)); }
 .sillage-preview .sil-work-shortcut-heading { display: flex; align-items: baseline; gap: 12px; font-size: 14px; font-weight: 600; line-height: 1.35; }
 .sillage-preview .sil-work-shortcut-heading > .sil-label { flex-shrink: 0; }
 .sillage-preview .sil-work-shortcut-detail { color: hsl(var(--sil-secondary)); font-size: 14px; font-weight: 400; line-height: 1.4; text-transform: none; }
-.sillage-preview .sil-work-shortcut:is(:hover, [aria-current='location']) .sil-work-shortcut-detail { color: hsl(var(--sil-inverse-secondary)); }
+.sillage-preview .sil-work-shortcut:is(:hover, [aria-selected='true']) .sil-work-shortcut-detail { color: hsl(var(--sil-inverse-secondary)); }
 .sillage-preview .sil-work-shortcut:focus-visible { outline-offset: -4px; }
 .sillage-preview .sil-work-block { --sil-nav-h: 64px; }
 @media (min-width: 701px) {

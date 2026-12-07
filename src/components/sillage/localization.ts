@@ -4,7 +4,7 @@ import { selectedProjects, type PwaProject } from './pwaProjects';
 /** Authored Spanish copy; the English evidence dataset remains the source for facts and screens. */
 const spanish: Record<string, string> = {
   'Margery Funes. UX research, design, and engineering for the tools teams run their day on.': 'Margery Funes. Investigación UX, diseño e ingeniería para las herramientas que los equipos usan en su día a día.',
-  'Operational software + client portals + custom tools': 'Software operativo + portales de clientes + herramientas a medida',
+  'Field operations + custom software + client portals': 'Operaciones de campo + software a medida + portales de clientes',
   'Tools teams run their day on.': 'Herramientas para el día a día de los equipos.',
   'I spend time on the ground seeing where schedules slip, where handoffs break down, where data gets lost, and where workarounds start. Then I map the edge cases and build focused, resilient tools that reduce manual errors and give teams their time back.': 'Dedico tiempo a observar el trabajo de cerca: dónde se retrasan los horarios, dónde falla la coordinación entre personas, dónde se pierden datos y dónde empiezan las soluciones improvisadas. Después mapeo los casos límite y desarrollo herramientas concretas y resistentes que reducen los errores manuales y devuelven tiempo a los equipos.',
 
@@ -25,10 +25,10 @@ const spanish: Record<string, string> = {
   'Filter selected work': 'Filtrar proyectos', 'UX Design': 'Diseño UX', 'Systems Architecture': 'Arquitectura de sistemas', 'Automation': 'Automatización', 'PWA & Field': 'PWA y trabajo en campo',
   'Previous project': 'Proyecto anterior',
   'Next project': 'Proyecto siguiente',
-  'Jump to a project': 'Ir a un proyecto', 'Catering & Hospitality': 'Catering y hostelería', 'Draft persistence & quote workflows': 'Borradores guardados y flujos de cotización',
-  'Fitness & Wellness': 'Fitness y bienestar', 'Front-desk kiosk & booking state': 'Kiosco de recepción y estado de reservas',
-  'Trade Contracting': 'Contratistas y oficios', 'Bilingual estimates & offline PDF signing': 'Presupuestos bilingües y firma de PDF sin conexión',
-  'Event Operations': 'Operaciones de eventos', '1,000+ attendee check-in & station sync': 'Registro de más de 1.000 asistentes y sincronización de estaciones',
+  'Jump to a project': 'Ir a un proyecto', 'Event coordination & milestone payments': 'Coordinación de eventos y pagos por etapas', 'Saved drafts & quote workflows': 'Borradores guardados y flujos de cotización',
+  'Front-desk kiosk & attendance state': 'Kiosco de recepción y control de asistencia', 'Bookings, credits & waitlists': 'Reservas, créditos y listas de espera',
+  'Jobsite estimating & offline signing': 'Presupuestos en obra y firma sin conexión', 'Shared totals & bilingual documents': 'Totales consistentes y documentos bilingües',
+  'Offline field check-in & station sync': 'Registro de campo sin conexión y sincronización de estaciones', 'Wristbands, meals & equipment custody': 'Pulseras, comidas y control de equipos',
   'Air Force + Boeing / Where I learned it': 'Fuerza Aérea + Boeing / Donde aprendí',
   'Schedules, records,': 'Horarios, registros', 'and the next change.': 'y el próximo cambio.',
   'U.S. Air Force': 'Fuerza Aérea de EE. UU.', 'DOD / Boeing Contract': 'Contrato DOD / Boeing',
