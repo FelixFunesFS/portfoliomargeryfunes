@@ -85,12 +85,9 @@
 .sillage-preview .sil-filter { background: hsl(var(--sil-paper)); justify-content: flex-start; border-right: 1px solid hsl(var(--sil-ink)); padding: 16px var(--sil-gutter); text-transform: uppercase; }
 .sillage-preview .sil-filter:last-child { border-right: 0; }
 .sillage-preview .sil-filter[aria-pressed='true'] { background: hsl(var(--sil-ink)); color: hsl(var(--sil-paper)); }
-.sillage-preview .sil-project-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 72px 32px; padding: 48px var(--sil-gutter) 0; }
+.sillage-preview .sil-project-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 64px 32px; align-items: start; padding: 48px var(--sil-gutter) 0; }
+/* Even two-column rows with shared top baselines; no stagger. */
 .sillage-preview .sil-project { grid-column: span 6; min-width: 0; }
-/* Two-column 12-col rhythm: odd cards left (1–6), even cards right (8–12) offset; holds for any filtered count. */
-.sillage-preview .sil-project:nth-child(odd) { grid-column: 1 / span 6; }
-.sillage-preview .sil-project:nth-child(even) { grid-column: 8 / span 5; margin-top: 120px; }
-.sillage-preview .sil-project:last-child:nth-child(odd):not(:first-child) { margin-top: 0; }
 .sillage-preview .sil-project-image { overflow: hidden; aspect-ratio: 4 / 3; border: 1px solid hsl(var(--sil-rule)); background: hsl(var(--sil-paper)); }
 .sillage-preview .sil-project-image img { width: 100%; height: 100%; object-fit: contain; transition: transform .5s var(--sil-ease); }
 .sillage-preview .sil-project-meta { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 18px 0 10px; }
