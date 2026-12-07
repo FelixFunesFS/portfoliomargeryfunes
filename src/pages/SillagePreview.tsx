@@ -2,7 +2,7 @@
 // MIT notice is retained in src/components/sillage/LICENSE.
 import { useEffect, useRef, useState } from 'react';
 import c17Photo from '@/assets/c17-charleston-hangar.jpg.asset.json';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ArrowDown, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import SillageNavigation from '@/components/sillage/SillageNavigation';
@@ -24,6 +24,7 @@ function Wordmark() {
 
 export default function SillagePreview({ language = 'en' }: { language?: PortfolioLanguage }) {
   const t = translator(language);
+  const { hash } = useLocation();
   const selectedProjects = localizedProjects(language);
   const copy = translateData({ approach, careerFoundation, education, funFacts, selectedCredentials, services }, language);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -36,10 +37,13 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
     document.documentElement.lang = language;
     document.title = language === 'es' ? 'Margery Funes | Investigación UX, diseño e ingeniería' : 'Margery Funes | UX research, design & engineering';
     // Project pages link back to a section, so honor the hash before defaulting to the top.
-    const target = window.location.hash ? document.getElementById(window.location.hash.slice(1)) : null;
-    if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
-    return () => { document.title = oldTitle; document.documentElement.lang = oldLanguage; };
-  }, [language]);
+    // Wait until the departing dialog has restored focus before positioning the new page.
+    const frame = requestAnimationFrame(() => {
+      const target = hash ? document.getElementById(hash.slice(1)) : null;
+      if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
+    });
+    return () => { cancelAnimationFrame(frame); document.title = oldTitle; document.documentElement.lang = oldLanguage; };
+  }, [language, hash]);
 
   return (
     <div className="sillage-preview" lang={language} id="sil-top" ref={rootRef}>
@@ -69,7 +73,7 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
         <section id="sil-work" className="sil-work" aria-labelledby="sil-work-title">
           <div className="sil-section sil-section-head"><h2 id="sil-work-title">{t('Selected')}<br />{t('work.')}</h2><p>{t('Four live apps for real businesses. Each one opens with the problem that mattered most and what I decided to do about it.')}</p></div>
           <SelectedWork projects={selectedProjects} language={language} />
-          <div className="sil-divider">
+          <div id="sil-corporate" className="sil-divider">
             <div className="sil-divider-copy"><p className="sil-divider-line">{t('Before small business software')}</p><p className="sil-divider-line">{t('C-17 schedules and records')}</p></div>
             <img className="sil-divider-photo" src={c17Photo.url} width={1920} height={1280} loading="lazy" decoding="async" alt={language === 'es' ? 'Dos aviones C-17 de Charleston en un hangar al atardecer.' : 'Two Charleston C-17 aircraft in a hangar at sunset.'} />
           </div>
@@ -98,7 +102,7 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
         </section>
 
         <CareerRecognition language={language} />
-        <section className="sil-credentials" aria-labelledby="sil-credentials-title">
+        <section id="sil-education" className="sil-credentials" aria-labelledby="sil-credentials-title">
           <div className="sil-education">
             <h2 id="sil-credentials-title" className="sil-label">{t('Education & certifications')}</h2>
             <h3>{copy.education.institution}</h3>

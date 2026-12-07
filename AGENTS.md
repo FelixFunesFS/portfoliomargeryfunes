@@ -3,6 +3,8 @@
 - Render /servicios and /servicios/work/:projectId through the same Sillage layouts with authored Spanish copy and shared evidence/screens; preserve project identity when switching languages so the two editions stay equivalent.
 - Source preview project titles and roles from existing case-study data; use only real project screenshots for project imagery, so summaries remain traceable to portfolio evidence.
 - Use Radix dialogs for preview mobile navigation and the shared Button component for controls, so focus management and keyboard behavior remain consistent.
+- Define bilingual chapter links in navigationChapters and track the last measured section above the reading line; show full links on wide screens and an in-header chapter menu on smaller screens, so orientation adds no extra sticky height and respects each track's actual sections.
+- Use direct homepage anchor links for chapter returns from detail pages, so departing dialogs and route scroll effects cannot reset the requested position.
 - Keep Sillage source attribution and MIT notice alongside adapted components; serve downloaded fonts through asset pointers with their OFL notices.
 - Drive Sillage scenes through route-scoped GSAP contexts and ScrollTrigger with shared upstream motion tokens; use Lenis and the pinned full-bleed hero dispersion only on fine-pointer desktop above 1100px, restore native touch/reduced/paused scrolling, and revert all scenes on exit to avoid mobile clipping and leaked animations.
 - Keep cross-project PWA highlights in a dedicated evidence-backed dataset with source snapshot references, separate user value from implementation, and reveal details progressively so the portfolio stays scannable without implying unmeasured outcomes.
