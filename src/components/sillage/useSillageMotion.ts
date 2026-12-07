@@ -111,7 +111,8 @@ export function useSillageMotion(rootRef: RefObject<HTMLDivElement>, paused: boo
           if (name) exit.to(name, { height: 0, marginTop: 0, paddingTop: 0, paddingBottom: 0, duration: 1, ease: 'power2.inOut' }, 0);
           if (info) exit.to(info, { height: 0, paddingTop: 0, paddingBottom: 0, opacity: 0, borderWidth: 0, duration: 1, ease: 'power2.inOut' }, 0);
           if (caption) exit.to(caption, { height: 0, paddingTop: 0, paddingBottom: 0, opacity: 0, borderWidth: 0, duration: 1, ease: 'power2.inOut' }, 0);
-          if (media) exit.to(media, { marginLeft: 0, marginRight: 0, duration: 1, ease: 'power2.inOut' }, 0);
+          // --sil-spread only affects the scroll-spread desktop fan; other heroes ignore it.
+          if (media) exit.fromTo(media, { '--sil-spread': 0 }, { marginLeft: 0, marginRight: 0, '--sil-spread': 1, duration: 1, ease: 'power2.inOut' }, 0);
         }
         const feature = root.querySelector('.sil-feature');
         const title = feature?.querySelector('h2');

@@ -7,7 +7,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import SillageNavigation from '@/components/sillage/SillageNavigation';
 import SelectedWork from '@/components/sillage/SelectedWork';
-import { mobilePreviews, resolveMobilePreview, type MobilePreview } from '@/components/sillage/mobilePreview';
+import { desktopPreviews, mobilePreviews, resolveDesktopPreview, resolveMobilePreview, type DesktopPreview, type MobilePreview } from '@/components/sillage/mobilePreview';
 import MobileDirections, { MobileProjectDeck } from '@/components/sillage/MobileDirections';
 import CareerRecognition from '@/components/sillage/CareerRecognition';
 import { useSillageMotion } from '@/components/sillage/useSillageMotion';
@@ -28,9 +28,11 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
   const { hash } = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const mobilePreview = resolveMobilePreview(searchParams.get('mobile-preview'));
-  const choosePreview = (variant: MobilePreview) => {
+  const desktopPreview = resolveDesktopPreview(searchParams.get('desktop-preview'));
+  const [activeCard, setActiveCard] = useState(-1);
+  const choosePreview = (variant: MobilePreview | DesktopPreview, key = 'mobile-preview') => {
     const next = new URLSearchParams(searchParams);
-    next.set('mobile-preview', variant);
+    next.set(key, variant);
     setSearchParams(next, { replace: true, preventScrollReset: true });
   };
   const selectedProjects = localizedProjects(language);
@@ -52,12 +54,17 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
   }, [language, hash]);
 
   return (
-    <div className="sillage-preview" lang={language} id="sil-top" ref={rootRef} data-mobile-preview={mobilePreview}>
+    <div className="sillage-preview" lang={language} id="sil-top" ref={rootRef} data-mobile-preview={mobilePreview} data-desktop-preview={desktopPreview}>
       <a className="sil-skip" href="#sil-main">{t('Skip to content')}</a>
       <SillageNavigation language={language} />
       <div className="sil-preview-chooser" role="group" aria-label={language === 'es' ? 'Comparar diseños móviles' : 'Mobile layout comparison'}>
         {mobilePreviews.map((variant) => <Button key={variant} variant="ghost" className="sil-control" aria-pressed={mobilePreview === variant} onClick={() => choosePreview(variant)}>
           {({ editorial: 'Editorial', visual: 'Visual', artifact: language === 'es' ? '01 / Producto' : '01 / Artifact', recruiter: language === 'es' ? '02 / Reclutador' : '02 / Recruiter', bespoke: language === 'es' ? '03 / A medida' : '03 / Bespoke', tracks: language === 'es' ? '04 / Rutas' : '04 / Tracks' })[variant]}
+        </Button>)}
+      </div>
+      <div className="sil-desktop-chooser" role="group" aria-label={language === 'es' ? 'Comparar portadas de escritorio' : 'Desktop hero comparison'}>
+        {desktopPreviews.map((variant) => <Button key={variant} variant="ghost" className="sil-control" aria-pressed={desktopPreview === variant} onClick={() => choosePreview(variant, 'desktop-preview')}>
+          {({ single: language === 'es' ? 'Pantalla única' : 'Single screen', fan: language === 'es' ? 'A / Abanico fijo' : 'A / Steady fan', spread: language === 'es' ? 'B / Abanico al desplazar' : 'B / Scroll spread' })[variant]}
         </Button>)}
       </div>
       <main id="sil-main">
@@ -69,7 +76,12 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
             <p className="sil-label sil-desktop-positioning">{offerings}</p>
             <div className="sil-hero-actions"><a href="#sil-work" className="sil-label sil-inline">{t('See the work ')}<ArrowDown aria-hidden="true" size={16} /></a><Button variant="ghost" size="icon" className="sil-control sil-motion-toggle" aria-label={motionPaused ? t('Resume animations') : t('Pause animations')} title={motionPaused ? t('Resume animations') : t('Pause animations')} aria-pressed={motionPaused} onClick={() => setMotionPaused((value) => !value)}>{motionPaused ? <Play aria-hidden="true" size={16} /> : <Pause aria-hidden="true" size={16} />}</Button></div>
           </div>
-          {featured && <figure className="sil-hero-media"><div className="sil-hero-window"><img src={featured.screens[0].src} alt={featured.screens[0].alt} {...{ fetchpriority: 'high' }} /></div><figcaption><span className="sil-label">{featured.title} / {featured.resultTitle}</span><Link to={portfolioWork(language, featured.id)} aria-label={language === 'es' ? `Ver detalles de ${featured.title}` : `Read the ${featured.title} breakdown`}><ArrowUpRight aria-hidden="true" size={22} /></Link></figcaption></figure>}
+          {featured && desktopPreview !== 'single' && (() => { const fan = selectedProjects.slice(0, 4); const shown = fan[activeCard] ?? fan[0]; return <figure className="sil-hero-media"><div className="sil-hero-window sil-hero-fan" onMouseLeave={() => setActiveCard(-1)}>
+            {fan.map((project, index) => <Link key={project.id} to={portfolioWork(language, project.id)} className="sil-fan-card" style={{ ['--i' as string]: index }} data-active={index === activeCard || undefined} onMouseEnter={() => setActiveCard(index)} onFocus={() => setActiveCard(index)} aria-label={language === 'es' ? `Ver ${project.title}` : `View ${project.title}`}>
+              <img src={project.screens[0].src} alt={project.screens[0].alt} {...(index ? { loading: 'lazy' as const } : { fetchpriority: 'high' })} />
+            </Link>)}
+          </div><figcaption aria-live="polite"><span className="sil-label">{shown.title} / {shown.resultTitle}</span><Link to={portfolioWork(language, shown.id)} aria-label={language === 'es' ? `Ver detalles de ${shown.title}` : `Read the ${shown.title} breakdown`}><ArrowUpRight aria-hidden="true" size={22} /></Link></figcaption></figure>; })()}
+          {featured && desktopPreview === 'single' && <figure className="sil-hero-media"><div className="sil-hero-window"><img src={featured.screens[0].src} alt={featured.screens[0].alt} {...{ fetchpriority: 'high' }} /></div><figcaption><span className="sil-label">{featured.title} / {featured.resultTitle}</span><Link to={portfolioWork(language, featured.id)} aria-label={language === 'es' ? `Ver detalles de ${featured.title}` : `Read the ${featured.title} breakdown`}><ArrowUpRight aria-hidden="true" size={22} /></Link></figcaption></figure>}
         </section>
 
         <section className="sil-intro sil-section" aria-labelledby="sil-positioning">
