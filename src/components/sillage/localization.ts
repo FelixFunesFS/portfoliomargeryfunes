@@ -4,7 +4,8 @@ import { quoteResult, selectedProjects, type PwaProject } from './pwaProjects';
 /** Authored Spanish copy; the English evidence dataset remains the source for facts and screens. */
 const spanish: Record<string, string> = {
   'Margery Funes. UX research, design, and engineering for the tools teams run their day on.': 'Margery Funes. Investigación UX, diseño e ingeniería para las herramientas que los equipos usan en su día a día.',
-  'Field operations + cloud applications + internal tools': 'Operaciones de campo + aplicaciones en la nube + herramientas internas',
+  'Field workflows + cloud applications + internal tools': 'Flujos de trabajo en campo + aplicaciones en la nube + herramientas internas',
+  'More screens from the build': 'Más pantallas del proyecto',
   'Tools teams run their day on.': 'Herramientas para el día a día de los equipos.',
   'I spend time on the ground seeing where schedules slip, where handoffs break down, where data gets lost, and where workarounds start. Then I map the edge cases and build focused, resilient tools that reduce manual errors and give teams their time back.': 'Dedico tiempo a observar el trabajo de cerca: dónde se retrasan los horarios, dónde falla la coordinación entre personas, dónde se pierden datos y dónde empiezan las soluciones improvisadas. Después mapeo los casos límite y desarrollo herramientas concretas y resistentes que reducen los errores manuales y devuelven tiempo a los equipos.',
 

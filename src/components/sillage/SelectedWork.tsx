@@ -17,6 +17,7 @@ function Summary({ project, index, language }: { project: Project; index: number
         <div><dt className="sil-label">{t('The problem')}</dt><dd>{project.problemShort}</dd></div>
         <div><dt className="sil-label">{t('What I decided')}</dt><dd>{project.decisions[0].choice}.</dd></div>
       </dl>
+      {project.screens.length > 1 && <ul className="sil-project-strip" aria-label={t('More screens from the build')}>{project.screens.slice(1, 3).map(item => <li key={item.key}><figure><img src={item.src} alt={item.alt} loading="lazy" decoding="async" /></figure></li>)}</ul>}
       <div className="sil-project-actions">
         <Link to={to} className="sil-text-link">{t('Decisions, edge cases, user journey ')}<ArrowRight aria-hidden="true" size={18} /></Link>
       </div>
