@@ -20,6 +20,5 @@ export default function CareerRecognition({ language }: { language: PortfolioLan
         <figure><blockquote><p>“{t(document.excerpt)}”</p></blockquote><figcaption className="sil-label">{t(document.authority)}</figcaption></figure>
       </li>)}
     </ol>
-    <p className="sil-image-note">{t('Selected certificate excerpts; omissions marked […]. Signatures and internal operational details omitted. Spanish excerpts are translations.')}</p>
   </section>;
 }

@@ -1,6 +1,6 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import type { PwaProject as Project } from './pwaProjects';
 import { translator } from './localization';
@@ -29,76 +29,47 @@ function Shot({ project, eager = false }: { project: Project; eager?: boolean })
   return <div className="sil-project-image sil-work-shot"><img src={screen.src} alt={screen.alt} loading={eager ? 'eager' : 'lazy'} /></div>;
 }
 
-/** Editorial project stories with a non-filtering index for direct navigation and scroll-spy feedback. */
+/** One project at a time: tabs (or arrow keys / swipe) glide between stories to keep the page short. */
 export default function SelectedWork({ projects, language }: { projects: Project[]; language: PortfolioLanguage }) {
   const t = translator(language);
-  const [active, setActive] = useState(projects[0]?.id ?? '');
-  const [stuck, setStuck] = useState(false);
-  const stripRef = useRef<HTMLElement>(null);
-  const lockUntil = useRef(0);
-  const fullHeight = useRef(0);
-
-  // Compacting the stuck strip must not shift the rows below, so the lost height is returned as margin.
-  useLayoutEffect(() => {
-    const strip = stripRef.current;
-    if (!strip) return;
-    if (!stuck) { strip.style.marginBottom = ''; fullHeight.current = strip.offsetHeight; return; }
-    strip.style.marginBottom = `${Math.max(0, fullHeight.current - strip.offsetHeight)}px`;
-  }, [stuck]);
-
-  useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const navigationHeight = document.querySelector('.sil-navigation')?.getBoundingClientRect().height ?? 60;
-      const strip = stripRef.current;
-      strip?.parentElement?.style.setProperty('--sil-nav-h', `${navigationHeight}px`);
-      const stripTop = strip?.getBoundingClientRect().top ?? Infinity;
-      const blockTop = strip?.parentElement?.getBoundingClientRect().top ?? Infinity;
-      setStuck(stripTop <= navigationHeight + 1 && blockTop < navigationHeight - 1);
-      if (performance.now() < lockUntil.current) return;
-      const threshold = navigationHeight + window.innerHeight * 0.3;
-      let current = projects[0]?.id ?? '';
-      for (const project of projects) {
-        const row = document.getElementById(`sil-work-${project.id}`);
-        if (row && row.getBoundingClientRect().top <= threshold) current = project.id;
-        else if (row) break;
-      }
-      setActive((previous) => previous === current ? previous : current);
-    };
-    const requestUpdate = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener('scroll', requestUpdate, { passive: true });
-    window.addEventListener('resize', requestUpdate);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', requestUpdate);
-      window.removeEventListener('resize', requestUpdate);
-    };
-  }, [projects]);
-
+  const [index, setIndex] = useState(0);
+  const touchX = useRef<number | null>(null);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const go = (next: number, focus = false) => {
+    const i = (next + projects.length) % projects.length;
+    setIndex(i);
+    if (focus) tabs.current[i]?.focus();
+  };
+  const project = projects[index];
+  if (!project) return null;
   return (
     <div className="sil-work-block">
-      <nav ref={stripRef} data-stuck={stuck || undefined} className="sil-work-shortcuts" aria-label={t('Jump to a project')}>
-        {projects.map((project, index) => (
-          <Button asChild variant="ghost" key={project.id} className="sil-control sil-work-shortcut">
-            <a href={`#sil-work-${project.id}`} aria-current={active === project.id ? 'location' : undefined} onClick={() => { lockUntil.current = performance.now() + 1400; setActive(project.id); }}>
-              <span className="sil-work-shortcut-heading"><span className="sil-label">0{index + 1}</span><span>{t(project.shortcut.domain)}</span></span>
-              <span className="sil-work-shortcut-detail">{t(project.shortcut.detail)}</span>
-            </a>
+      <div className="sil-work-shortcuts" role="tablist" aria-label={t('Jump to a project')} onKeyDown={(e) => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1, true); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1, true); }
+      }}>
+        {projects.map((item, i) => (
+          <Button variant="ghost" key={item.id} ref={(el) => { tabs.current[i] = el; }} role="tab" id={`sil-work-tab-${item.id}`} aria-controls="sil-work-panel" aria-selected={i === index} aria-current={i === index ? 'true' : undefined} tabIndex={i === index ? 0 : -1} className="sil-control sil-work-shortcut" onClick={() => go(i)}>
+            <span className="sil-work-shortcut-heading"><span className="sil-label">0{i + 1}</span><span>{t(item.shortcut.domain)}</span></span>
+            <span className="sil-work-shortcut-detail">{t(item.shortcut.detail)}</span>
           </Button>
         ))}
-      </nav>
-      <div className="sil-work-stage">
+      </div>
+      <div className="sil-work-stage" onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }} onTouchEnd={(e) => {
+        if (touchX.current === null) return;
+        const dx = e.changedTouches[0].clientX - touchX.current; touchX.current = null;
+        if (Math.abs(dx) > 50) go(index + (dx < 0 ? 1 : -1));
+      }}>
         <div className="sil-work-list">
-          {projects.map((project, index) => (
-            <article className="sil-work-row" id={`sil-work-${project.id}`} aria-labelledby={`sil-work-title-${project.id}`} tabIndex={-1} key={project.id} style={{ ['--i' as string]: index }}>
-              <Shot project={project} eager />
-              <Summary project={project} index={index} language={language} />
-            </article>
-          ))}
+          <article className="sil-work-row sil-work-glide" id="sil-work-panel" role="tabpanel" aria-labelledby={`sil-work-tab-${project.id}`} key={project.id}>
+            <Shot project={project} eager />
+            <Summary project={project} index={index} language={language} />
+          </article>
+        </div>
+        <div className="sil-work-pager">
+          <Button variant="ghost" size="icon" className="sil-control" aria-label={t('Previous project')} onClick={() => go(index - 1)}><ArrowLeft aria-hidden="true" size={18} /></Button>
+          <span className="sil-label" aria-live="polite">0{index + 1} / 0{projects.length}</span>
+          <Button variant="ghost" size="icon" className="sil-control" aria-label={t('Next project')} onClick={() => go(index + 1)}><ArrowRight aria-hidden="true" size={18} /></Button>
         </div>
       </div>
     </div>

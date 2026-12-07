@@ -9,7 +9,7 @@ import SillageNavigation from '@/components/sillage/SillageNavigation';
 import SelectedWork from '@/components/sillage/SelectedWork';
 import CareerRecognition from '@/components/sillage/CareerRecognition';
 import { useSillageMotion } from '@/components/sillage/useSillageMotion';
-import { approach, careerFoundation, contactEmail, contactLinkedIn, education, enterpriseProjects, funFacts, priorEducation, selectedCredentials, services } from '@/components/sillage/previewData';
+import { careerFoundation, contactEmail, contactLinkedIn, education, enterpriseProjects, funFacts, priorEducation, selectedCredentials, services } from '@/components/sillage/previewData';
 import { localizedProjects, translator, translateData } from '@/components/sillage/localization';
 import { portfolioExperience, portfolioHome, portfolioWork, type PortfolioLanguage } from '@/components/sillage/portfolioRoutes';
 import familyPhoto from '@/assets/margery-daughters-macaws.jpg.asset.json';
@@ -26,7 +26,7 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
   const t = translator(language);
   const { hash } = useLocation();
   const selectedProjects = localizedProjects(language);
-  const copy = translateData({ approach, careerFoundation, education, funFacts, priorEducation, selectedCredentials, services }, language);
+  const copy = translateData({ careerFoundation, education, funFacts, priorEducation, selectedCredentials, services }, language);
   const rootRef = useRef<HTMLDivElement>(null);
   const [motionPaused, setMotionPaused] = useState(false);
   useSillageMotion(rootRef, motionPaused, language);
@@ -74,7 +74,6 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
           <div className="sil-section sil-section-head"><h2 id="sil-work-title">{t('Selected')}<br />{t('work.')}</h2><p>{t('Four live apps for real businesses. Each one opens with the problem that mattered most and what I decided to do about it.')}</p></div>
           <SelectedWork projects={selectedProjects} language={language} />
           <div id="sil-corporate" className="sil-divider">
-            <div className="sil-divider-copy"><p className="sil-divider-line">{t('Before small business software')}</p><p className="sil-divider-line">{t('C-17 schedules and records')}</p></div>
             <img className="sil-divider-photo" src={c17Photo.url} width={1920} height={1280} loading="lazy" decoding="async" alt={language === 'es' ? 'Dos aviones C-17 de Charleston en un hangar al atardecer.' : 'Two Charleston C-17 aircraft in a hangar at sunset.'} />
           </div>
           <div className="sil-enterprise sil-section">
@@ -126,7 +125,6 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
           <div className="sil-expertise-body"><div className="sil-expertise-aside"><p className="sil-label">{t('How I work')}</p><p className="sil-aside-statement">{t('Shared context.')}<br />{t('Clear decisions.')}</p><img className="sil-profile-portrait" src={profilePhoto.url} width={768} height={777} loading="lazy" decoding="async" alt={t('Margery smiling with colorful macaws.')} /></div><div className="sil-service-rows">{copy.services.map((service, index) => <article className="sil-service" key={service.title}><div className="sil-service-title"><span className="sil-label">0{index + 1}</span><h3>{service.title}</h3></div><p>{service.description}</p><ul className="sil-methods sil-label">{service.methods.map((method) => <li key={method}>{method}</li>)}</ul><p className="sil-deliverable"><span className="sil-label">{t('Deliverables / ')}</span>{service.output}</p></article>)}</div></div>
         </section>
 
-        <section id="sil-approach" className="sil-approach sil-section" aria-labelledby="sil-approach-title"><div className="sil-section-head"><h2 id="sil-approach-title">{t('How a project')}<br />{t('goes.')}</h2><p>{t('Start with the problem. Keep people involved. Test what gets built.')}</p></div><ol className="sil-process">{copy.approach.map((step, index) => <li key={step.title}><span className="sil-step-number">0{index + 1}</span><h3>{step.title}</h3><p>{step.description}</p></li>)}</ol></section>
 
         <section id="sil-about" className="sil-about sil-section" aria-labelledby="sil-about-title">
           <div><p className="sil-label">{t('About / Margery Funes')}</p><h2 id="sil-about-title">{t('Planner first.')}<br />{t('Builder now.')}</h2>
@@ -144,7 +142,7 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
           </div>
         </section>
 
-        <section id="sil-contact" className="sil-contact sil-section" aria-labelledby="sil-contact-title"><div className="sil-label sil-contact-top"><span>{t('Have a problem worth solving?')}</span><span>{t('Charleston, South Carolina')}</span></div><h2 id="sil-contact-title">{t('Let’s make')}<br />{t('it work.')}<ArrowUpRight aria-hidden="true" /></h2><a className="sil-contact-email" href={`mailto:${contactEmail}`}>{contactEmail}<ArrowRight aria-hidden="true" /></a><div className="sil-contact-bottom"><a href={contactLinkedIn} target="_blank" rel="noopener noreferrer" className="sil-text-link">{t('LinkedIn ')}<ArrowUpRight aria-hidden="true" size={18} /></a><a href="https://github.com/felixfunesfs" target="_blank" rel="noopener noreferrer" className="sil-text-link">{t('GitHub ')}<ArrowUpRight aria-hidden="true" size={18} /></a><a href="#sil-top" className="sil-text-link">{t('Back to top ↑')}</a></div></section>
+        <section id="sil-contact" className="sil-contact sil-section" aria-labelledby="sil-contact-title"><div className="sil-label sil-contact-top"><span>{t('Have a problem worth solving?')}</span><span>{t('Charleston, South Carolina')}</span></div><h2 id="sil-contact-title">{t('Let’s make')}<br />{t('it work.')}</h2><a className="sil-contact-email" href={`mailto:${contactEmail}`}>{contactEmail}<ArrowRight aria-hidden="true" /></a><div className="sil-contact-bottom"><a href={contactLinkedIn} target="_blank" rel="noopener noreferrer" className="sil-text-link">{t('LinkedIn')}</a><a href="https://github.com/felixfunesfs" target="_blank" rel="noopener noreferrer" className="sil-text-link">{t('GitHub')}</a><a href="#sil-top" className="sil-text-link">{t('Back to top ↑')}</a></div></section>
       </main>
       <footer className="sil-footer sil-label"><span>© {new Date().getFullYear()} Margery Funes</span><a href="https://8b.com/templates/sillage/" target="_blank" rel="noopener noreferrer">{t('Design: 8B / Sillage')}</a></footer>
     </div>

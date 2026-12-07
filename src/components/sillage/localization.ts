@@ -24,6 +24,8 @@ const spanish: Record<string, string> = {
   'Selected': 'Proyectos', 'work.': 'seleccionados.',
   'Four live apps for real businesses. Each one opens with the problem that mattered most and what I decided to do about it.': 'Cuatro aplicaciones en uso para negocios reales. Cada proyecto empieza con el problema más importante y la decisión que tomé para resolverlo.',
   'Filter selected work': 'Filtrar proyectos', 'UX Design': 'Diseño UX', 'Systems Architecture': 'Arquitectura de sistemas', 'Automation': 'Automatización', 'PWA & Field': 'PWA y trabajo en campo',
+  'Previous project': 'Proyecto anterior',
+  'Next project': 'Proyecto siguiente',
   'Jump to a project': 'Ir a un proyecto', 'Catering & Hospitality': 'Catering y hostelería', 'Draft persistence & quote workflows': 'Borradores guardados y flujos de cotización',
   'Fitness & Wellness': 'Fitness y bienestar', 'Front-desk kiosk & booking state': 'Kiosco de recepción y estado de reservas',
   'Trade Contracting': 'Contratistas y oficios', 'Bilingual estimates & offline PDF signing': 'Presupuestos bilingües y firma de PDF sin conexión',
