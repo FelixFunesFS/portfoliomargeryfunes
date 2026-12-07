@@ -273,6 +273,34 @@ body {
   100% { background-position: 200% 0; }
 }
 
+/* MKQ Consulting: deep-blue operations palette with a neon-lime accent. */
+.mkq-consulting {
+  --mkq-blue: 218 78% 11%;
+  --mkq-blue-raised: 216 65% 17%;
+  --mkq-blue-soft: 215 38% 92%;
+  --mkq-lime: 74 100% 62%;
+  --mkq-lime-dark: 74 90% 38%;
+  --mkq-paper: 60 18% 97%;
+  --mkq-ink: 218 72% 12%;
+  --mkq-muted: 215 17% 42%;
+  --mkq-line: 215 24% 80%;
+  --mkq-on-blue: 60 20% 96%;
+  --mkq-on-blue-muted: 213 30% 76%;
+  --background: var(--mkq-paper);
+  --foreground: var(--mkq-ink);
+  --primary: var(--mkq-lime);
+  --primary-foreground: var(--mkq-blue);
+  --secondary: var(--mkq-blue-soft);
+  --secondary-foreground: var(--mkq-blue);
+  --accent: var(--mkq-lime);
+  --accent-foreground: var(--mkq-blue);
+  --border: var(--mkq-line);
+  --ring: var(--mkq-lime);
+  --mkq-grid-lines: linear-gradient(hsl(var(--mkq-on-blue) / .055) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--mkq-on-blue) / .055) 1px, transparent 1px);
+  --mkq-hero-glow: radial-gradient(circle, hsl(var(--mkq-lime) / .12), transparent 68%);
+  --mkq-panel-shadow: 18px 18px 0 hsl(var(--mkq-lime) / .08);
+}
+
 /* Isolated Sillage preview palette; never changes the original portfolio. */
 .sillage-preview {
   --sil-paper: 0 0% 100%;

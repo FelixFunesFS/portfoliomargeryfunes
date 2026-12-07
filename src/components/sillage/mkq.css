@@ -1,0 +1,198 @@
+/* MKQ Consulting has its own deep-blue / neon-lime identity; all selectors are page-scoped. */
+.mkq-consulting { min-height: 100vh; background: hsl(var(--mkq-paper)); color: hsl(var(--mkq-ink)); font-family: 'Sillage Instrument', Arial, sans-serif; font-size: 17px; line-height: 1.55; }
+.mkq-consulting *, .mkq-consulting *::before, .mkq-consulting *::after { box-sizing: border-box; letter-spacing: 0; }
+.mkq-consulting :is(h1, h2, h3, h4, p, figure, blockquote, dl, dd) { margin: 0; }
+.mkq-consulting :is(ul, ol) { margin: 0; padding: 0; }
+.mkq-consulting a { color: inherit; text-decoration: none; }
+.mkq-consulting img { display: block; max-width: 100%; }
+.mkq-consulting :focus-visible { outline: 2px solid hsl(var(--mkq-lime)); outline-offset: 4px; }
+.mkq-consulting :is(h1, h2, h3, p, a, dd, li) { overflow-wrap: anywhere; }
+.mkq-consulting .mkq-wrap { width: min(1440px, 100%); margin-inline: auto; padding-inline: clamp(20px, 4vw, 64px); }
+.mkq-consulting .mkq-label { font-size: 12px; font-weight: 650; line-height: 1.4; text-transform: uppercase; letter-spacing: .08em; }
+.mkq-consulting .mkq-section { padding-block: clamp(72px, 9vw, 128px); scroll-margin-top: 72px; }
+.mkq-consulting .mkq-section-head { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(280px, .65fr); align-items: end; gap: 40px; margin-bottom: 56px; }
+.mkq-consulting .mkq-section-head h2 { max-width: 850px; margin-top: 18px; font-size: clamp(38px, 4.5vw, 68px); font-weight: 550; line-height: 1.02; letter-spacing: -.035em; }
+.mkq-consulting .mkq-section-head > p { max-width: 520px; color: hsl(var(--mkq-muted)); }
+.mkq-consulting .mkq-button { min-height: 50px; height: auto; padding: 13px 18px; border: 1px solid currentColor; border-radius: 0; background: transparent; color: inherit; font: 600 13px/1.3 'Sillage Instrument', Arial, sans-serif; text-transform: uppercase; }
+.mkq-consulting .mkq-button:hover { background: hsl(var(--mkq-lime)); border-color: hsl(var(--mkq-lime)); color: hsl(var(--mkq-blue)); }
+.mkq-consulting .mkq-button-primary { background: hsl(var(--mkq-lime)); border-color: hsl(var(--mkq-lime)); color: hsl(var(--mkq-blue)); }
+.mkq-consulting .mkq-button-primary:hover { background: hsl(var(--mkq-paper)); border-color: hsl(var(--mkq-paper)); }
+.mkq-consulting .mkq-icon-button { width: 48px; min-height: 48px; padding: 0; border: 1px solid hsl(var(--mkq-on-blue) / .25); border-radius: 0; color: hsl(var(--mkq-on-blue)); }
+.mkq-consulting .mkq-icon-button:hover { background: hsl(var(--mkq-lime)); color: hsl(var(--mkq-blue)); }
+.mkq-consulting .mkq-skip { position: fixed; z-index: 100; top: 8px; left: 8px; padding: 12px 16px; background: hsl(var(--mkq-lime)); color: hsl(var(--mkq-blue)); transform: translateY(-180%); }
+.mkq-consulting .mkq-skip:focus { transform: none; }
+
+/* Navigation */
+.mkq-consulting .mkq-navigation { position: sticky; top: 0; z-index: 40; background: hsl(var(--mkq-blue) / .96); color: hsl(var(--mkq-on-blue)); border-bottom: 1px solid hsl(var(--mkq-on-blue) / .14); backdrop-filter: blur(16px); }
+.mkq-consulting .mkq-nav-inner { min-height: 74px; display: flex; align-items: center; gap: 28px; }
+.mkq-consulting .mkq-brand { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.mkq-consulting .mkq-brand-mark { font-family: 'Sillage Mozilla', Arial, sans-serif; font-size: 34px; font-weight: 300; line-height: 1; }
+.mkq-consulting .mkq-brand-mark::after { content: ''; display: inline-block; width: 8px; height: 8px; margin-left: 5px; background: hsl(var(--mkq-lime)); }
+.mkq-consulting .mkq-brand-name { max-width: 72px; font-size: 11px; line-height: 1.15; text-transform: uppercase; color: hsl(var(--mkq-on-blue-muted)); }
+.mkq-consulting .mkq-nav-links { display: flex; align-items: center; gap: 26px; margin-left: auto; }
+.mkq-consulting .mkq-nav-links a { position: relative; min-height: 44px; display: inline-flex; align-items: center; font-size: 13px; color: hsl(var(--mkq-on-blue-muted)); }
+.mkq-consulting .mkq-nav-links a:hover { color: hsl(var(--mkq-lime)); }
+.mkq-consulting .mkq-nav-portfolio { font-size: 12px; text-transform: uppercase; color: hsl(var(--mkq-on-blue-muted)); }
+.mkq-consulting .mkq-nav-portfolio:hover { color: hsl(var(--mkq-lime)); }
+.mkq-consulting .mkq-language { min-height: 44px; display: inline-flex; align-items: center; font-size: 12px; font-weight: 600; text-transform: uppercase; color: hsl(var(--mkq-lime)); }
+.mkq-consulting .mkq-menu-trigger { display: none; }
+.mkq-consulting.mkq-menu-overlay { position: fixed; inset: 0; z-index: 70; min-height: 0; background: hsl(var(--mkq-blue) / .78); backdrop-filter: blur(5px); }
+.mkq-consulting.mkq-menu-panel { position: fixed; z-index: 71; inset: 0 0 0 auto; width: min(440px, 100%); min-height: 0; padding: 24px; overflow-y: auto; background: hsl(var(--mkq-blue)); color: hsl(var(--mkq-on-blue)); border-left: 1px solid hsl(var(--mkq-on-blue) / .18); }
+.mkq-consulting .mkq-menu-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.mkq-consulting .mkq-menu-title { font-family: 'Sillage Mozilla', Arial, sans-serif; font-size: 34px; font-weight: 300; }
+.mkq-consulting .mkq-menu-links { display: grid; margin-block: 48px 32px; }
+.mkq-consulting .mkq-menu-links a { display: flex; align-items: center; justify-content: space-between; min-height: 62px; border-bottom: 1px solid hsl(var(--mkq-on-blue) / .18); font-size: 25px; }
+.mkq-consulting .mkq-menu-links a:hover { color: hsl(var(--mkq-lime)); }
+.mkq-consulting .mkq-menu-meta { display: grid; gap: 16px; font-size: 14px; }
+.mkq-consulting .mkq-menu-meta a { min-height: 40px; display: inline-flex; align-items: center; width: fit-content; color: hsl(var(--mkq-on-blue-muted)); }
+
+/* Hero */
+.mkq-consulting .mkq-hero { position: relative; isolation: isolate; overflow: hidden; background: hsl(var(--mkq-blue)); color: hsl(var(--mkq-on-blue)); }
+.mkq-consulting .mkq-hero::before { content: ''; position: absolute; inset: 0; z-index: -2; background-image: var(--mkq-grid-lines); background-size: 72px 72px; }
+.mkq-consulting .mkq-hero::after { content: ''; position: absolute; z-index: -1; width: 680px; height: 680px; right: -180px; top: -250px; background: var(--mkq-hero-glow); pointer-events: none; }
+.mkq-consulting .mkq-hero-grid { min-height: min(790px, calc(100svh - 74px)); display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(340px, .65fr); gap: clamp(40px, 6vw, 96px); align-items: center; padding-block: clamp(72px, 8vw, 112px); }
+.mkq-consulting .mkq-hero-copy { min-width: 0; }
+.mkq-consulting .mkq-hero-eyebrow { display: flex; align-items: center; gap: 10px; color: hsl(var(--mkq-lime)); }
+.mkq-consulting .mkq-hero-eyebrow::before { content: ''; width: 28px; height: 2px; background: currentColor; }
+.mkq-consulting .mkq-hero h1 { max-width: 960px; margin-top: 28px; font-family: 'Sillage Mozilla', Arial, sans-serif; font-size: clamp(52px, 6.6vw, 104px); font-weight: 300; line-height: .94; letter-spacing: -.04em; }
+.mkq-consulting .mkq-hero-intro { max-width: 680px; margin-top: 32px; color: hsl(var(--mkq-on-blue-muted)); font-size: clamp(18px, 1.6vw, 22px); line-height: 1.5; }
+.mkq-consulting .mkq-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.mkq-consulting .mkq-hero-panel { min-width: 0; align-self: stretch; display: flex; flex-direction: column; justify-content: center; padding: clamp(24px, 3vw, 40px); border: 1px solid hsl(var(--mkq-on-blue) / .22); background: hsl(var(--mkq-blue-raised) / .78); box-shadow: var(--mkq-panel-shadow); }
+.mkq-consulting .mkq-panel-top { display: flex; justify-content: space-between; gap: 16px; color: hsl(var(--mkq-lime)); }
+.mkq-consulting .mkq-panel-top span:last-child { color: hsl(var(--mkq-on-blue-muted)); }
+.mkq-consulting .mkq-hero-panel h2 { margin-top: 24px; font-size: clamp(24px, 2.5vw, 36px); font-weight: 500; line-height: 1.15; }
+.mkq-consulting .mkq-panel-steps { list-style: none; margin-top: 36px; }
+.mkq-consulting .mkq-panel-steps li { display: grid; grid-template-columns: 28px minmax(0, 1fr) 12px; gap: 12px; align-items: center; min-height: 56px; border-top: 1px solid hsl(var(--mkq-on-blue) / .16); font-size: 14px; }
+.mkq-consulting .mkq-panel-steps li > span:first-child { color: hsl(var(--mkq-on-blue-muted)); font-size: 11px; }
+.mkq-consulting .mkq-panel-steps li::after { content: ''; width: 7px; height: 7px; background: hsl(var(--mkq-lime)); }
+.mkq-consulting .mkq-panel-foot { margin-top: 28px; color: hsl(var(--mkq-on-blue-muted)); }
+.mkq-consulting .mkq-capability-strip { border-top: 1px solid hsl(var(--mkq-on-blue) / .16); }
+.mkq-consulting .mkq-capability-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; }
+.mkq-consulting .mkq-capability-list li { display: flex; align-items: center; gap: 12px; min-height: 76px; padding: 16px 20px; border-right: 1px solid hsl(var(--mkq-on-blue) / .16); font-size: 13px; }
+.mkq-consulting .mkq-capability-list li:first-child { border-left: 1px solid hsl(var(--mkq-on-blue) / .16); }
+.mkq-consulting .mkq-capability-list li::before { content: ''; flex-shrink: 0; width: 6px; height: 6px; background: hsl(var(--mkq-lime)); }
+
+/* Services and delivery */
+.mkq-consulting .mkq-service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid hsl(var(--mkq-line)); border-left: 1px solid hsl(var(--mkq-line)); }
+.mkq-consulting .mkq-service-card { min-width: 0; display: flex; flex-direction: column; padding: clamp(24px, 3vw, 40px); border-right: 1px solid hsl(var(--mkq-line)); border-bottom: 1px solid hsl(var(--mkq-line)); }
+.mkq-consulting .mkq-service-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; color: hsl(var(--mkq-muted)); }
+.mkq-consulting .mkq-service-icon { width: 48px; height: 48px; display: grid; place-items: center; background: hsl(var(--mkq-blue)); color: hsl(var(--mkq-lime)); }
+.mkq-consulting .mkq-service-card h3 { margin-top: 34px; font-size: clamp(25px, 2.4vw, 34px); font-weight: 550; line-height: 1.12; letter-spacing: -.025em; }
+.mkq-consulting .mkq-service-card > p { margin-top: 20px; color: hsl(var(--mkq-muted)); }
+.mkq-consulting .mkq-deliverables { display: grid; gap: 12px; margin-top: 32px; list-style: none; }
+.mkq-consulting .mkq-deliverables li { display: grid; grid-template-columns: 17px minmax(0, 1fr); gap: 10px; font-size: 14px; }
+.mkq-consulting .mkq-deliverables svg { margin-top: 4px; color: hsl(var(--mkq-blue)); stroke-width: 2.5; }
+.mkq-consulting .mkq-delivery { padding-block: clamp(64px, 7vw, 96px); background: hsl(var(--mkq-blue-soft)); border-block: 1px solid hsl(var(--mkq-line)); }
+.mkq-consulting .mkq-delivery-head { display: grid; grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr); gap: 40px; align-items: start; }
+.mkq-consulting .mkq-delivery-head h2 { max-width: 850px; font-size: clamp(32px, 3.8vw, 54px); font-weight: 550; line-height: 1.08; letter-spacing: -.03em; }
+.mkq-consulting .mkq-delivery-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin-top: 56px; list-style: none; }
+.mkq-consulting .mkq-delivery-steps li { min-width: 0; padding-top: 18px; border-top: 2px solid hsl(var(--mkq-blue)); }
+.mkq-consulting .mkq-step-number { display: inline-flex; padding: 3px 7px; background: hsl(var(--mkq-lime)); color: hsl(var(--mkq-blue)); }
+.mkq-consulting .mkq-delivery-steps h3 { margin-top: 20px; font-size: 20px; line-height: 1.25; }
+.mkq-consulting .mkq-delivery-steps p { margin-top: 12px; color: hsl(var(--mkq-muted)); font-size: 15px; }
+
+/* Live work */
+.mkq-consulting .mkq-project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 32px; }
+.mkq-consulting .mkq-project { min-width: 0; display: flex; flex-direction: column; border-top: 1px solid hsl(var(--mkq-blue)); padding-top: 20px; }
+.mkq-consulting .mkq-project-image { overflow: hidden; aspect-ratio: 16 / 10; background: hsl(var(--mkq-blue-soft)); border: 1px solid hsl(var(--mkq-line)); }
+.mkq-consulting .mkq-project-image img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .45s ease; }
+.mkq-consulting .mkq-project:hover .mkq-project-image img { transform: scale(1.015); }
+.mkq-consulting .mkq-project-meta { display: flex; justify-content: space-between; gap: 16px; margin-top: 20px; color: hsl(var(--mkq-muted)); }
+.mkq-consulting .mkq-project h3 { margin-top: 16px; max-width: 620px; font-size: clamp(25px, 2.4vw, 36px); font-weight: 550; line-height: 1.12; letter-spacing: -.025em; }
+.mkq-consulting .mkq-project-summary { margin-top: 16px; max-width: 640px; color: hsl(var(--mkq-muted)); }
+.mkq-consulting .mkq-sample-note { margin-top: 12px; color: hsl(var(--mkq-muted)); font-size: 12px; }
+.mkq-consulting .mkq-project-actions { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: auto; padding-top: 24px; }
+.mkq-consulting .mkq-project-actions a { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; text-transform: uppercase; }
+.mkq-consulting .mkq-project-actions a:first-child { color: hsl(var(--mkq-blue)); border-bottom: 2px solid hsl(var(--mkq-lime-dark)); }
+.mkq-consulting .mkq-project-actions a:last-child { color: hsl(var(--mkq-muted)); }
+.mkq-consulting .mkq-project-actions a:hover { color: hsl(var(--mkq-blue)); }
+
+/* Government capability statement */
+.mkq-consulting .mkq-government { background: hsl(var(--mkq-blue)); color: hsl(var(--mkq-on-blue)); }
+.mkq-consulting .mkq-government .mkq-section-head > p { color: hsl(var(--mkq-on-blue-muted)); }
+.mkq-consulting .mkq-government .mkq-section-head h2 { color: hsl(var(--mkq-on-blue)); }
+.mkq-consulting .mkq-government .mkq-label { color: hsl(var(--mkq-lime)); }
+.mkq-consulting .mkq-government-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(48px, 7vw, 104px); }
+.mkq-consulting .mkq-capability-block h3, .mkq-consulting .mkq-naics h3 { font-size: 13px; font-weight: 600; text-transform: uppercase; }
+.mkq-consulting .mkq-government-capabilities { margin-top: 24px; list-style: none; }
+.mkq-consulting .mkq-government-capabilities li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; padding-block: 16px; border-top: 1px solid hsl(var(--mkq-on-blue) / .17); color: hsl(var(--mkq-on-blue-muted)); }
+.mkq-consulting .mkq-government-capabilities svg { margin-top: 4px; color: hsl(var(--mkq-lime)); }
+.mkq-consulting .mkq-experience-list { display: grid; gap: 24px; }
+.mkq-consulting .mkq-experience-card { padding: clamp(22px, 3vw, 32px); border: 1px solid hsl(var(--mkq-on-blue) / .2); background: hsl(var(--mkq-blue-raised)); }
+.mkq-consulting .mkq-experience-meta { display: flex; justify-content: space-between; gap: 16px; color: hsl(var(--mkq-lime)); }
+.mkq-consulting .mkq-experience-card h3 { margin-top: 18px; font-size: 23px; line-height: 1.2; }
+.mkq-consulting .mkq-experience-card > p:last-child { margin-top: 14px; color: hsl(var(--mkq-on-blue-muted)); font-size: 15px; }
+.mkq-consulting .mkq-experience-note { margin-top: 20px; color: hsl(var(--mkq-on-blue-muted)); font-size: 13px; }
+.mkq-consulting .mkq-procurement { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr); gap: 48px; margin-top: 64px; padding-top: 40px; border-top: 1px solid hsl(var(--mkq-on-blue) / .2); }
+.mkq-consulting .mkq-naics-list { margin-top: 20px; }
+.mkq-consulting .mkq-naics-list > div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 20px; padding-block: 13px; border-top: 1px solid hsl(var(--mkq-on-blue) / .15); }
+.mkq-consulting .mkq-naics-list dt { color: hsl(var(--mkq-lime)); font: 600 14px/1.5 'Sillage Instrument', Arial, sans-serif; }
+.mkq-consulting .mkq-naics-list dd { color: hsl(var(--mkq-on-blue-muted)); font-size: 14px; }
+.mkq-consulting .mkq-registration { display: grid; align-content: start; gap: 18px; }
+.mkq-consulting .mkq-registration > div { padding: 18px; border: 1px solid hsl(var(--mkq-on-blue) / .2); }
+.mkq-consulting .mkq-registration dt { color: hsl(var(--mkq-lime)); font-size: 11px; font-weight: 600; text-transform: uppercase; }
+.mkq-consulting .mkq-registration dd { margin-top: 7px; font-size: 15px; }
+.mkq-consulting .mkq-registration .mkq-button { margin-top: 4px; color: hsl(var(--mkq-on-blue)); }
+
+/* Contact */
+.mkq-consulting .mkq-contact { background: hsl(var(--mkq-lime)); color: hsl(var(--mkq-blue)); }
+.mkq-consulting .mkq-contact-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, .65fr); gap: 48px; align-items: end; }
+.mkq-consulting .mkq-contact h2 { max-width: 900px; margin-top: 20px; font-family: 'Sillage Mozilla', Arial, sans-serif; font-size: clamp(48px, 6vw, 90px); font-weight: 300; line-height: .98; letter-spacing: -.04em; }
+.mkq-consulting .mkq-contact-copy > p { max-width: 520px; color: hsl(var(--mkq-blue) / .8); font-size: 18px; }
+.mkq-consulting .mkq-contact-copy .mkq-button { margin-top: 28px; background: hsl(var(--mkq-blue)); border-color: hsl(var(--mkq-blue)); color: hsl(var(--mkq-on-blue)); }
+.mkq-consulting .mkq-contact-copy .mkq-button:hover { background: hsl(var(--mkq-paper)); border-color: hsl(var(--mkq-paper)); color: hsl(var(--mkq-blue)); }
+.mkq-consulting .mkq-footer { background: hsl(var(--mkq-blue)); color: hsl(var(--mkq-on-blue-muted)); }
+.mkq-consulting .mkq-footer-inner { min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 24px; font-size: 12px; }
+.mkq-consulting .mkq-footer-links { display: flex; flex-wrap: wrap; gap: 24px; }
+.mkq-consulting .mkq-footer a:hover { color: hsl(var(--mkq-lime)); }
+
+@media (max-width: 1100px) {
+  .mkq-consulting .mkq-nav-links, .mkq-consulting .mkq-nav-portfolio { display: none; }
+  .mkq-consulting .mkq-language { margin-left: auto; }
+  .mkq-consulting .mkq-menu-trigger { display: inline-flex; }
+  .mkq-consulting .mkq-hero-grid { min-height: 0; grid-template-columns: minmax(0, 1fr); }
+  .mkq-consulting .mkq-hero h1 { max-width: 900px; }
+  .mkq-consulting .mkq-hero-panel { max-width: 700px; }
+  .mkq-consulting .mkq-service-grid { grid-template-columns: minmax(0, 1fr); }
+  .mkq-consulting .mkq-service-card { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 0 40px; }
+  .mkq-consulting .mkq-service-top, .mkq-consulting .mkq-service-card h3, .mkq-consulting .mkq-service-card > p { grid-column: 1; }
+  .mkq-consulting .mkq-deliverables { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; align-content: center; }
+  .mkq-consulting .mkq-delivery-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .mkq-consulting .mkq-section-head, .mkq-consulting .mkq-delivery-head, .mkq-consulting .mkq-government-grid, .mkq-consulting .mkq-procurement, .mkq-consulting .mkq-contact-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .mkq-consulting .mkq-section-head { margin-bottom: 40px; }
+  .mkq-consulting .mkq-nav-inner { min-height: 66px; gap: 14px; }
+  .mkq-consulting .mkq-brand-name { display: none; }
+  .mkq-consulting .mkq-brand-mark { font-size: 30px; }
+  .mkq-consulting .mkq-hero-grid { padding-block: 64px; }
+  .mkq-consulting .mkq-hero h1 { font-size: clamp(45px, 12vw, 68px); }
+  .mkq-consulting .mkq-hero-actions { align-items: stretch; flex-direction: column; }
+  .mkq-consulting .mkq-hero-actions .mkq-button { width: 100%; }
+  .mkq-consulting .mkq-capability-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mkq-consulting .mkq-capability-list li { border-bottom: 1px solid hsl(var(--mkq-on-blue) / .16); }
+  .mkq-consulting .mkq-service-card { display: flex; }
+  .mkq-consulting .mkq-deliverables { margin-top: 28px; }
+  .mkq-consulting .mkq-project-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .mkq-consulting .mkq-project-image { aspect-ratio: 4 / 3; }
+  .mkq-consulting .mkq-procurement { margin-top: 48px; }
+  .mkq-consulting .mkq-contact h2 { font-size: clamp(44px, 12vw, 66px); }
+  .mkq-consulting .mkq-footer-inner { align-items: flex-start; flex-direction: column; padding-block: 28px; }
+}
+@media (max-width: 480px) {
+  .mkq-consulting .mkq-wrap { padding-inline: 18px; }
+  .mkq-consulting .mkq-hero h1 { font-size: 43px; }
+  .mkq-consulting .mkq-hero-intro { font-size: 17px; }
+  .mkq-consulting .mkq-hero-panel { padding: 22px; }
+  .mkq-consulting .mkq-capability-list { grid-template-columns: minmax(0, 1fr); }
+  .mkq-consulting .mkq-capability-list li:first-child { border-left: 0; }
+  .mkq-consulting .mkq-capability-list li { border-right: 0; padding-inline: 0; }
+  .mkq-consulting .mkq-delivery-steps { grid-template-columns: minmax(0, 1fr); }
+  .mkq-consulting .mkq-project-meta, .mkq-consulting .mkq-experience-meta { flex-direction: column; gap: 6px; }
+  .mkq-consulting .mkq-project-actions { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .mkq-consulting .mkq-naics-list > div { grid-template-columns: 70px minmax(0, 1fr); gap: 12px; }
+  .mkq-consulting .mkq-contact-copy .mkq-button { width: 100%; white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mkq-consulting .mkq-project-image img { transition: none; }
+}

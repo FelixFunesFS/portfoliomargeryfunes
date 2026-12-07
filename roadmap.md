@@ -170,3 +170,9 @@
 # Recruiter-facing positioning
 - [x] Replace the broad client-portal wording with cloud applications and internal tools across the hero, metadata, software introductions, résumé, and PDFs.
 - [x] Verify both languages, static metadata, regenerated downloads, responsive layouts, and regression tests: all six pages checked on desktop and phone with no overflow or runtime errors, both two-page PDFs validated, and all 60 tests pass.
+
+# MKQ Consulting company page
+- [ ] Build bilingual commercial and government capabilities pages with websites, managed hosting, cloud applications, internal tools, automation, and applied AI.
+- [ ] Use a scoped deep-blue and neon-lime identity; link the company page from existing portfolio navigation without changing the personal portfolio palette.
+- [ ] Keep SAM.gov, CAGE, and UEI details available upon request and distinguish founder experience from MKQ contract past performance.
+- [ ] Verify bilingual routes, navigation, procurement details, project links, mobile menu, keyboard access, and responsive layouts.

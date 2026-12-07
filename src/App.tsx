@@ -8,6 +8,7 @@ import SillageEngineering from './pages/SillageEngineering';
 import SillageProject from './pages/SillageProject';
 import SillageExperience from './pages/SillageExperience';
 import SillageResume from './pages/SillageResume';
+import MkqConsulting from './pages/MkqConsulting';
 import NotFound from './pages/NotFound';
 import { archivedRoutes, portfolioWork } from './components/sillage/portfolioRoutes';
 

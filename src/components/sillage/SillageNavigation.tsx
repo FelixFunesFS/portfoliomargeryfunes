@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { contactEmail } from './previewData';
 import { translator } from './localization';
-import { portfolioHome, portfolioWork, type PortfolioTrack, type PortfolioLanguage } from './portfolioRoutes';
+import { consultingPath, portfolioHome, portfolioWork, type PortfolioTrack, type PortfolioLanguage } from './portfolioRoutes';
 import { activeNavigationChapter, navigationChapters } from './navigationChapters';
 import { resumePath } from './resumeData';
 
