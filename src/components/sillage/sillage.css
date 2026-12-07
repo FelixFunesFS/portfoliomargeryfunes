@@ -201,8 +201,14 @@
 .sillage-preview .sil-cta:focus-visible::before { translate: -6px 6px; }
 .sillage-preview .sil-expertise { background: hsl(var(--sil-ink)); color: hsl(var(--sil-paper)); }
 .sillage-preview .sil-expertise .sil-section-head > p { color: hsl(var(--sil-inverse-secondary)); }
-.sillage-preview .sil-expertise-body { display: grid; grid-template-columns: 1fr 1.5fr; gap: 80px; margin-top: 80px; }
-.sillage-preview .sil-expertise-aside { display: flex; flex-direction: column; gap: 24px; isolation: isolate; background: hsl(var(--sil-ink)); }
+.sillage-preview .sil-expertise-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 64px; align-items: start; }
+.sillage-preview .sil-expertise-aside { display: flex; flex-direction: column; gap: 32px; padding-top: 32px; border-top: 1px solid hsl(var(--sil-inverse-rule)); isolation: isolate; background: hsl(var(--sil-ink)); }
+.sillage-preview .sil-expertise-intro h2 { font-size: 44px; line-height: 1.05; margin-top: 20px; }
+.sillage-preview .sil-expertise-summary { max-width: 38ch; margin-top: 24px; color: hsl(var(--sil-inverse-secondary)); }
+.sillage-preview .sil-expertise-aside .sil-profile-portrait { max-width: 360px; }
+@media (min-width: 1101px) and (min-height: 1000px) and (hover: hover) and (pointer: fine) {
+  .sillage-preview .sil-expertise-aside { position: sticky; top: 88px; }
+}
 .sillage-preview .sil-profile-portrait { width: 100%; max-width: 420px; height: auto; aspect-ratio: 768 / 777; object-fit: cover; mix-blend-mode: luminosity; mask-image: linear-gradient(to bottom, hsl(var(--sil-paper)) 0%, hsl(var(--sil-paper)) 65%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, hsl(var(--sil-paper)) 0%, hsl(var(--sil-paper)) 65%, transparent 100%); }
 .sillage-preview .sil-service { padding: 32px 0; border-top: 1px solid hsl(var(--sil-inverse-rule)); }
 .sillage-preview .sil-service:last-child { border-bottom: 1px solid hsl(var(--sil-inverse-rule)); }
@@ -285,7 +291,6 @@ html:has(.sillage-preview[data-sil-scroll='smooth']) { scroll-behavior: auto; }
   .sillage-preview .sil-section-head { grid-template-columns: 1fr 1fr; gap: 32px; }
   .sillage-preview .sil-feature-body, .sillage-preview .sil-enterprise, .sillage-preview .sil-expertise-body, .sillage-preview .sil-about { gap: 40px; }
   .sillage-preview .sil-credentials { grid-template-columns: 1fr; gap: 28px; }
-  .sillage-preview .sil-expertise-body { grid-template-columns: 1fr; margin-top: 48px; }
   .sillage-preview .sil-about { grid-template-columns: 1fr; }
   .sillage-preview .sil-contact-email { font-size: 28px; }
 }
@@ -406,10 +411,8 @@ html:has(.sillage-preview[data-sil-scroll='smooth']) { scroll-behavior: auto; }
   .sillage-preview .sil-filter:nth-child(3) { border-right: 0; }
   .sillage-preview .sil-filter:nth-child(n+4) { border-bottom: 0; }
   .sillage-preview .sil-enterprise, .sillage-preview .sil-credentials, .sillage-preview .sil-expertise-body { grid-template-columns: 1fr; gap: 32px; }
-  .sillage-preview .sil-expertise-body { margin-top: 48px; }
-  .sillage-preview .sil-expertise-aside { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 24px; align-items: center; }
-  .sillage-preview .sil-expertise-aside > .sil-label { grid-column: 1; }
-  .sillage-preview .sil-profile-portrait { grid-column: 2; grid-row: 1; max-width: 280px; justify-self: end; }
+  .sillage-preview .sil-expertise-aside { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+  .sillage-preview .sil-expertise-aside .sil-profile-portrait { grid-column: 2; max-width: 280px; justify-self: end; }
   .sillage-preview .sil-detail-head h1 { font-size: 60px; }
   .sillage-preview .sil-detail-body { gap: 40px; }
   .sillage-preview .sil-decisions li { grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1fr); }
@@ -457,7 +460,8 @@ html:has(.sillage-preview[data-sil-scroll='smooth']) { scroll-behavior: auto; }
   .sillage-preview .sil-credential-list { grid-template-columns: 1fr; gap: 16px; }
   .sillage-preview .sil-service-title h3 { font-size: 27px; }
   .sillage-preview .sil-expertise-aside { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .sillage-preview .sil-profile-portrait { grid-column: 1; grid-row: auto; width: 100%; max-width: 240px; justify-self: start; }
+  .sillage-preview .sil-expertise-intro h2 { font-size: 36px; }
+  .sillage-preview .sil-expertise-aside .sil-profile-portrait { grid-column: 1; width: 100%; max-width: 240px; justify-self: start; }
   .sillage-preview .sil-system-heading { align-items: flex-start; flex-direction: column; gap: 8px; }
   .sillage-preview .sil-flow-figure figcaption { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .sillage-preview .sil-flow-figure ol, .sillage-preview .sil-detail .sil-flow-figure ol { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 20px; }

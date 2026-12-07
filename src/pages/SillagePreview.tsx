@@ -121,8 +121,17 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
         </section>
 
         <section id="sil-expertise" className="sil-expertise sil-section" aria-labelledby="sil-expertise-title">
-          <div className="sil-section-head"><h2 id="sil-expertise-title">{t('Research, design')}<br />{t('& engineering.')}</h2><p>{t('Carrying projects from discovery to release, or embedding within a team to bring clarity to decisions, handoffs, and edge cases.')}</p></div>
-          <div className="sil-expertise-body"><div className="sil-expertise-aside"><p className="sil-label">{t('How I work')}</p><img className="sil-profile-portrait" src={profilePhoto.url} width={768} height={777} loading="lazy" decoding="async" alt={t('Margery smiling with colorful macaws.')} /></div><div className="sil-service-rows">{copy.services.map((service, index) => <article className="sil-service" key={service.title}><div className="sil-service-title"><span className="sil-label">0{index + 1}</span><h3>{service.title}</h3></div><p>{service.description}</p><ul className="sil-methods sil-label">{service.methods.map((method) => <li key={method}>{method}</li>)}</ul><p className="sil-deliverable"><span className="sil-label">{t('Deliverables / ')}</span>{service.output}</p></article>)}</div></div>
+          <div className="sil-expertise-body">
+            <div className="sil-expertise-aside">
+              <div className="sil-expertise-intro">
+                <p className="sil-label">{t('How I work')}</p>
+                <h2 id="sil-expertise-title">{t('Research, design')}<br />{t('& engineering.')}</h2>
+                <p className="sil-expertise-summary">{t('Carrying projects from discovery to release, or embedding within a team to bring clarity to decisions, handoffs, and edge cases.')}</p>
+              </div>
+              <img className="sil-profile-portrait" src={profilePhoto.url} width={768} height={777} loading="lazy" decoding="async" alt={t('Margery smiling with colorful macaws.')} />
+            </div>
+            <div className="sil-service-rows">{copy.services.map((service, index) => <article className="sil-service" key={service.title}><div className="sil-service-title"><span className="sil-label">0{index + 1}</span><h3>{service.title}</h3></div><p>{service.description}</p><ul className="sil-methods sil-label">{service.methods.map((method) => <li key={method}>{method}</li>)}</ul><p className="sil-deliverable"><span className="sil-label">{t('Deliverables / ')}</span>{service.output}</p></article>)}</div>
+          </div>
         </section>
 
 

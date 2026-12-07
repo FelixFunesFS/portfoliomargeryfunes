@@ -153,3 +153,7 @@
 # Expertise clarity
 - [x] Keep How I work and the portrait, remove the competing slogan, and streamline the bilingual section introduction and engineering description.
 - [x] Verify both languages and portfolio tracks at 1189, 768, and 390px with loaded portraits, no horizontal overflow or runtime errors, and all 60 tests passing.
+
+# Expertise visual balance
+- [x] Group heading, introduction, and portrait beside the disciplines on one aligned grid with matching rules; keep all copy unchanged.
+- [x] Verify English and Spanish at 1189, 1440, 768, and 390px, including natural scrolling and tall-desktop sticky behavior; no overflow or runtime errors, build OK, and all 60 regression tests pass.
