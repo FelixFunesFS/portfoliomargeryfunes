@@ -73,7 +73,6 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
             <div>
               <p className="sil-label">{t('Air Force + Boeing / Where I learned it')}</p>
               <h3>{t('Schedules, records,')}<br />{t('and the next change.')}</h3>
-              <p className="sil-foundation-intro">{t('I was not on the flight line. I managed the systems the maintenance crews worked from: what was due, what was scheduled, and whether the record was right.')}</p>
               <div className="sil-career-foundation">{copy.careerFoundation.map((item) => <article key={item.organization}><p className="sil-label">{item.years} / {item.organization}</p><h4>{item.role}</h4><p>{item.perspective}</p></article>)}</div>
             </div>
             <div className="sil-enterprise-cases">

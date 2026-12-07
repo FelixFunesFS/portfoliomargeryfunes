@@ -24,7 +24,6 @@ const spanish: Record<string, string> = {
   'Event Operations': 'Operaciones de eventos', '1,000+ attendee check-in & station sync': 'Registro de más de 1.000 asistentes y sincronización de estaciones',
   'Air Force + Boeing / Where I learned it': 'Fuerza Aérea + Boeing / Donde aprendí',
   'Schedules, records,': 'Horarios, registros', 'and the next change.': 'y el próximo cambio.',
-  'I was not on the flight line. I managed the systems the maintenance crews worked from: what was due, what was scheduled, and whether the record was right.': 'No trabajaba en la línea de vuelo. Gestionaba los sistemas que usaban los equipos de mantenimiento: qué estaba pendiente, qué estaba programado y si los registros eran correctos.',
   'U.S. Air Force': 'Fuerza Aérea de EE. UU.', 'DOD / Boeing Contract': 'Contrato DOD / Boeing',
   'C-17 maintenance planner and documentation specialist': 'Planificación de mantenimiento y documentación del C-17',
   'Senior Systems Analyst, C-17 engines': 'Analista sénior de sistemas, motores del C-17',
