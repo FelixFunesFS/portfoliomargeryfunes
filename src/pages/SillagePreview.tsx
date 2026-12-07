@@ -95,7 +95,6 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
                   <ArrowUpRight aria-hidden="true" size={24} />
                 </Link>)}
               </div>
-              <p className="sil-image-note">{t('Experience, not organizational endorsement. Case studies describe workflows without exposing internal operational data.')}</p>
             </div>
           </div>
         </section>
