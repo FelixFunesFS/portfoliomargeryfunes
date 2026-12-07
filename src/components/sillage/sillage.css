@@ -485,14 +485,13 @@ html:has(.sillage-preview[data-sil-scroll='smooth']) { scroll-behavior: auto; }
   .sillage-preview .sil-flow-inline li { flex-direction: column; align-items: flex-start; }
 }
 /* Full-bleed editorial divider before Air Force + Boeing */
-.sillage-preview .sil-divider { width: 100%; overflow: hidden; margin-top: clamp(72px, 9vw, 128px); color: hsl(var(--sil-ink)); background: hsl(var(--sil-paper)); }
-.sillage-preview .sil-divider-copy { padding: 0 var(--sil-gutter) 40px; text-align: center; }
-.sillage-preview .sil-divider-line { margin: 0; font-family: 'Mozilla Headline', sans-serif; font-weight: 300; text-transform: uppercase; line-height: 1.1; font-size: 40px; letter-spacing: 0; }
-.sillage-preview .sil-divider-line + .sil-divider-line { margin-top: .2em; }
+.sillage-preview .sil-divider { position: relative; width: 100%; overflow: hidden; margin-top: clamp(72px, 9vw, 128px); color: hsl(var(--sil-paper)); background: hsl(var(--sil-paper)); }
+.sillage-preview .sil-divider-copy { position: absolute; left: var(--sil-gutter); bottom: 32px; max-width: calc(100% - 2 * var(--sil-gutter)); padding: 20px 24px; background: var(--sil-photo-scrim); }
+.sillage-preview .sil-divider-line { margin: 0; font-family: 'Sillage Mozilla', sans-serif; font-weight: 300; text-transform: uppercase; line-height: 1.15; font-size: 40px; letter-spacing: 0; }
 .sillage-preview .sil-divider-photo { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; object-position: center 55%; }
 @media (min-width: 1440px) { .sillage-preview .sil-divider-line { font-size: 56px; } }
 @media (max-width: 1100px) { .sillage-preview .sil-divider-line { font-size: 32px; } }
-@media (max-width: 700px) { .sillage-preview .sil-divider-line { font-size: 26px; } .sillage-preview .sil-divider-copy { padding-bottom: 28px; } .sillage-preview .sil-divider-photo { aspect-ratio: 3 / 2; } }
+@media (max-width: 700px) { .sillage-preview .sil-divider-line { font-size: 26px; } .sillage-preview .sil-divider-copy { bottom: 16px; padding: 12px 14px; } .sillage-preview .sil-divider-photo { aspect-ratio: 3 / 2; } }
 /* Two direct-link portfolio tracks share evidence, not homepage density. */
 .sillage-preview .sil-nav-bar { gap: 24px; }
 .sillage-preview .sil-desktop-nav { gap: 20px; }

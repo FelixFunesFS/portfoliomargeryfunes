@@ -277,6 +277,7 @@ body {
 .sillage-preview {
   --sil-paper: 0 0% 100%;
   --sil-ink: 0 0% 4.31%;
+  --sil-photo-scrim: hsl(var(--sil-ink) / .82);
   --sil-secondary: 0 0% 40.39%;
   --sil-rule: 0 0% 81.18%;
   --sil-inverse-rule: 0 0% 18.43%;

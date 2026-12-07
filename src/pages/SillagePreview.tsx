@@ -74,6 +74,9 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
           <SelectedWork projects={selectedProjects} language={language} />
           <div id="sil-corporate" className="sil-divider">
             <img className="sil-divider-photo" src={c17Photo.url} width={1920} height={1280} loading="lazy" decoding="async" alt={language === 'es' ? 'Dos aviones C-17 de Charleston en un hangar al atardecer.' : 'Two Charleston C-17 aircraft in a hangar at sunset.'} />
+            <div className="sil-divider-copy">
+              <h3 className="sil-divider-line">{t('Systems at scale.')}<br />{t('Tested in operations.')}</h3>
+            </div>
           </div>
           <div className="sil-enterprise sil-section">
             <div>
@@ -83,7 +86,6 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
             </div>
             <div className="sil-enterprise-cases">
               <p className="sil-label">{t('Enterprise case studies')}</p>
-              <h3>{t('Systems at scale.')}<br />{t('Tested in operations.')}</h3>
               <div className="sil-enterprise-list">
                 {enterpriseProjects.map((study) => <Link to={portfolioExperience(language, study.id)} key={study.id} className="sil-enterprise-link">
                   <span className="sil-enterprise-link-copy">

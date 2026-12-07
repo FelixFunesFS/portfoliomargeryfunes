@@ -141,3 +141,7 @@
 - [x] Name field operations in the bilingual hero and frame project tabs around the operational work each tool supports.
 - [x] Keep the field-operations hero label visible at every width and make the selected project tab visually explicit without hover.
 - [x] Verify the longer bilingual tab labels and project switching at desktop, tablet, and phone widths with no overflow; all 60 existing tests pass.
+
+# C-17 photo heading
+- [x] Move the bilingual enterprise headline onto the C-17 image with a scrim confined to the text area; remove the repeated heading below.
+- [x] Verify photo and heading readability in both languages at 320, 390, 768, and 1189px with no overflow or runtime errors; all 60 existing tests pass.
