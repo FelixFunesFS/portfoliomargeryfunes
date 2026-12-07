@@ -102,3 +102,8 @@
 - [x] Add the owner-supplied USAF review quote and Boeing recognition to both portfolio editions and enterprise details.
 - [x] Include recognition in the compact credentials band and verify bilingual phone/tablet/desktop presentation.
 - [x] Verify the four uploaded Boeing certificates and add privacy-safe, expandable recognition summaries across both tracks and enterprise details; check bilingual keyboard access and 320–1368px layouts.
+
+# Dedicated recognition section
+- [x] Move recognition out of career entries and education into one editorial section before education in both bilingual portfolio tracks.
+- [x] Feature the USAF quote and accurate Boeing certificate excerpts in a responsive docket; remove duplicated recognition from enterprise details.
+- [x] Verify placement, certificate wording, natural project scrolling, and desktop/tablet/phone presentation; both tracks and languages checked at 320–1368px, 42 tests pass.

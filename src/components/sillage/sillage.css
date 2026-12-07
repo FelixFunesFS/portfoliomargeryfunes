@@ -115,17 +115,39 @@
 .sillage-preview .sil-career-foundation h4 { font-size: 20px; margin: 12px 0; line-height: 1.3; }
 .sillage-preview .sil-career-foundation article > p:last-child { font-size: 16px; color: hsl(var(--sil-secondary)); }
 .sillage-preview .sil-career-foundation article > p:not(.sil-label) { font-size: 16px; color: hsl(var(--sil-secondary)); }
-.sillage-preview .sil-recognition { margin: 20px 0 0; padding-left: 18px; border-left: 2px solid hsl(var(--sil-rule)); }
-.sillage-preview .sil-recognition .sil-label { color: hsl(var(--sil-secondary)); font-size: 12px; line-height: 1.5; }
-.sillage-preview .sil-recognition blockquote { margin: 0; }
-.sillage-preview .sil-recognition blockquote p { font-size: 23px; line-height: 1.35; font-weight: 500; color: hsl(var(--sil-ink)); }
-.sillage-preview .sil-recognition figcaption { margin-top: 10px; }
-.sillage-preview .sil-recognition .sil-recognition-summary { margin-top: 8px; font-size: 18px; font-weight: 600; line-height: 1.4; color: hsl(var(--sil-ink)); }
-.sillage-preview .sil-recognition-documents ul { list-style: none; margin: 16px 0 0; padding: 0; }
-.sillage-preview .sil-recognition-documents li { padding: 16px 0; border-top: 1px solid hsl(var(--sil-rule)); }
-.sillage-preview .sil-recognition-documents h4 { font-size: 17px; line-height: 1.35; margin: 8px 0; }
-.sillage-preview .sil-recognition-documents li > p:last-child { font-size: 15px; line-height: 1.5; color: hsl(var(--sil-secondary)); }
-.sillage-preview .sil-recognition-documents .sil-image-note { font-size: 12px; margin-top: 4px; }
+/* Recognition is an editorial band, separate from career scope and education. */
+.sillage-preview .sil-recognition-section { border-top: 1px solid hsl(var(--sil-rule)); }
+.sillage-preview .sil-recognition-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; }
+.sillage-preview .sil-recognition-heading h2 { margin-top: 16px; }
+.sillage-preview .sil-recognition-heading > p { max-width: 250px; color: hsl(var(--sil-secondary)); }
+.sillage-preview .sil-appraisal { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: end; gap: 40px; margin-top: 32px; padding: 40px; background: hsl(var(--sil-ink)); color: hsl(var(--sil-paper)); }
+.sillage-preview .sil-appraisal blockquote, .sillage-preview .sil-award-docket blockquote { margin: 0; }
+.sillage-preview .sil-appraisal blockquote p { font-family: 'Sillage Mozilla', Arial, sans-serif; font-size: 42px; font-weight: 300; line-height: 1.15; max-width: 780px; }
+.sillage-preview .sil-appraisal figcaption { color: hsl(var(--sil-inverse-secondary)); max-width: 280px; }
+.sillage-preview .sil-award-docket { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; padding: 0; margin: 32px 0 0; border-bottom: 1px solid hsl(var(--sil-rule)); }
+.sillage-preview .sil-award-docket > li { min-width: 0; padding: 28px; border-top: 1px solid hsl(var(--sil-rule)); }
+.sillage-preview .sil-award-docket > li:nth-child(odd) { border-right: 1px solid hsl(var(--sil-rule)); padding-left: 0; }
+.sillage-preview .sil-award-docket > li:nth-child(even) { padding-right: 0; }
+.sillage-preview .sil-award-meta { display: flex; align-items: start; gap: 16px; color: hsl(var(--sil-secondary)); }
+.sillage-preview .sil-award-meta .sil-label { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; }
+.sillage-preview .sil-award-meta > span { flex-shrink: 0; }
+.sillage-preview .sil-award-docket h3 { font-size: 22px; line-height: 1.2; margin: 16px 0; }
+.sillage-preview .sil-award-docket blockquote p { font-size: 16px; line-height: 1.55; max-width: 65ch; }
+.sillage-preview .sil-award-docket figcaption { margin-top: 16px; color: hsl(var(--sil-secondary)); font-size: 12px; }
+.sillage-preview .sil-recognition-section > .sil-image-note { font-size: 12px; }
+@media (max-width: 900px) {
+  .sillage-preview .sil-appraisal { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 28px; }
+  .sillage-preview .sil-appraisal blockquote p { font-size: 34px; }
+}
+@media (max-width: 600px) {
+  .sillage-preview .sil-recognition-heading { flex-direction: column; align-items: start; }
+  .sillage-preview .sil-recognition-heading h2 { font-size: 24px; line-height: 1.1; overflow-wrap: normal; }
+  .sillage-preview .sil-appraisal { padding: 24px; }
+  .sillage-preview .sil-appraisal blockquote p { font-size: 28px; }
+  .sillage-preview .sil-award-docket { grid-template-columns: minmax(0, 1fr); }
+  .sillage-preview .sil-award-docket > li:nth-child(n) { padding: 24px 0; border-right: 0; }
+  .sillage-preview .sil-award-docket h3 { font-size: 20px; }
+}
 .sillage-preview .sil-enterprise { display: grid; grid-template-columns: 1fr 1.4fr; gap: 80px; }
 .sillage-preview .sil-enterprise h3 { margin-top: 24px; font-size: 32px; }
 .sillage-preview .sil-enterprise-list { margin-top: 32px; }
@@ -167,7 +189,6 @@
 .sillage-preview .sil-credential-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px; list-style: none; padding: 0; margin: 0; align-content: center; }
 .sillage-preview .sil-credential-list li { min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 16px; }
 .sillage-preview .sil-credential-list .sil-label { color: hsl(var(--sil-secondary)); }
-.sillage-preview .sil-credential-list .sil-credential-honors { grid-column: 1 / -1; border-top: 1px solid hsl(var(--sil-rule)); padding-top: 16px; }
 .sillage-preview .sil-feature { border-top: 1px solid hsl(var(--sil-ink)); }
 .sillage-preview .sil-feature-top { display: flex; justify-content: space-between; gap: 24px; }
 .sillage-preview .sil-feature h2 { font-family: 'Sillage Mozilla', Arial, sans-serif; font-size: 112px; font-weight: 300; margin-block: 40px; }

@@ -2,27 +2,25 @@ import { careerRecognition } from './previewData';
 import { translator } from './localization';
 import type { PortfolioLanguage } from './portfolioRoutes';
 
-/** Recognition is career-wide, separate from a case study's measured outcomes. */
-export default function CareerRecognition({ organization, language }: { organization: 'airForce' | 'boeing'; language: PortfolioLanguage }) {
+/** Career-wide evidence: authored titles, direct certificate excerpts, no signatures. */
+export default function CareerRecognition({ language }: { language: PortfolioLanguage }) {
   const t = translator(language);
-  if (organization === 'airForce') {
-    return <figure className="sil-recognition sil-recognition-quote">
+  return <section id="sil-recognition" className="sil-recognition-section sil-section" aria-labelledby="sil-recognition-title">
+    <header className="sil-recognition-heading">
+      <div><p className="sil-label">{t('U.S. Air Force')} / {t(careerRecognition.boeing.source)}</p><h2 id="sil-recognition-title">{t('Recognition.')}</h2></div>
+      <p className="sil-label">{t(careerRecognition.boeing.summary)}</p>
+    </header>
+    <figure className="sil-appraisal">
       <blockquote><p>“{t(careerRecognition.airForce.quote)}”</p></blockquote>
       <figcaption className="sil-label">{t(careerRecognition.airForce.source)}</figcaption>
-    </figure>;
-  }
-  return <aside className="sil-recognition" aria-label={t('Boeing career recognition')}>
-    <p className="sil-label">{t('Career recognition')} / {t(careerRecognition.boeing.source)}</p>
-    <p className="sil-recognition-summary">{t(careerRecognition.boeing.summary)}</p>
-    <div className="sil-recognition-documents">
-      <ul>
-        {careerRecognition.boeing.documents.map((document) => <li key={document.title}>
-          <p className="sil-label">{t(document.program)}</p>
-          <h4>{t(document.title)}</h4>
-          <p>{t(document.summary)}</p>
-        </li>)}
-      </ul>
-      <p className="sil-image-note">{t('Certificate summaries. Signatures and internal operational details omitted.')}</p>
-    </div>
-  </aside>;
+    </figure>
+    <ol className="sil-award-docket">
+      {careerRecognition.boeing.documents.map((document, index) => <li key={document.title}>
+        <div className="sil-award-meta"><span className="sil-label" aria-hidden="true">0{index + 1}</span><p className="sil-label">{t(document.program)}</p></div>
+        <h3>{t(document.title)}</h3>
+        <figure><blockquote><p>“{t(document.excerpt)}”</p></blockquote><figcaption className="sil-label">{t(document.authority)}</figcaption></figure>
+      </li>)}
+    </ol>
+    <p className="sil-image-note">{t('Selected certificate excerpts; omissions marked […]. Signatures and internal operational details omitted. Spanish excerpts are translations.')}</p>
+  </section>;
 }

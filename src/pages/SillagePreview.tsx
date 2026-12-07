@@ -74,7 +74,7 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
             <div>
               <p className="sil-label">{t('Air Force + Boeing / Where I learned it')}</p>
               <h3>{t('Schedules, records,')}<br />{t('and the next change.')}</h3>
-              <div className="sil-career-foundation">{copy.careerFoundation.map((item, index) => <article key={item.organization}><p className="sil-label">{item.years} / {item.organization}</p><h4>{item.role}</h4><p>{item.perspective}</p><CareerRecognition organization={index === 0 ? 'airForce' : 'boeing'} language={language} /></article>)}</div>
+              <div className="sil-career-foundation">{copy.careerFoundation.map((item) => <article key={item.organization}><p className="sil-label">{item.years} / {item.organization}</p><h4>{item.role}</h4><p>{item.perspective}</p></article>)}</div>
             </div>
             <div className="sil-enterprise-cases">
               <p className="sil-label">{t('Enterprise case studies')}</p>
@@ -94,16 +94,16 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
           </div>
         </section>
 
+        <CareerRecognition language={language} />
         <section className="sil-credentials" aria-labelledby="sil-credentials-title">
           <div className="sil-education">
-            <h2 id="sil-credentials-title" className="sil-label">{t('Education, certifications & recognition')}</h2>
+            <h2 id="sil-credentials-title" className="sil-label">{t('Education & certifications')}</h2>
             <h3>{copy.education.institution}</h3>
             <p>{copy.education.program} · {copy.education.pathway}</p>
             <p className="sil-label sil-education-status">{copy.education.status}</p>
           </div>
-          <ul className="sil-credential-list" aria-label={t('Selected certifications & recognition')}>
+          <ul className="sil-credential-list" aria-label={t('Selected certifications')}>
             {copy.selectedCredentials.map((credential) => <li key={`${credential.issuer}-${credential.name}`}><span className="sil-label">{credential.issuer}</span><span>{credential.name}</span></li>)}
-            <li className="sil-credential-honors"><span className="sil-label">{t('Career recognition')}</span><span>{t('USAF performance reviews · Boeing certificates')}</span></li>
           </ul>
         </section>
 

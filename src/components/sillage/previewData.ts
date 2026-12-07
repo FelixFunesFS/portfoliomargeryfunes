@@ -13,10 +13,10 @@ export const careerRecognition = {
     source: 'The Boeing Company',
     summary: '3 Cash Awards + 1 Pride@Boeing recognition',
     documents: [
-      { title: 'Automation tools & leadership', program: 'Boeing Recognition Program · Cash Award', summary: 'Automation tools that streamlined base-level engine management, with recognition for service and leadership.' },
-      { title: 'OQAR automation & continuous improvement', program: 'Boeing Recognition Program · Cash Award', summary: 'OQAR automation processing and C-17 engine-health initiatives that supported continuous improvement and coordination across bases.' },
-      { title: 'Inspection readiness & team coordination', program: 'Boeing Recognition Program · Cash Award', summary: 'Staff coordination and record review for a C-17 engine-management inspection; the certificate includes recognition from the C-17 Chief Engineer.' },
-      { title: 'C-17 Base Level Engine Management Team', program: 'Boeing Recognition Program · Pride@Boeing', summary: 'Outstanding performance and contributions to the team’s 100% rating on its annual assessment.' },
+      { title: 'Automation tools & leadership', program: 'Boeing Recognition Program · Cash Award', excerpt: 'In recognition of your vision and leadership in developing multiple automation tools you are awarded this cash award. Your dedication, pride and commitment is evident in the success of this effort which resulted in a streamlined and efficient process.', authority: 'The Boeing Company' },
+      { title: 'OQAR automation & continuous improvement', program: 'Boeing Recognition Program · Cash Award', excerpt: 'This recognition is for your efforts on the OQAR Automation Processing Initiative, FLEET C-17 Engine Health and Status Initiative, […] and several other continuous improvement initiatives.', authority: 'The Boeing Company' },
+      { title: 'Systems visibility & process improvement', program: 'Boeing Recognition Program · Cash Award', excerpt: 'The ISEMS solution has improved visibility and oversight and has enabled the team to identify process flaws and correct them prior to negatively impacting the customer.', authority: 'C-17 Chief Engineer · The Boeing Company' },
+      { title: 'C-17 Base Level Engine Management Team', program: 'Boeing Recognition Program · Pride@Boeing', excerpt: 'This award is presented to you in recognition of your outstanding performance and invaluable contributions to the C-17 Base Level Engine Management effort. Your skills and efforts in achieving a 100% rating on all PBM measures have contributed immeasurably to our success.', authority: 'The Boeing Company' },
     ],
   },
 };

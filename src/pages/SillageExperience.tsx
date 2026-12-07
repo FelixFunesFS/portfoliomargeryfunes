@@ -4,7 +4,6 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import SillageNavigation from '@/components/sillage/SillageNavigation';
 import EnterpriseFlow from '@/components/sillage/EnterpriseFlow';
-import CareerRecognition from '@/components/sillage/CareerRecognition';
 import { useSillageMotion } from '@/components/sillage/useSillageMotion';
 import { enterpriseProjects } from '@/components/sillage/previewData';
 import { translator } from '@/components/sillage/localization';
@@ -58,7 +57,7 @@ export default function SillageExperience({ language = 'en' }: { language?: Port
             <div><h2 className="sil-kicker">{t('The problem that mattered most')}</h2><p>{t(study.problem)}</p></div>
           </div>
           <div className="sil-detail-story">
-            <div><h2 className="sil-kicker">{t('What I built')}</h2><p>{t(study.solution)}</p><EnterpriseFlow language={language} studyId={study.id} /><CareerRecognition organization="boeing" language={language} /></div>
+            <div><h2 className="sil-kicker">{t('What I built')}</h2><p>{t(study.solution)}</p><EnterpriseFlow language={language} studyId={study.id} /></div>
             <div><h2 className="sil-kicker">{t('Constraints')}</h2><p>{t(study.limitations)}</p></div>
           </div>
         </div>
