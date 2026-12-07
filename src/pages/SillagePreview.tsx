@@ -19,10 +19,7 @@ import fishingPhoto from '@/assets/margery-catch-fish.jpg.asset.json';
 import craterPhoto from '@/assets/crater-rim-peace.jpg.asset.json';
 import profilePhoto from '@/assets/margery-macaws.jpg.asset.json';
 import '@/components/sillage/sillage.css';
-
-function Wordmark() {
-  return <span className="sil-wordmark" aria-hidden="true">{'MARGERY FUNES'.split('').map((letter, index) => <span className={letter === ' ' ? 'sil-glyph sil-space' : 'sil-glyph'} key={index}><span className="sil-ink" data-glyph={letter}>{letter === ' ' ? '\u00a0' : letter}</span></span>)}</span>;
-}
+import { Wordmark } from '@/components/sillage/MobileDirections';
 
 export default function SillagePreview({ language = 'en' }: { language?: PortfolioLanguage }) {
   const t = translator(language);

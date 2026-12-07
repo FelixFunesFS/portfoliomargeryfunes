@@ -671,7 +671,9 @@ html:has(.sillage-preview[data-sil-scroll='smooth']) { scroll-behavior: auto; }
   .sillage-preview .sil-direction-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
   .sillage-preview .sil-direction-actions .sil-control { padding-inline: 0; gap: 10px; margin-right: 20px; text-decoration: underline; text-underline-offset: 5px; }
   .sillage-preview .sil-direction-artifact { margin-top: 24px; }
-  .sillage-preview .sil-direction-artifact img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: hsl(var(--sil-paper)); border: 1px solid hsl(var(--sil-rule)); }
+  .sillage-preview .sil-direction-artifact img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: hsl(var(--sil-paper)); }
+  .sillage-preview[data-mobile-preview='artifact'] .sil-project-image { border: 0; }
+  .sillage-preview .sil-mobile-direction .sil-direction-wordmark { padding: 0; }
   .sillage-preview .sil-direction-artifact figcaption { display: grid; gap: 6px; padding-block: 12px; font-size: 12px; border-bottom: 1px solid hsl(var(--sil-rule)); }
   .sillage-preview .sil-direction-artifact figcaption span:last-child { color: hsl(var(--sil-secondary)); }
   .sillage-preview[data-mobile-preview='artifact'] .sil-direction-story { font-size: 16px; }

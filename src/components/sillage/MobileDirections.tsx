@@ -9,6 +9,10 @@ import { consultingPath, portfolioWork, resumeRoute, type PortfolioLanguage } fr
 
 const fieldStory = 'I spend time on the ground seeing where schedules slip, where handoffs break down, where data gets lost, and where workarounds start. Then I map the edge cases and build focused, resilient tools that reduce manual errors and give teams their time back.';
 
+export function Wordmark() {
+  return <span className="sil-wordmark" aria-hidden="true">{'MARGERY FUNES'.split('').map((letter, index) => <span className={letter === ' ' ? 'sil-glyph sil-space' : 'sil-glyph'} key={index}><span className="sil-ink" data-glyph={letter}>{letter === ' ' ? '\u00a0' : letter}</span></span>)}</span>;
+}
+
 function jumpToSection(event: MouseEvent<HTMLAnchorElement>, id: string) {
   const section = document.getElementById(id);
   if (!section || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -24,7 +28,7 @@ export default function MobileDirections({ variant, language, featured }: { vari
   if (variant === 'editorial' || variant === 'visual') return null;
   const es = language === 'es';
   return <section className="sil-mobile-direction" aria-labelledby="sil-direction-name">
-    <h1 id="sil-direction-name">Margery Funes</h1>
+    {variant === 'bespoke' ? <h1 id="sil-direction-name" className="sil-name sil-direction-wordmark"><span className="sr-only">Margery Funes</span><Wordmark /></h1> : <h1 id="sil-direction-name">Margery Funes</h1>}
     <p className="sil-direction-discipline">{t('UX research + design + engineering').split(' + ').join(' · ')}</p>
     {variant === 'bespoke' && <p className="sil-direction-offering sil-label">{es ? 'Operaciones de campo · Aplicaciones en la nube · Herramientas internas' : 'Field operations · Cloud applications · Internal tools'}</p>}
     <h2>{t('Tools teams run their day on.')}</h2>
