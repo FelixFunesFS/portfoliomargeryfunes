@@ -161,3 +161,8 @@
 # Discipline numbering removed
 - [x] Drop the 01-03 prefixes from the three discipline headings in both portfolio tracks and both languages; remove the now-unused numbering styles.
 - [x] Verify headings, portrait, methods, and deliverables in English and Spanish at 1189 and 390px with no numbering, overflow, or runtime errors; all 60 tests pass.
+
+# Positioning and metadata sync
+- [x] Align static social metadata, bilingual résumé summaries and scopes, and software introductions with field operations, client portals, and custom tools.
+- [x] Remove the software introduction's extra GitHub arrow and let the consolidated engineering discipline use the full content width.
+- [x] Regenerate both two-page résumé PDFs; verify metadata, bilingual pages and downloads on desktop and phone, with no overflow or runtime errors and all 60 tests passing.
