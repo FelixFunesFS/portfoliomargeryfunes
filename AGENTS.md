@@ -21,3 +21,5 @@
 - Keep enterprise workflow diagrams as a compact inline pipeline inside "What I built" on their detail pages only; the homepage C-17 divider carries its bilingual heading over a localized text scrim without photo-wide tinting or scroll-linked text motion, so lettering stays readable and the aircraft imagery keeps its authentic color.
 - Serve dedicated software/AI editions at /engineering and /servicios/engineering with track-aware project links and shared project evidence; technical drill-downs open implementation first so recruiting links land in the intended lens without duplicating claims.
 - Sillage single-source rules: src/components/sillage/AGENTS.md.
+
+- Scope mobile layout comparisons to the mobile-preview query parameter (development defaults to Editorial); keep comparison controls and styling below 700px, so public defaults and desktop layouts remain unchanged.

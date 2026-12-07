@@ -629,3 +629,41 @@ html:has(.sillage-preview[data-sil-scroll='smooth']) { scroll-behavior: auto; }
   .sillage-preview .sil-label { line-height: 1.5; }
   .sillage-preview .sil-project-strip { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* Comparison-only mobile treatments; the published default and desktop stay intact. */
+.sillage-preview .sil-preview-chooser, .sillage-preview .sil-work-compact-name { display: none; }
+@media (max-width: 700px) {
+  .sillage-preview[data-mobile-preview] .sil-preview-chooser { display: grid; grid-template-columns: 1fr 1fr; padding: 8px var(--sil-gutter); gap: 8px; border-bottom: 1px solid hsl(var(--sil-rule)); }
+  .sillage-preview .sil-preview-chooser .sil-control { min-height: 44px; font-size: 13px; border: 1px solid hsl(var(--sil-rule)); }
+  .sillage-preview .sil-preview-chooser [aria-pressed='true'] { background: hsl(var(--sil-ink)); color: hsl(var(--sil-paper)); }
+  .sillage-preview[data-mobile-preview] .sil-hero { padding-top: 18px; }
+  .sillage-preview[data-mobile-preview] .sil-hero-info { gap: 4px; }
+  .sillage-preview[data-mobile-preview] .sil-intro { display: flex; flex-direction: column; padding-block: 36px 44px; }
+  .sillage-preview[data-mobile-preview] .sil-intro > .sil-label { display: none; }
+  .sillage-preview[data-mobile-preview] .sil-intro > h2 { font-size: 42px; line-height: 1.06; margin-top: 0; max-width: 420px; }
+  .sillage-preview[data-mobile-preview][lang='es'] .sil-intro > h2 { font-size: 34px; }
+  .sillage-preview[data-mobile-preview] .sil-intro-offerings { font-size: 13px; line-height: 1.65; margin-top: 16px; max-width: 360px; }
+  .sillage-preview[data-mobile-preview] .sil-intro-copy { margin-top: 22px; }
+  .sillage-preview[data-mobile-preview] .sil-intro-copy > p { font-size: 18px; line-height: 1.6; }
+  .sillage-preview[data-mobile-preview] .sil-verbs,
+  .sillage-preview[data-mobile-preview] .sil-project-strip { display: none; }
+  .sillage-preview[data-mobile-preview='editorial'] .sil-hero-media { display: none; }
+  .sillage-preview[data-mobile-preview='editorial'] .sil-intro-offerings { order: -1; margin: 0 0 18px; color: hsl(var(--sil-secondary)); }
+  .sillage-preview[data-mobile-preview='editorial'] .sil-intro { border-top: 1px solid hsl(var(--sil-rule)); }
+  .sillage-preview[data-mobile-preview='visual'] .sil-hero-media { margin: 12px var(--sil-gutter) 0; }
+  .sillage-preview[data-mobile-preview='visual'] .sil-hero-window { aspect-ratio: 16 / 10; border: 1px solid hsl(var(--sil-rule)); }
+  .sillage-preview[data-mobile-preview='visual'] .sil-hero-media img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+  .sillage-preview[data-mobile-preview='visual'] .sil-hero-media figcaption { padding: 12px 0; gap: 12px; align-items: flex-start; }
+  .sillage-preview[data-mobile-preview='visual'] .sil-hero-media figcaption .sil-label { font-size: 11px; text-transform: none; }
+  .sillage-preview[data-mobile-preview] .sil-work > .sil-section-head { padding-bottom: 24px; gap: 16px; }
+  .sillage-preview[data-mobile-preview] .sil-work > .sil-section-head h2 { font-size: 36px; line-height: 1.05; }
+  .sillage-preview[data-mobile-preview] .sil-work > .sil-section-head h2 br { display: none; }
+  .sillage-preview[data-mobile-preview] .sil-work > .sil-section-head p { font-size: 15px; }
+  .sillage-preview[data-mobile-preview] .sil-work-shortcuts { display: flex; overflow-x: auto; background: hsl(var(--sil-paper)); gap: 0; scrollbar-width: thin; scroll-snap-type: x proximity; }
+  .sillage-preview[data-mobile-preview] .sil-work-shortcut { flex: 0 0 auto; min-height: 52px; width: auto; padding: 12px 16px; scroll-snap-align: start; }
+  .sillage-preview[data-mobile-preview] .sil-work-shortcut-heading { align-items: center; gap: 8px; white-space: nowrap; font-size: 12px; }
+  .sillage-preview[data-mobile-preview] .sil-work-domain,
+  .sillage-preview[data-mobile-preview] .sil-work-shortcut-detail { display: none; }
+  .sillage-preview[data-mobile-preview] .sil-work-compact-name { display: inline; }
+  .sillage-preview[data-mobile-preview] .sil-work-stage { padding-top: 24px; }
+}

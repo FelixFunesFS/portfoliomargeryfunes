@@ -2,7 +2,7 @@
 // MIT notice is retained in src/components/sillage/LICENSE.
 import { useEffect, useRef, useState } from 'react';
 import c17Photo from '@/assets/c17-charleston-hangar.jpg.asset.json';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { ArrowDown, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import SillageNavigation from '@/components/sillage/SillageNavigation';
@@ -27,6 +27,15 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
   const disciplines = t('UX research + design + engineering');
   const offerings = t('Field workflows + cloud applications + internal tools');
   const { hash } = useLocation();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const requestedPreview = searchParams.get('mobile-preview');
+  const mobilePreview = requestedPreview === 'editorial' || requestedPreview === 'visual'
+    ? requestedPreview : import.meta.env.DEV ? 'editorial' : undefined;
+  const choosePreview = (variant: 'editorial' | 'visual') => {
+    const next = new URLSearchParams(searchParams);
+    next.set('mobile-preview', variant);
+    setSearchParams(next, { replace: true, preventScrollReset: true });
+  };
   const selectedProjects = localizedProjects(language);
   const copy = translateData({ careerFoundation, education, funFacts, priorEducation, selectedCredentials, services }, language);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -46,9 +55,13 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
   }, [language, hash]);
 
   return (
-    <div className="sillage-preview" lang={language} id="sil-top" ref={rootRef}>
+    <div className="sillage-preview" lang={language} id="sil-top" ref={rootRef} data-mobile-preview={mobilePreview}>
       <a className="sil-skip" href="#sil-main">{t('Skip to content')}</a>
       <SillageNavigation language={language} />
+      {mobilePreview && <div className="sil-preview-chooser" role="group" aria-label="Mobile layout comparison">
+        <Button variant="ghost" className="sil-control" aria-pressed={mobilePreview === 'editorial'} onClick={() => choosePreview('editorial')}>01 / Editorial</Button>
+        <Button variant="ghost" className="sil-control" aria-pressed={mobilePreview === 'visual'} onClick={() => choosePreview('visual')}>02 / Visual</Button>
+      </div>}
       <main id="sil-main">
         <section className="sil-hero" aria-labelledby="sil-name">
           <h1 id="sil-name" className="sil-name"><span className="sr-only">{t('Margery Funes. UX research, design, and engineering for the tools teams run their day on.')}</span><Wordmark /></h1>
@@ -71,7 +84,7 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
         </section>
 
         <section id="sil-work" className="sil-work" aria-labelledby="sil-work-title">
-          <div className="sil-section sil-section-head"><h2 id="sil-work-title">{t('Selected')}<br />{t('work.')}</h2><p>{t('Four live apps for real businesses. Each one opens with the problem that mattered most and what I decided to do about it.')}</p></div>
+          <div className="sil-section sil-section-head"><h2 id="sil-work-title">{t('Selected')}{' '}<br />{t('work.')}</h2><p>{t('Four live apps for real businesses. Each one opens with the problem that mattered most and what I decided to do about it.')}</p></div>
           <SelectedWork projects={selectedProjects} language={language} />
           <div id="sil-corporate" className="sil-divider">
             <img className="sil-divider-photo" src={c17Photo.url} width={1920} height={1280} loading="lazy" decoding="async" alt={language === 'es' ? 'Dos aviones C-17 de Charleston en un hangar al atardecer.' : 'Two Charleston C-17 aircraft in a hangar at sunset.'} />

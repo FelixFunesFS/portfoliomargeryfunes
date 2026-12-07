@@ -176,3 +176,7 @@
 - [x] Use a scoped deep-blue and neon-lime identity; link the company page from existing portfolio navigation without changing the personal portfolio palette.
 - [x] Keep SAM.gov, CAGE, and UEI details available upon request and distinguish founder experience from MKQ contract past performance.
 - [x] Verify bilingual routes, navigation, procurement details, project links, mobile menu, keyboard access, and responsive layouts.
+
+# Mobile layout comparison
+- [x] Build switchable Editorial and Visual previews for the first three sections, preserving desktop and keeping extra artifacts off the comparison homepage.
+- [x] Verify both options in both languages at phone widths, tab interaction, and unchanged desktop.

@@ -51,7 +51,7 @@ export default function SelectedWork({ projects, language }: { projects: Project
       }}>
         {projects.map((item, i) => (
           <Button variant="ghost" key={item.id} ref={(el) => { tabs.current[i] = el; }} role="tab" id={`sil-work-tab-${item.id}`} aria-controls="sil-work-panel" aria-selected={i === index} tabIndex={i === index ? 0 : -1} className="sil-control sil-work-shortcut" onClick={() => go(i)}>
-            <span className="sil-work-shortcut-heading"><span className="sil-label">0{i + 1}</span><span>{t(item.shortcut.domain)}</span></span>
+            <span className="sil-work-shortcut-heading"><span className="sil-label">0{i + 1}</span><span className="sil-work-domain">{t(item.shortcut.domain)}</span><span className="sil-work-compact-name">{item.title}</span></span>
             <span className="sil-work-shortcut-detail">{t(item.shortcut.detail)}</span>
           </Button>
         ))}
