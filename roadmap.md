@@ -145,3 +145,7 @@
 # C-17 photo heading
 - [x] Move the bilingual enterprise headline onto the C-17 image with a scrim confined to the text area; remove the repeated heading below.
 - [x] Verify photo and heading readability in both languages at 320, 390, 768, and 1189px with no overflow or runtime errors; all 60 existing tests pass.
+
+# Consolidated engineering discipline
+- [x] Combine full-stack development and applied AI into one bilingual discipline, retaining automation and the scripting-to-AI career context.
+- [x] Regenerate both two-page résumé PDFs; verify the three disciplines and explicit applied AI heading in both languages at 320, 390, 768, and 1189px, with no overflow or runtime errors; all 60 tests pass.
