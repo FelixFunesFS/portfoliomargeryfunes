@@ -126,3 +126,8 @@
 # Recognition attribution cleanup
 - [x] State the company name once in the recognition header; cards lead with their title and close with award type plus signing authority; the résumé line drops the award tally.
 - [x] Regenerate both résumé PDFs and verify both tracks and languages at desktop and phone widths; 4 attribution tests pass.
+
+# Introduction and About visual balance
+- [x] Soften the introduction lead to sentence case and tighten the desktop column gap.
+- [x] Place the career story beneath its About heading and group personal facts with the language link alongside.
+- [x] Verify English and Spanish layouts on desktop, tablet, and phone; no horizontal overflow, career story follows its heading, and all 60 existing tests pass.

@@ -127,11 +127,11 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
 
         <section id="sil-about" className="sil-about sil-section" aria-labelledby="sil-about-title">
           <div><p className="sil-label">{t('About / Margery Funes')}</p><h2 id="sil-about-title">{t('Planner first.')}<br />{t('Builder now.')}</h2>
-            <h3 className="sil-kicker sil-facts-title">{t('Off the clock')}</h3>
-            <ul className="sil-facts">{copy.funFacts.map((fact, index) => <li key={fact}><span className="sil-label" aria-hidden="true">0{index + 1}</span><span>{fact}</span></li>)}</ul>
+            <p className="sil-about-story">{t('Before software, I was a C-17 maintenance planner and documentation specialist in the Air Force, then worked on C-17 engine maintenance records with Boeing. The job was keeping maintenance from going overdue and keeping schedules and data accurate while aircraft broke and plans changed. When I saw the same steps repeat, I learned the rules behind them and automated them. I still work that way.')}</p>
           </div>
           <div className="sil-about-copy">
-            <p>{t('Before software, I was a C-17 maintenance planner and documentation specialist in the Air Force, then worked on C-17 engine maintenance records with Boeing. The job was keeping maintenance from going overdue and keeping schedules and data accurate while aircraft broke and plans changed. When I saw the same steps repeat, I learned the rules behind them and automated them. I still work that way.')}</p>
+            <h3 className="sil-kicker sil-facts-title">{t('Off the clock')}</h3>
+            <ul className="sil-facts">{copy.funFacts.map((fact, index) => <li key={fact}><span className="sil-label" aria-hidden="true">0{index + 1}</span><span>{fact}</span></li>)}</ul>
             <div className="sil-about-links"><Link to={portfolioHome(language === 'es' ? 'en' : 'es')} className="sil-text-link" lang={language === 'es' ? 'en' : 'es'}>{language === 'es' ? 'View in English' : 'Servicios en español'} <ArrowUpRight aria-hidden="true" size={18} /></Link></div>
           </div>
           <div className="sil-about-photos" role="region" aria-label={t('Life off the clock')} tabIndex={0}>

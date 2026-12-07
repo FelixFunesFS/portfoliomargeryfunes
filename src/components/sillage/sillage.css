@@ -78,8 +78,8 @@
   .sillage-preview[data-sil-scroll='smooth'] .sil-hero-media figcaption { min-height: 0; overflow: hidden; }
 }
 .sillage-preview .sil-intro > h2 { font-family: 'Sillage Mozilla', Arial, sans-serif; font-weight: 300; font-size: 104px; margin-top: 28px; }
-.sillage-preview .sil-intro-copy { display: grid; grid-template-columns: 1fr 1fr; gap: 120px; margin-top: 48px; }
-.sillage-preview .sil-intro-copy > p:first-child { font-size: 30px; line-height: 1.2; text-transform: uppercase; font-weight: 500; max-width: 500px; }
+.sillage-preview .sil-intro-copy { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; margin-top: 48px; }
+.sillage-preview .sil-intro-copy > p:first-child { font-size: 28px; line-height: 1.35; text-transform: none; font-weight: 600; max-width: 500px; }
 .sillage-preview .sil-intro-copy > p:last-child { max-width: 520px; }
 .sillage-preview .sil-verbs { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 60px; padding-top: 20px; border-top: 1px solid hsl(var(--sil-ink)); }
 .sillage-preview .sil-work > .sil-section-head { padding-top: 0; padding-bottom: 40px; }
@@ -220,7 +220,7 @@
 .sillage-preview .sil-process p { color: hsl(var(--sil-secondary)); }
 .sillage-preview .sil-about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 80px; border-top: 1px solid hsl(var(--sil-rule)); }
 .sillage-preview .sil-about h2 { font-size: 44px; margin-top: 30px; }
-.sillage-preview .sil-about-copy > p + p { margin-top: 24px; }
+.sillage-preview .sil-about-story { margin-top: 24px; max-width: 62ch; }
 .sillage-preview .sil-about-links { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; }
 .sillage-preview .sil-about-photos { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; min-width: 0; }
 .sillage-preview .sil-about-photos figure { min-width: 0; }
@@ -346,8 +346,8 @@ html:has(.sillage-preview[data-sil-scroll='smooth']) { scroll-behavior: auto; }
 .sillage-preview .sil-project-facts dt { color: hsl(var(--sil-secondary)); padding-top: 3px; }
 .sillage-preview .sil-project-facts dd { font-size: 16px; line-height: 1.5; }
 .sillage-preview .sil-feature-more { margin-top: 20px; }
-.sillage-preview .sil-facts-title { margin: 48px 0 0; }
-.sillage-preview .sil-about > div:first-child .sil-facts { max-width: 460px; }
+.sillage-preview .sil-facts-title { margin: 0; }
+.sillage-preview .sil-about-copy .sil-facts { max-width: 460px; }
 .sillage-preview .sil-facts { list-style: none; padding: 0; margin: 12px 0 0; border-top: 1px solid hsl(var(--sil-rule)); }
 .sillage-preview .sil-facts li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid hsl(var(--sil-rule)); }
 .sillage-preview .sil-facts .sil-label { color: hsl(var(--sil-secondary)); }
