@@ -64,7 +64,6 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
           <p className="sil-label">{t('What I do')}</p>
           <h2 id="sil-positioning">{t('Tools teams run their day on.')}</h2>
           <div className="sil-intro-copy">
-            <p>{t('I research, design, and build operational software, client portals, and custom tools designed for real-world conditions.')}</p>
             <p>{t('I spend time on the ground seeing where schedules slip, where handoffs break down, where data gets lost, and where workarounds start. Then I map the edge cases and build focused, resilient tools that reduce manual errors and give teams their time back.')}</p>
           </div>
           <div className="sil-verbs sil-label"><span>{t('Listen')}</span><span>{t('Map')}</span><span>{t('Design')}</span><span>{t('Build')}</span><span>{t('Test')}</span><span>{t('Refine')}</span></div>

@@ -131,3 +131,8 @@
 - [x] Soften the introduction lead to sentence case and tighten the desktop column gap.
 - [x] Place the career story beneath its About heading and group personal facts with the language link alongside.
 - [x] Verify English and Spanish layouts on desktop, tablet, and phone; no horizontal overflow, career story follows its heading, and all 60 existing tests pass.
+
+# Introduction single narrative
+- [x] Drop the taxonomy paragraph that repeated the hero labels; the field-story paragraph stands alone as one readable block above the verbs.
+- [x] Remove the retired English string and its Spanish dictionary entry, and re-scope the introduction styles for the single block.
+- [x] Verify both languages on desktop and phone with no horizontal overflow; all 60 existing tests pass.
