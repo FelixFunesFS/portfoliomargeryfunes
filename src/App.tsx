@@ -29,6 +29,8 @@ const App = () => (
           <Route path="/servicios" element={<SillagePreview language="es" />} />
           <Route path="/resume" element={<SillageResume />} />
           <Route path="/servicios/resume" element={<SillageResume language="es" />} />
+          <Route path="/consulting" element={<MkqConsulting />} />
+          <Route path="/servicios/consulting" element={<MkqConsulting language="es" />} />
           <Route path="/engineering" element={<SillageEngineering />} />
           <Route path="/servicios/engineering" element={<SillageEngineering language="es" />} />
           <Route path="/engineering/work/:projectId" element={<SillageProject track="engineering" />} />

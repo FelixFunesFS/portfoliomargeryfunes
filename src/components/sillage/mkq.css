@@ -196,3 +196,5 @@
 @media (prefers-reduced-motion: reduce) {
   .mkq-consulting .mkq-project-image img { transition: none; }
 }
+.mkq-consulting .mkq-registration, .mkq-consulting .mkq-procurement > * { min-width: 0; }
+.mkq-consulting .mkq-registration .mkq-button { width: 100%; white-space: normal; justify-content: space-between; text-align: left; }

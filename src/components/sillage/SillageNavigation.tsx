@@ -57,6 +57,7 @@ export default function SillageNavigation({ subpage = false, language = 'en', pr
         {!subpage && <Button variant="ghost" className="sil-current-chapter sil-control" onClick={() => setOpen(true)} aria-label={language === 'es' ? 'Abrir capítulos de la página' : 'Open page chapters'} aria-haspopup="dialog"><span aria-hidden="true">/</span><span>{chapters.find(chapter => chapter.id === active)?.label ?? (language === 'es' ? 'Portafolio' : 'Portfolio')}</span><ChevronDown size={14} aria-hidden="true" /></Button>}
         {tracks}
         <Button asChild variant="ghost" className="sil-control sil-resume-nav"><Link to={resumePath(language)} aria-current={resume ? 'page' : undefined}>{language === 'es' ? 'CV' : 'Résumé'}</Link></Button>
+        <Button asChild variant="ghost" className="sil-control sil-resume-nav"><Link to={consultingPath(language)}>MKQ</Link></Button>
         <Link to={languageLink} lang={other} hrefLang={other} className="sil-language sil-label">{languageLabel}</Link>
         <Dialog.Root open={open} onOpenChange={setOpen}>
           <Dialog.Trigger asChild><Button variant="ghost" size="icon" className="sil-menu-toggle sil-control" aria-label={t('Open navigation')}><Menu /></Button></Dialog.Trigger>
@@ -67,6 +68,7 @@ export default function SillageNavigation({ subpage = false, language = 'en', pr
               {tracks}
               <nav aria-label={t('Mobile portfolio navigation')}>{chapters.map(chapter => item(chapter.id, 'sil-control sil-chapter-link', <>{chapter.label}<ArrowUpRight aria-hidden="true" /></>, () => setOpen(false)))}</nav>
               <Button asChild variant="ghost" className="sil-control sil-text-link"><Link to={resumePath(language)} onClick={() => setOpen(false)} aria-current={resume ? 'page' : undefined}>{language === 'es' ? 'Currículum' : 'Résumé'}<ArrowUpRight size={18} aria-hidden="true" /></Link></Button>
+              <Button asChild variant="ghost" className="sil-control sil-text-link"><Link to={consultingPath(language)} onClick={() => setOpen(false)}>MKQ Consulting LLC<ArrowUpRight size={18} aria-hidden="true" /></Link></Button>
               <a href={`mailto:${contactEmail}`} className="sil-email">{contactEmail}</a>
               <a href="https://github.com/felixfunesfs" target="_blank" rel="noopener noreferrer" className="sil-label">GitHub ↗</a>
               <Link to={languageLink} lang={other} hrefLang={other} className="sil-label" onClick={() => setOpen(false)}>{languageLabel} ↗</Link>
