@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import SillageNavigation from '@/components/sillage/SillageNavigation';
-import WorkLayouts from '@/components/sillage/WorkLayouts';
+import SelectedWork from '@/components/sillage/SelectedWork';
 import { useSillageMotion } from '@/components/sillage/useSillageMotion';
 import { approach, careerFoundation, contactEmail, contactLinkedIn, education, enterpriseProjects, funFacts, selectedCredentials, services } from '@/components/sillage/previewData';
 import { localizedProjects, translator, translateData } from '@/components/sillage/localization';
@@ -66,7 +66,7 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
 
         <section id="sil-work" className="sil-work" aria-labelledby="sil-work-title">
           <div className="sil-section sil-section-head"><h2 id="sil-work-title">{t('Selected')}<br />{t('work.')}</h2><p>{t('Four live apps for real businesses. Each one opens with the problem that mattered most and what I decided to do about it.')}</p></div>
-          <WorkLayouts projects={selectedProjects} language={language} />
+          <SelectedWork projects={selectedProjects} language={language} />
           <div className="sil-divider" role="presentation" aria-hidden="true"><p className="sil-divider-line">{t('Before small business software')}</p><p className="sil-divider-line">{t('C-17 schedules and records')}</p></div>
           <div className="sil-enterprise sil-section">
             <div>

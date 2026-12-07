@@ -91,3 +91,8 @@
 # Work layout comparison
 - [x] Correct business names and locations; show only the problem and main decision on cards.
 - [x] Compare Editorial rows and Split index in English and Spanish on desktop and phones; verify motion, reduced motion, selection, and overflow.
+
+# Selected Work domain shortcuts
+- [x] Keep Editorial Rows and replace the layout preview with four bilingual domain shortcuts.
+- [x] Connect smooth anchor navigation and scroll-spy states without hiding any project.
+- [x] Verify English/Spanish navigation, reduced motion, keyboard access, and phone/tablet/desktop layouts.

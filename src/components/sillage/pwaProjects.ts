@@ -13,6 +13,8 @@ export interface PwaProject {
   id: string;
   title: string;
   context: string;
+  /** Non-repetitive domain and technical cue used by the Selected Work shortcut index. */
+  shortcut: { domain: string; detail: string };
   url: string;
   /** Verified sign-in or staff-access page; visitors see the real product without an account. */
   signInUrl: string;
@@ -39,7 +41,7 @@ const soulStudy = caseStudiesData.find((study) => study.id === 6);
 // The Soul Train's result title quotes case study 6; the other titles describe behavior, not measured outcomes.
 export const selectedProjects: PwaProject[] = [
   {
-    id: 'soul-trains', title: "Soul Train’s Eatery", context: "Catering / North Charleston, SC", url: "https://www.soultrainseatery.com", signInUrl: "https://www.soultrainseatery.com/admin/auth", site: "soultrainseatery.com",
+    id: 'soul-trains', title: "Soul Train’s Eatery", context: "Catering / North Charleston, SC", shortcut: { domain: 'Catering & Hospitality', detail: 'Draft persistence & quote workflows' }, url: "https://www.soultrainseatery.com", signInUrl: "https://www.soultrainseatery.com/admin/auth", site: "soultrainseatery.com",
     categories: ['UX Design', 'Systems Architecture', 'Automation', 'PWA & Field'], study: soulStudy, screens: projectScreens["soul-trains"],
     resultTitle: "Quote replies in under 4 hours, down from 24–48",
     role: soulStudy?.myRole.title ?? 'UX research, design, and engineering',
@@ -73,7 +75,7 @@ export const selectedProjects: PwaProject[] = [
     ],
   },
   {
-    id: 'drake', title: "Drake Fitness", context: "Fitness studio / Charleston, SC", url: "https://www.drake.fitness", signInUrl: "https://www.drake.fitness/auth", site: "drake.fitness",
+    id: 'drake', title: "Drake Fitness", context: "Fitness studio / Charleston, SC", shortcut: { domain: 'Fitness & Wellness', detail: 'Front-desk kiosk & booking state' }, url: "https://www.drake.fitness", signInUrl: "https://www.drake.fitness/auth", site: "drake.fitness",
     categories: ['UX Design', 'Systems Architecture', 'Automation', 'PWA & Field'], screens: projectScreens["drake"],
     resultTitle: "Bookings, credits, and check-ins that match",
     role: 'UX research, design, and engineering',
@@ -108,7 +110,7 @@ export const selectedProjects: PwaProject[] = [
     ],
   },
   {
-    id: 'ernest', title: "ContractorPro", context: "Ernest’s Easy Invoices / Charleston, SC", url: "https://contractorchs.com", signInUrl: "https://contractorchs.com/login", site: "contractorchs.com",
+    id: 'ernest', title: "ContractorPro", context: "Ernest’s Easy Invoices / Charleston, SC", shortcut: { domain: 'Trade Contracting', detail: 'Bilingual estimates & offline PDF signing' }, url: "https://contractorchs.com", signInUrl: "https://contractorchs.com/login", site: "contractorchs.com",
     categories: ['UX Design', 'Systems Architecture', 'Automation', 'PWA & Field'], screens: projectScreens["ernest"],
     resultTitle: "The same total on the estimate, the invoice, and the PDF",
     role: 'UX research, design, and engineering',
@@ -143,7 +145,7 @@ export const selectedProjects: PwaProject[] = [
     ],
   },
   {
-    id: 'campout', title: "Melanated Campout", context: "Outdoor event / Atlanta, GA", url: "https://go.melanatedcampout.com", signInUrl: "https://go.melanatedcampout.com/staff", site: "go.melanatedcampout.com",
+    id: 'campout', title: "Melanated Campout", context: "Outdoor event / Atlanta, GA", shortcut: { domain: 'Event Operations', detail: '1,000+ attendee check-in & station sync' }, url: "https://go.melanatedcampout.com", signInUrl: "https://go.melanatedcampout.com/staff", site: "go.melanatedcampout.com",
     categories: ['UX Design', 'Systems Architecture', 'Automation', 'PWA & Field'], screens: projectScreens["campout"],
     resultTitle: "Scans that hold until the signal comes back",
     role: 'UX research, design, and engineering',
