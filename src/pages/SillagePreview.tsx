@@ -7,7 +7,8 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import SillageNavigation from '@/components/sillage/SillageNavigation';
 import SelectedWork from '@/components/sillage/SelectedWork';
-import { resolveMobilePreview } from '@/components/sillage/mobilePreview';
+import { mobilePreviews, resolveMobilePreview, type MobilePreview } from '@/components/sillage/mobilePreview';
+import MobileDirections, { MobileProjectDeck } from '@/components/sillage/MobileDirections';
 import CareerRecognition from '@/components/sillage/CareerRecognition';
 import { useSillageMotion } from '@/components/sillage/useSillageMotion';
 import { careerFoundation, contactEmail, contactLinkedIn, education, enterpriseProjects, funFacts, priorEducation, selectedCredentials, services } from '@/components/sillage/previewData';
@@ -30,7 +31,7 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
   const { hash } = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const mobilePreview = resolveMobilePreview(searchParams.get('mobile-preview'));
-  const choosePreview = (variant: 'editorial' | 'visual') => {
+  const choosePreview = (variant: MobilePreview) => {
     const next = new URLSearchParams(searchParams);
     next.set('mobile-preview', variant);
     setSearchParams(next, { replace: true, preventScrollReset: true });
@@ -57,11 +58,13 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
     <div className="sillage-preview" lang={language} id="sil-top" ref={rootRef} data-mobile-preview={mobilePreview}>
       <a className="sil-skip" href="#sil-main">{t('Skip to content')}</a>
       <SillageNavigation language={language} />
-      {mobilePreview && <div className="sil-preview-chooser" role="group" aria-label="Mobile layout comparison">
-        <Button variant="ghost" className="sil-control" aria-pressed={mobilePreview === 'editorial'} onClick={() => choosePreview('editorial')}>01 / Editorial</Button>
-        <Button variant="ghost" className="sil-control" aria-pressed={mobilePreview === 'visual'} onClick={() => choosePreview('visual')}>02 / Visual</Button>
-      </div>}
+      <div className="sil-preview-chooser" role="group" aria-label={language === 'es' ? 'Comparar diseños móviles' : 'Mobile layout comparison'}>
+        {mobilePreviews.map((variant) => <Button key={variant} variant="ghost" className="sil-control" aria-pressed={mobilePreview === variant} onClick={() => choosePreview(variant)}>
+          {({ editorial: 'Editorial', visual: 'Visual', artifact: language === 'es' ? '01 / Producto' : '01 / Artifact', recruiter: language === 'es' ? '02 / Reclutador' : '02 / Recruiter', bespoke: language === 'es' ? '03 / A medida' : '03 / Bespoke', tracks: language === 'es' ? '04 / Rutas' : '04 / Tracks' })[variant]}
+        </Button>)}
+      </div>
       <main id="sil-main">
+        <MobileDirections variant={mobilePreview} language={language} featured={featured} />
         <section className="sil-hero" aria-labelledby="sil-name">
           <h1 id="sil-name" className="sil-name"><span className="sr-only">{t('Margery Funes. UX research, design, and engineering for the tools teams run their day on.')}</span><Wordmark /></h1>
           <div className="sil-hero-info">
@@ -84,7 +87,8 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
 
         <section id="sil-work" className="sil-work" aria-labelledby="sil-work-title">
           <div className="sil-section sil-section-head"><h2 id="sil-work-title">{t('Selected')}{' '}<br />{t('work.')}</h2><p>{t('Four live apps for real businesses. Each one opens with the problem that mattered most and what I decided to do about it.')}</p></div>
-          <SelectedWork projects={selectedProjects} language={language} />
+          <div className="sil-standard-work"><SelectedWork projects={selectedProjects} language={language} /></div>
+          {mobilePreview === 'recruiter' && <MobileProjectDeck projects={selectedProjects} language={language} />}
           <div id="sil-corporate" className="sil-divider">
             <img className="sil-divider-photo" src={c17Photo.url} width={1920} height={1280} loading="lazy" decoding="async" alt={language === 'es' ? 'Dos aviones C-17 de Charleston en un hangar al atardecer.' : 'Two Charleston C-17 aircraft in a hangar at sunset.'} />
             <div className="sil-divider-copy">

@@ -180,3 +180,7 @@
 # Mobile layout comparison
 - [x] Build switchable Editorial and Visual previews for the first three sections, preserving desktop and keeping extra artifacts off the comparison homepage.
 - [x] Verify both options in both languages at phone widths, tab interaction, and unchanged desktop.
+
+# Four additional mobile review directions
+- [x] Build Artifact, Recruiter deck, Bespoke editorial, and Tracks alongside the existing mobile options, using shared real project evidence.
+- [x] Verify switching, project links, track jumps, bilingual layouts at 320, 390, 394, 700, and 1440px, keyboard selection and reduced motion; 79 tests pass with no runtime errors; save without publishing.

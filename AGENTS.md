@@ -22,4 +22,4 @@
 - Serve dedicated software/AI editions at /engineering and /servicios/engineering with track-aware project links and shared project evidence; technical drill-downs open implementation first so recruiting links land in the intended lens without duplicating claims.
 - Sillage single-source rules: src/components/sillage/AGENTS.md.
 
-- Keep the mobile Editorial/Visual comparison available in production, defaulting to Editorial and recording selections in mobile-preview; scope controls and layout styles below 700px so desktop stays unchanged.
+- Keep the mobile comparison available in production with Editorial, Visual, Artifact, Recruiter, Bespoke, and Tracks selections recorded in mobile-preview, defaulting to Editorial; mobile-only alternatives reuse shared translated project evidence and remain scoped below 700px so desktop stays unchanged.
