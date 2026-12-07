@@ -67,7 +67,7 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
         </section>
 
         <section id="sil-work" className="sil-work" aria-labelledby="sil-work-title">
-          <div className="sil-section sil-section-head"><h2 id="sil-work-title">{t('Selected')}<br />{t('work.')}</h2><p>{t('Five live apps for real businesses. Each one opens with the problem that mattered most and what I decided to do about it.')}</p></div>
+          <div className="sil-section sil-section-head"><h2 id="sil-work-title">{t('Selected')}<br />{t('work.')}</h2><p>{t('Four live apps for real businesses. Each one opens with the problem that mattered most and what I decided to do about it.')}</p></div>
           <div className="sil-filters" role="group" aria-label={t('Filter selected work')}>{disciplines.map((category) => <Button key={category} variant="ghost" className="sil-filter sil-control" aria-pressed={filter === category} onClick={() => setFilter(category)}>{t(category)}</Button>)}</div>
           <p className="sr-only" aria-live="polite">{language === 'es' ? `${projects.length} de ${selectedProjects.length} proyectos` : `Showing ${projects.length} of ${selectedProjects.length} projects`}</p>
           <div className="sil-project-grid">{projects.map((project, index) => <PwaProject language={language} project={project} index={index} key={project.id} />)}</div>

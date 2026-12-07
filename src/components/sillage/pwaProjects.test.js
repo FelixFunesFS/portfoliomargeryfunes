@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import { selectedProjects } from './pwaProjects';
 import { careerFoundation, funFacts } from './previewData';
 
-const ids = ['soul-trains', 'drake', 'rooted', 'ernest', 'campout'];
+const ids = ['soul-trains', 'drake', 'ernest', 'campout'];
 const copyOf = (project) => JSON.stringify({ ...project, study: undefined, screens: project.screens.map(({ alt, caption }) => ({ alt, caption })) });
 
 describe('five highest-impact capabilities per requested PWA', () => {
@@ -11,7 +11,7 @@ describe('five highest-impact capabilities per requested PWA', () => {
       expect(selectedProjects.find((item) => item.id === id)?.highlights).toHaveLength(5);
     });
   }
-  test('the selected roster includes all five requested apps', () => {
+  test('the selected roster includes the four curated small-business apps', () => {
     expect(selectedProjects.map((project) => project.id).sort()).toEqual([...ids].sort());
   });
 });
@@ -58,7 +58,7 @@ describe('background stays true to the owner’s account', () => {
 });
 
 describe('live app links open the real sign-in pages', () => {
-  const expected = { 'soul-trains': 'https://www.soultrainseatery.com/admin/auth', drake: 'https://www.drake.fitness/auth', rooted: 'https://www.rootedinthesouthwellness.com/portal/login', ernest: 'https://contractorchs.com/login', campout: 'https://go.melanatedcampout.com/staff' };
+  const expected = { 'soul-trains': 'https://www.soultrainseatery.com/admin/auth', drake: 'https://www.drake.fitness/auth', ernest: 'https://contractorchs.com/login', campout: 'https://go.melanatedcampout.com/staff' };
   for (const [id, url] of Object.entries(expected)) test(`${id} links to its sign-in page`, () => {
     expect(selectedProjects.find((project) => project.id === id)?.signInUrl).toBe(url);
   });
