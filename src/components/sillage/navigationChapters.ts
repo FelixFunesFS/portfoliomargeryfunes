@@ -2,7 +2,7 @@ import type { PortfolioLanguage, PortfolioTrack } from './portfolioRoutes';
 
 export function navigationChapters(language: PortfolioLanguage, track: PortfolioTrack) {
   const es = language === 'es';
-  return [
+  const chapters = [
     { id: 'work', label: es ? 'Pequeñas empresas' : 'Small Business', sections: ['sil-work'] },
     { id: 'corporate', label: es ? 'Corporativo y defensa' : 'Corporate & Defense', sections: ['sil-corporate'] },
     { id: 'recognition', label: es ? 'Reconocimientos' : 'Recognition', sections: ['sil-recognition'] },
@@ -11,6 +11,8 @@ export function navigationChapters(language: PortfolioLanguage, track: Portfolio
     ...(track === 'ux' ? [{ id: 'about', label: es ? 'Sobre mí' : 'About', sections: ['sil-about'] }] : []),
     { id: 'contact', label: es ? 'Contacto' : 'Contact', sections: ['sil-contact'] },
   ];
+  // The jump target is the first measured section, so highlighting and jumping always agree.
+  return chapters.map(chapter => ({ ...chapter, target: chapter.sections[0] }));
 }
 
 /** Use measured section positions, not data order: tracks have different reading sequences. */

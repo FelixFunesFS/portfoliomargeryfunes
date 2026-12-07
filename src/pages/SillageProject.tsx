@@ -9,7 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import SillageNavigation from '@/components/sillage/SillageNavigation';
 import { localizedProjects, translator } from '@/components/sillage/localization';
 import { portfolioHome, portfolioWork, type PortfolioTrack, type PortfolioLanguage } from '@/components/sillage/portfolioRoutes';
-import { engineeringProjectIds } from '@/components/sillage/engineeringData';
+import { trackProjects } from '@/components/sillage/engineeringData';
 import type { ProjectScreen } from '@/components/sillage/projectScreens';
 import '@/components/sillage/sillage.css';
 
@@ -30,7 +30,7 @@ function Screen({ screen, lead = false, language = 'en' }: { screen: ProjectScre
 /** Drill-down for one project: result, real screens, then decisions, edge cases, journey, and what was built. */
 export default function SillageProject({ language = 'en', track = 'ux' }: { language?: PortfolioLanguage; track?: PortfolioTrack }) {
   const t = translator(language);
-  const selectedProjects = localizedProjects(language).filter(project => track === 'ux' || engineeringProjectIds.some(id => id === project.id));
+  const selectedProjects = trackProjects(localizedProjects(language), track);
   const { projectId } = useParams();
   const rootRef = useRef<HTMLDivElement>(null);
   const [motionPaused, setMotionPaused] = useState(false);
@@ -39,12 +39,10 @@ export default function SillageProject({ language = 'en', track = 'ux' }: { lang
   const project = selectedProjects[index];
   useEffect(() => {
     if (!project) return;
-    const oldTitle = document.title;
     const oldLanguage = document.documentElement.lang;
     document.documentElement.lang = language;
-    document.title = `${project.resultTitle} | ${project.title} | Margery Funes`;
     window.scrollTo(0, 0);
-    return () => { document.title = oldTitle; document.documentElement.lang = oldLanguage; };
+    return () => { document.documentElement.lang = oldLanguage; };
   }, [projectId, language, track]);
   if (!project) return <Navigate to={portfolioHome(language, track)} replace />;
 

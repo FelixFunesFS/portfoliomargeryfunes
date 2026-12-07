@@ -1,0 +1,298 @@
+{
+ "en": {
+  "consulting": {
+   "dates": "2021–Present",
+   "organization": "MKQ Consulting LLC",
+   "projects": [
+    {
+     "context": "Catering / North Charleston, SC",
+     "id": "soul-trains",
+     "result": "Quote replies in under 4 hours, down from 24–48",
+     "summary": "Connect the first inquiry to the estimate, payment schedule, and the team delivering the event.",
+     "title": "Soul Train’s Eatery",
+     "url": "https://margeryfunes.com/work/soul-trains"
+    },
+    {
+     "context": "Fitness studio / Charleston, SC",
+     "id": "drake",
+     "result": "Bookings, credits, and check-ins that match",
+     "summary": "Bring booking, attendance, billing, and coached training into one connected studio experience.",
+     "title": "Drake Fitness",
+     "url": "https://margeryfunes.com/work/drake"
+    },
+    {
+     "context": "Ernest’s Easy Invoices / Charleston, SC",
+     "id": "ernest",
+     "result": "The same total on the estimate, the invoice, and the PDF",
+     "summary": "Connect itemized estimates, bilingual documents, customer decisions, and outstanding balances.",
+     "title": "ContractorPro",
+     "url": "https://margeryfunes.com/work/ernest"
+    },
+    {
+     "context": "Outdoor event / Atlanta, GA",
+     "id": "campout",
+     "result": "Scans that hold until the signal comes back",
+     "summary": "Connect attendee credentials, station scanning, equipment custody, and event reporting.",
+     "title": "Melanated Campout",
+     "url": "https://margeryfunes.com/work/campout"
+    }
+   ],
+   "role": "UX research + design + engineering",
+   "scope": "I research, design, and build field operations software, cloud applications, and internal tools for small businesses and event teams."
+  },
+  "credentials": [
+   {
+    "issuer": "Google",
+    "name": "UX Design"
+   },
+   {
+    "issuer": "Google",
+    "name": "UX Research & Test Early Designs"
+   },
+   {
+    "issuer": "IBM",
+    "name": "Full Stack Software Developer"
+   },
+   {
+    "issuer": "IBM",
+    "name": "AI Developer"
+   }
+  ],
+  "education": [
+   {
+    "institution": "Western Governors University",
+    "program": "Software Engineering · Bachelor’s-to-master’s pathway",
+    "status": "Currently enrolled · In progress"
+   },
+   {
+    "institution": "Community College of the Air Force",
+    "program": "AAS, Maintenance Production Management",
+    "status": "Awarded 2009"
+   }
+  ],
+  "email": "envision@mkqconsulting.com",
+  "github": "https://github.com/felixfunesfs",
+  "labels": {
+   "clients": "Selected client engagements",
+   "current": "Current",
+   "download": "Download PDF",
+   "education": "Education & certifications",
+   "experience": "Professional experience",
+   "portfolio": "Back to portfolio",
+   "recognition": "Career recognition",
+   "resume": "Résumé",
+   "skills": "Capabilities"
+  },
+  "linkedin": "https://www.linkedin.com/in/felixfunes",
+  "location": "Charleston, South Carolina",
+  "name": "Margery Funes",
+  "previous": [
+   {
+    "organization": "DOD / Boeing Contract",
+    "outcomes": [
+     "$2M saved over 5 years by preventing lease overpayment",
+     "GUI entry reduced from ~2.5 hours to under 30 seconds"
+    ],
+    "perspective": "Rule-based workflow automation, movement, documentation, and trend analysis for F117 engines valued at $7.6M each. I automated recurring manual steps to improve accuracy and reduce delays, including engine-cycle processing that helped avoid overpayment on leased engines.",
+    "role": "Senior Systems Analyst, C-17 engines",
+    "years": "2009–2021"
+   },
+   {
+    "organization": "U.S. Air Force",
+    "outcomes": [],
+    "perspective": "Production control and documentation for a worldwide C-17 fleet valued at $10.8B. I coordinated maintenance schedules and managed configuration and records for 9,964 special inspections. I also helped plan what was then the largest C-17 fleet departure in history and supported joint humanitarian operations with U.S. embassies, the Pentagon, and the State Department.",
+    "role": "C-17 maintenance planner and documentation specialist",
+    "years": "2001–2009"
+   }
+  ],
+  "recognition": [
+   {
+    "organization": "U.S. Air Force performance review",
+    "text": "Known for making the seemingly impossible possible."
+   },
+   {
+    "organization": "The Boeing Company",
+    "text": "Cash awards and Pride@Boeing recognition for automation tools, OQAR processing, systems visibility, and base-level engine management."
+   }
+  ],
+  "skills": [
+   {
+    "methods": [
+     "User interviews",
+     "Journey mapping",
+     "Usability testing"
+    ],
+    "title": "UX Research"
+   },
+   {
+    "methods": [
+     "User flows",
+     "Prototyping",
+     "Design systems"
+    ],
+    "title": "UX Design"
+   },
+   {
+    "methods": [
+     "React & TypeScript",
+     "APIs & databases",
+     "Python & scripting",
+     "Workflow automation",
+     "AI integration"
+    ],
+    "title": "Full-Stack & Applied AI Engineering"
+   }
+  ],
+  "summary": "I research, design, and build field operations software, cloud applications, and internal tools through MKQ Consulting LLC. My background in C-17 maintenance planning and Boeing engine-record automation informs how I work with complex workflows, data, and small teams.",
+  "title": "UX research + design + engineering",
+  "website": "https://margeryfunes.com"
+ },
+ "es": {
+  "consulting": {
+   "dates": "2021–Actualidad",
+   "organization": "MKQ Consulting LLC",
+   "projects": [
+    {
+     "context": "Catering / North Charleston, Carolina del Sur",
+     "id": "soul-trains",
+     "result": "Respuestas a cotizaciones en menos de 4 horas, frente a 24–48",
+     "summary": "Conectar la primera consulta con el presupuesto, el calendario de pagos y el equipo que realiza el evento.",
+     "title": "Soul Train’s Eatery",
+     "url": "https://margeryfunes.com/servicios/work/soul-trains"
+    },
+    {
+     "context": "Estudio de fitness / Charleston, Carolina del Sur",
+     "id": "drake",
+     "result": "Reservas, créditos y asistencia que coinciden",
+     "summary": "Unir reservas, asistencia, facturación y entrenamiento guiado en una experiencia conectada.",
+     "title": "Drake Fitness",
+     "url": "https://margeryfunes.com/servicios/work/drake"
+    },
+    {
+     "context": "Ernest’s Easy Invoices / Charleston, Carolina del Sur",
+     "id": "ernest",
+     "result": "El mismo total en el presupuesto, la factura y el PDF",
+     "summary": "Conectar presupuestos detallados, documentos bilingües, decisiones del cliente y saldos pendientes.",
+     "title": "ContractorPro",
+     "url": "https://margeryfunes.com/servicios/work/ernest"
+    },
+    {
+     "context": "Evento al aire libre / Atlanta, GA",
+     "id": "campout",
+     "result": "Escaneos que se conservan hasta recuperar la señal",
+     "summary": "Conectar credenciales, escaneos por estación, custodia de equipos e informes del evento.",
+     "title": "Melanated Campout",
+     "url": "https://margeryfunes.com/servicios/work/campout"
+    }
+   ],
+   "role": "Investigación UX + diseño + ingeniería",
+   "scope": "Investigo, diseño y desarrollo software para operaciones de campo, aplicaciones en la nube y herramientas internas para pequeños negocios y equipos de eventos."
+  },
+  "credentials": [
+   {
+    "issuer": "Google",
+    "name": "Diseño UX"
+   },
+   {
+    "issuer": "Google",
+    "name": "Investigación UX y evaluación de diseños iniciales"
+   },
+   {
+    "issuer": "IBM",
+    "name": "Desarrollo de software full stack"
+   },
+   {
+    "issuer": "IBM",
+    "name": "Desarrollo de inteligencia artificial"
+   }
+  ],
+  "education": [
+   {
+    "institution": "Western Governors University",
+    "program": "Ingeniería de software · Trayectoria de licenciatura a maestría",
+    "status": "Actualmente matriculada · En curso"
+   },
+   {
+    "institution": "Community College of the Air Force",
+    "program": "AAS en Gestión de Producción de Mantenimiento",
+    "status": "Título obtenido en 2009"
+   }
+  ],
+  "email": "envision@mkqconsulting.com",
+  "github": "https://github.com/felixfunesfs",
+  "labels": {
+   "clients": "Proyectos de clientes seleccionados",
+   "current": "Actualidad",
+   "download": "Descargar PDF",
+   "education": "Formación y certificaciones",
+   "experience": "Experiencia profesional",
+   "portfolio": "Volver al portafolio",
+   "recognition": "Reconocimiento profesional",
+   "resume": "Currículum",
+   "skills": "Competencias"
+  },
+  "linkedin": "https://www.linkedin.com/in/felixfunes",
+  "location": "Charleston, Carolina del Sur",
+  "name": "Margery Funes",
+  "previous": [
+   {
+    "organization": "Contrato DOD / Boeing",
+    "outcomes": [
+     "$2 millones ahorrados en 5 años al evitar sobrepagos de motores arrendados",
+     "Entrada en GUI reducida de ~2,5 horas a menos de 30 segundos"
+    ],
+    "perspective": "Automatización basada en reglas, movimiento, documentación y análisis de tendencias de motores F117 valorados en 7,6 millones de dólares cada uno. Automaticé pasos manuales recurrentes para mejorar la precisión y reducir retrasos, incluido el procesamiento de ciclos de motor que ayudó a evitar sobrepagos por motores arrendados.",
+    "role": "Analista sénior de sistemas, motores del C-17",
+    "years": "2009–2021"
+   },
+   {
+    "organization": "Fuerza Aérea de EE. UU.",
+    "outcomes": [],
+    "perspective": "Control de producción y documentación de una flota mundial de C-17 valorada en 10.800 millones de dólares. Coordiné los horarios de mantenimiento y gestioné la configuración y los registros de 9.964 inspecciones especiales. También ayudé a planificar la que entonces era la mayor salida de una flota de C-17 de la historia y apoyé operaciones humanitarias conjuntas con embajadas de EE. UU., el Pentágono y el Departamento de Estado.",
+    "role": "Planificación de mantenimiento y documentación del C-17",
+    "years": "2001–2009"
+   }
+  ],
+  "recognition": [
+   {
+    "organization": "Evaluación de desempeño de la Fuerza Aérea de EE. UU.",
+    "text": "Reconocida por hacer posible lo que parecía imposible."
+   },
+   {
+    "organization": "The Boeing Company",
+    "text": "Premios económicos y reconocimiento Pride@Boeing por herramientas de automatización, el procesamiento OQAR, la visibilidad de sistemas y la gestión de motores en las bases."
+   }
+  ],
+  "skills": [
+   {
+    "methods": [
+     "Entrevistas con usuarios",
+     "Mapeo de recorridos",
+     "Pruebas de usabilidad"
+    ],
+    "title": "Investigación UX"
+   },
+   {
+    "methods": [
+     "Flujos de usuario",
+     "Prototipos",
+     "Sistemas de diseño"
+    ],
+    "title": "Diseño UX"
+   },
+   {
+    "methods": [
+     "React & TypeScript",
+     "APIs y bases de datos",
+     "Python y scripts",
+     "Automatización de procesos",
+     "Integración de IA"
+    ],
+    "title": "Ingeniería full stack e IA aplicada"
+   }
+  ],
+  "summary": "Investigo, diseño y desarrollo software para operaciones de campo, aplicaciones en la nube y herramientas internas a través de MKQ Consulting LLC. Mi experiencia en planificación de mantenimiento del C-17 y automatización de registros de motores en Boeing orienta mi trabajo con flujos complejos, datos y equipos pequeños.",
+  "title": "Investigación UX + diseño + ingeniería",
+  "website": "https://margeryfunes.com"
+ }
+}

@@ -45,6 +45,8 @@ def footer(canvas, doc):
 
 out = ROOT / 'public/downloads'
 out.mkdir(parents=True, exist_ok=True)
+# Publishing compares this snapshot to the live résumé data and stops if the PDFs are stale.
+(out / 'resume-source.json').write_text(json.dumps(data, ensure_ascii=False, sort_keys=True, indent=1) + '\n')
 for language, d in data.items():
     story = [para(d['name'], 'name'), para(d['title'], 'title'),
              para(f"{d['location']} | {d['email']} | margeryfunes.com", 'meta'),
@@ -54,7 +56,7 @@ for language, d in data.items():
              para(d['consulting']['role'], 'meta'), para(d['consulting']['scope']),
              para(d['labels']['clients'], 'section')]
     for project in d['consulting']['projects']:
-        link = f"{d['website']}{'/servicios' if language == 'es' else ''}/work/{project['id']}"
+        link = project['url']  # resolved by the site's own route helpers
         heading = Paragraph(f'<a href="{link}"><b>{escape(project["title"])}</b></a>', styles['entry'])
         story.append(KeepTogether([heading, para(project['context'], 'meta'), para(f"{project['result']}. {project['summary']}"), Spacer(1, 7)]))
     story.append(PageBreak())

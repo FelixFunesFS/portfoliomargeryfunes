@@ -1,9 +1,15 @@
 import { careerFoundation, careerRecognition, contactEmail, contactLinkedIn, education, enterpriseProjects, priorEducation, selectedCredentials, services } from './previewData';
 import { localizedProjects, translateData, translator } from './localization';
-import type { PortfolioLanguage } from './portfolioRoutes';
+import { absoluteUrl, portfolioWork, type PortfolioLanguage } from './portfolioRoutes';
+import { leaseSavingsOutcome } from '@/data/caseStudies/caseStudy2';
+import { guiEntryOutcome } from '@/data/caseStudies/caseStudy5';
+
+/** Selected by identity, not wording; each must still appear in its study's Results. */
+export const resumeEnterpriseOutcomes = [leaseSavingsOutcome, guiEntryOutcome];
+if (!resumeEnterpriseOutcomes.every(outcome => enterpriseProjects.some(study => study.keyOutcomes.includes(outcome)))) throw new Error('A résumé outcome is missing from its case study Results.');
 
 export const consultingEmployer = 'MKQ Consulting LLC';
-export const resumePath = (language: PortfolioLanguage) => language === 'es' ? '/servicios/resume' : '/resume';
+export { resumeRoute as resumePath } from './portfolioRoutes';
 export const resumeDownload = (language: PortfolioLanguage) => `/downloads/margery-funes-resume-${language}.pdf`;
 
 /** Shared by the reading page and the prebuilt PDFs; current engagements are not employers. */
@@ -39,12 +45,12 @@ export function resumeData(language: PortfolioLanguage) {
       role: t('UX research + design + engineering'),
       dates: es ? '2021–Actualidad' : '2021–Present',
       scope: t('I research, design, and build field operations software, cloud applications, and internal tools for small businesses and event teams.'),
-      projects: projects.map(project => ({ id: project.id, title: project.title, context: project.context, result: project.resultTitle, summary: project.summary })),
+      projects: projects.map(project => ({ id: project.id, url: absoluteUrl(portfolioWork(language, project.id)), title: project.title, context: project.context, result: project.resultTitle, summary: project.summary })),
     },
     previous: [...data.careerFoundation].reverse().map((item, index) => ({
       ...item,
       outcomes: index === 0
-        ? enterpriseProjects.filter(study => [2, 5].includes(study.id)).flatMap(study => study.keyOutcomes.filter(outcome => outcome.includes('$2M') || outcome.includes('30 seconds'))).map(t)
+        ? resumeEnterpriseOutcomes.map(t)
         : [],
     })),
     education: [

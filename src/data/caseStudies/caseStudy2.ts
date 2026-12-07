@@ -1,6 +1,9 @@
 
 import { CaseStudy } from '@/types/caseStudy';
 
+/** Approved result shared by Results and the résumé. */
+export const leaseSavingsOutcome = '$2M saved over 5 years by preventing lease overpayment';
+
 export const caseStudy2: CaseStudy = {
   id: 2,
   title: "OQAR Data Extraction Automation",
@@ -20,7 +23,7 @@ export const caseStudy2: CaseStudy = {
     "62% faster processing",
     "25% accuracy improvement",
     "Engine-cycle records processed without manual transcription",
-    "$2M saved over 5 years by preventing lease overpayment"
+    leaseSavingsOutcome
   ],
   assumptions: "Needed to work offline with existing legacy systems.",
   limitations: "Could not integrate third-party tools due to security constraints.",

@@ -5,7 +5,7 @@ import { ArrowDown, ArrowUpRight, Pause, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import SillageNavigation from '@/components/sillage/SillageNavigation';
 import CareerRecognition from '@/components/sillage/CareerRecognition';
-import { engineeringCopy, engineeringProjectIds } from '@/components/sillage/engineeringData';
+import { engineeringCopy, trackProjects } from '@/components/sillage/engineeringData';
 import { careerFoundation, contactEmail, contactLinkedIn, education, enterpriseProjects, priorEducation, selectedCredentials, services } from '@/components/sillage/previewData';
 import { localizedProjects, translateData, translator } from '@/components/sillage/localization';
 import { portfolioExperience, portfolioWork, type PortfolioLanguage } from '@/components/sillage/portfolioRoutes';
@@ -17,23 +17,22 @@ export default function SillageEngineering({ language = 'en' }: { language?: Por
   const { hash } = useLocation();
   const t = translator(language);
   const projects = localizedProjects(language);
-  const selected = engineeringProjectIds.flatMap(id => projects.filter(project => project.id === id));
+  const selected = trackProjects(projects, 'engineering');
   const copy = translateData({ careerFoundation, education, priorEducation, selectedCredentials, services }, language);
   const rootRef = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
   useSillageMotion(rootRef, paused, `engineering-${language}`);
   useEffect(() => {
-    const oldTitle = document.title;
     const oldLanguage = document.documentElement.lang;
-    document.title = `Margery Funes | ${c.title}`;
     document.documentElement.lang = language;
     const frame = requestAnimationFrame(() => {
       const target = hash ? document.getElementById(hash.slice(1)) : null;
       if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
     });
-    return () => { cancelAnimationFrame(frame); document.title = oldTitle; document.documentElement.lang = oldLanguage; };
+    return () => { cancelAnimationFrame(frame); document.documentElement.lang = oldLanguage; };
   }, [language, c.title, hash]);
-  const lead = selected[0]?.screens[1] ?? selected[0]?.screens[0];
+  const leadProject = selected[0];
+  const lead = leadProject?.screens[1] ?? leadProject?.screens[0];
   return <div className="sillage-preview sil-software" lang={language} id="sil-top" ref={rootRef}>
     <a className="sil-skip" href="#sil-main">{t('Skip to content')}</a>
     <SillageNavigation language={language} track="engineering" />
@@ -43,7 +42,7 @@ export default function SillageEngineering({ language = 'en' }: { language?: Por
         <h1 id="sil-software-title">{c.title}</h1>
         <div className="sil-software-intro"><p>{c.intro}</p><div className="sil-project-actions"><a href="#sil-work" className="sil-text-link">{t('Work')}<ArrowDown size={18} aria-hidden="true" /></a><a href="https://github.com/felixfunesfs" target="_blank" rel="noopener noreferrer" className="sil-text-link">GitHub</a><Button variant="ghost" size="icon" className="sil-control sil-motion-toggle" title={paused ? t('Resume animations') : t('Pause animations')} aria-label={paused ? t('Resume animations') : t('Pause animations')} aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? <Play size={18} /> : <Pause size={18} />}</Button></div></div>
       </section>
-      {lead && <figure className="sil-software-media"><a href={portfolioWork(language, 'soul-trains', 'engineering')}><img src={lead.src} alt={lead.alt} {...{ fetchpriority: 'high' }} /></a><figcaption className="sil-label">Soul Train’s Eatery / {lead.caption}{lead.sampleData && ` ${c.sample}`}</figcaption></figure>}
+      {lead && <figure className="sil-software-media"><a href={portfolioWork(language, leadProject.id, 'engineering')}><img src={lead.src} alt={lead.alt} {...{ fetchpriority: 'high' }} /></a><figcaption className="sil-label">{leadProject.title} / {lead.caption}{lead.sampleData && ` ${c.sample}`}</figcaption></figure>}
       <section id="sil-work" className="sil-section" aria-labelledby="sil-software-work">
         <div className="sil-section-head"><h2 id="sil-software-work">{c.work}</h2><p>{c.workIntro}</p></div>
         <div className="sil-software-grid">{selected.map((project, index) => <article className="sil-software-project" key={project.id}>

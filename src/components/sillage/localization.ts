@@ -1,5 +1,5 @@
 import type { PortfolioLanguage } from './portfolioRoutes';
-import { selectedProjects, type PwaProject } from './pwaProjects';
+import { quoteResult, selectedProjects, type PwaProject } from './pwaProjects';
 
 /** Authored Spanish copy; the English evidence dataset remains the source for facts and screens. */
 const spanish: Record<string, string> = {
@@ -156,7 +156,7 @@ export function translateData<T>(value: T, language: PortfolioLanguage): T {
 type ProjectCopy = Pick<PwaProject, 'context' | 'resultTitle' | 'role' | 'intro' | 'problemShort' | 'problem' | 'decisions' | 'edgeCases' | 'journey' | 'status' | 'summary' | 'highlights'>;
 const spanishProjects: Record<string, ProjectCopy> = {
   'soul-trains': {
-    context: 'Catering / North Charleston, Carolina del Sur', resultTitle: 'Respuestas a cotizaciones en menos de 4 horas, frente a 24–48', role: 'Investigación UX, diseño e ingeniería',
+    context: 'Catering / North Charleston, Carolina del Sur', resultTitle: quoteResult('es'), role: 'Investigación UX, diseño e ingeniería',
     intro: 'Investigué cómo el negocio atendía solicitudes de catering, diseñé los flujos para clientes y personal y desarrollé la aplicación. Aquí explico las decisiones de desarrollo.',
     problemShort: 'Una solicitud de catering sigue cambiando después de enviarse y tres grupos necesitan la versión actual.',
     problem: 'Después de enviar una solicitud, pueden cambiar la cantidad de invitados, el menú o la fecha. El cliente, la dueña y el personal necesitan la versión actual, y deben distinguir una propuesta aprobada de una propuesta pagada.',
@@ -315,11 +315,22 @@ const spanishProjects: Record<string, ProjectCopy> = {
   },
 };
 
+/** Spanish screen descriptions keyed by each screen's stable key, translated from its own English description. */
+export const spanishScreens: Record<string, { alt: string; caption: string }> = {
+  'soul-admin': { alt: 'Panel de administración de Soul Train’s Eatery con nuevas solicitudes de cotización y próximos eventos, con estado, pago, número de factura y total', caption: 'El panel de la dueña: solicitudes nuevas arriba y luego cada evento con su estado de aprobación y de pago lado a lado.' },
+  'soul-quote': { alt: 'Paso uno de seis del formulario de cotización de Soul Train’s Eatery, que pide nombre, correo y teléfono', caption: 'El formulario de cotización de seis pasos que completan los clientes.' },
+  'drake-kiosk': { alt: 'Tableta de recepción de Drake Fitness con las clases del día y los nombres de los miembros para tocar', caption: 'La tableta de recepción. Solo clases y nombres, sin datos de facturación ni de salud.' },
+  'drake-schedule': { alt: 'Horario semanal de Drake Fitness con clases presenciales y por Zoom que los miembros reservan con un toque', caption: 'El horario semanal desde el que reservan los miembros.' },
+  'rooted-portal': { alt: 'Portal de miembros de Rooted in the South con cinco sesiones disponibles, tres acumuladas, dos reservadas y las próximas visitas', caption: 'El portal de miembros: sesiones disponibles, lo acumulado y lo reservado.' },
+  'ernest-estimate': { alt: 'Presupuesto de ContractorPro solo de mano de obra, con materiales como referencia y fuera del total', caption: 'Un presupuesto solo de mano de obra. Los materiales aparecen como referencia y quedan fuera del total.' },
+  'ernest-sign-in': { alt: 'Pantalla de inicio de sesión de ContractorPro con selector de inglés y español', caption: 'Inicio de sesión, en inglés o en español.' },
+  'campout-equipment': { alt: 'Centro de equipos del personal de Melanated Campout con carritos de golf y radios prestados, totales del día y quién tiene cada artículo', caption: 'El centro de equipos: qué está prestado, quién lo tiene y por cuánto tiempo.' },
+  'campout-stations': { alt: 'Selector de estaciones con opciones para comidas, bebidas, audífonos, carritos de golf, radios, riñoneras, camisetas, entrada principal y búsqueda de pulseras', caption: 'El personal elige su estación y cada una abre su propia pantalla de escaneo.' },
+  'campout-check-in': { alt: 'Pantalla de registro de Melanated Campout en un teléfono, con búsqueda de inscripción', caption: 'Registro de asistentes en un teléfono.' },
+};
+
 export function localizedProjects(language: PortfolioLanguage): PwaProject[] {
   if (language === 'en') return selectedProjects;
-  return selectedProjects.map(project => ({ ...project, ...spanishProjects[project.id], screens: project.screens.map((screen, index) => ({
-    ...screen,
-    alt: `${project.title}: ${index === 0 ? 'pantalla operativa' : 'pantalla de la aplicación'}${screen.sampleData ? ', datos de ejemplo' : ''}`,
-    caption: `${project.title} / ${index === 0 ? 'Vista operativa' : 'Recorrido en la aplicación'}`,
-  })) }));
+  // Facts (id, URLs, screens' files, sample-data flags) stay English-sourced; only authored copy is overridden.
+  return selectedProjects.map(project => ({ ...project, ...spanishProjects[project.id], screens: project.screens.map(screen => ({ ...screen, ...spanishScreens[screen.key] })) }));
 }

@@ -12,12 +12,10 @@ import '@/components/sillage/resume.css';
 export default function SillageResume({ language = 'en' }: { language?: PortfolioLanguage }) {
   const data = resumeData(language);
   useEffect(() => {
-    const title = document.title;
     const lang = document.documentElement.lang;
-    document.title = `${data.name} | ${data.labels.resume}`;
     document.documentElement.lang = language;
     window.scrollTo(0, 0);
-    return () => { document.title = title; document.documentElement.lang = lang; };
+    return () => { document.documentElement.lang = lang; };
   }, [language, data.name, data.labels.resume]);
   const download = <Button asChild variant="ghost" className="sil-control sil-text-link"><a href={resumeDownload(language)} download>{data.labels.download}<Download size={18} aria-hidden="true" /></a></Button>;
   return <div className="sillage-preview sil-resume-page" lang={language} id="sil-top">

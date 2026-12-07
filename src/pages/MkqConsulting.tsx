@@ -61,22 +61,15 @@ export default function MkqConsulting({ language = 'en' }: { language?: Portfoli
   const mailto = `mailto:${mkqCompany.email}?subject=${encodeURIComponent(c.contact.subject)}`;
 
   useEffect(() => {
-    const previousTitle = document.title;
     const previousLanguage = document.documentElement.lang;
-    const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-    const previousDescription = description?.content;
-    document.title = c.metadataTitle;
     document.documentElement.lang = language;
-    if (description) description.content = c.metadataDescription;
     const frame = requestAnimationFrame(() => {
       const target = hash ? document.getElementById(hash.slice(1)) : null;
       if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
     });
     return () => {
       cancelAnimationFrame(frame);
-      document.title = previousTitle;
       document.documentElement.lang = previousLanguage;
-      if (description && previousDescription) description.content = previousDescription;
     };
   }, [language, c.metadataTitle, c.metadataDescription, hash]);
 

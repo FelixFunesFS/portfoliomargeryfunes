@@ -1,3 +1,4 @@
+import { guiEntryDuration } from '@/data/caseStudies/caseStudy5';
 export type EnterpriseFlow = {
   studyId: number;
   tab: string;
@@ -41,7 +42,7 @@ export const enterpriseFlows: EnterpriseFlow[] = [
       { label: 'SQL + Excel', detail: 'Pre-fill & user input' },
       { label: 'VBA + HTML mapping', detail: 'Repetitive entry automated' },
       { label: 'Legacy GUI', detail: '50+ screens' },
-      { label: 'Completed entry', detail: '~2.5 hours → under 30 seconds' },
+      { label: 'Completed entry', detail: `${guiEntryDuration.before} → ${guiEntryDuration.after}` },
     ],
   },
 ];

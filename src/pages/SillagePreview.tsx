@@ -32,17 +32,15 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
   useSillageMotion(rootRef, motionPaused, language);
   const featured = selectedProjects.find((project) => project.id === 'soul-trains');
   useEffect(() => {
-    const oldTitle = document.title;
     const oldLanguage = document.documentElement.lang;
     document.documentElement.lang = language;
-    document.title = language === 'es' ? 'Margery Funes | Investigación UX, diseño e ingeniería' : 'Margery Funes | UX research, design & engineering';
     // Project pages link back to a section, so honor the hash before defaulting to the top.
     // Wait until the departing dialog has restored focus before positioning the new page.
     const frame = requestAnimationFrame(() => {
       const target = hash ? document.getElementById(hash.slice(1)) : null;
       if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
     });
-    return () => { cancelAnimationFrame(frame); document.title = oldTitle; document.documentElement.lang = oldLanguage; };
+    return () => { cancelAnimationFrame(frame); document.documentElement.lang = oldLanguage; };
   }, [language, hash]);
 
   return (

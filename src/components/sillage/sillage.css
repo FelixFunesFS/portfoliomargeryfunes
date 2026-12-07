@@ -568,20 +568,10 @@ html:has(.sillage-preview[data-sil-scroll='smooth']) { scroll-behavior: auto; }
 .sillage-preview .sil-work-shortcut-detail { color: hsl(var(--sil-secondary)); font-size: 14px; font-weight: 400; line-height: 1.4; text-transform: none; }
 .sillage-preview .sil-work-shortcut:is(:hover, [aria-selected='true']) .sil-work-shortcut-detail { color: hsl(var(--sil-inverse-secondary)); }
 .sillage-preview .sil-work-shortcut:focus-visible { outline-offset: -4px; }
-.sillage-preview .sil-work-block { --sil-nav-h: 64px; }
-@media (min-width: 701px) {
-  .sillage-preview .sil-work-shortcuts { position: sticky; top: var(--sil-nav-h); z-index: 20; }
-  .sillage-preview .sil-work-shortcuts[data-stuck] .sil-work-shortcut { min-height: 52px; padding-block: 10px; }
-  .sillage-preview .sil-work-shortcuts[data-stuck] .sil-work-shortcut-detail { display: none; }
-  .sillage-preview .sil-work-list > .sil-work-row { scroll-margin-top: calc(var(--sil-nav-h) + 76px); }
-}
-@media (min-width: 701px) and (max-width: 1100px) {
-  .sillage-preview .sil-work-list > .sil-work-row { scroll-margin-top: calc(var(--sil-nav-h) + 128px); }
-}
+/* Shortcuts sit above the single mounted panel and stay in flow; selecting one swaps the panel in place. */
 .sillage-preview .sil-work-stage { padding: 48px var(--sil-gutter) 0; }
 .sillage-preview .sil-work-list { display: grid; gap: 96px; }
-.sillage-preview .sil-work-row { min-width: 0; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: center; scroll-margin-top: 84px; }
-.sillage-preview .sil-work-row:nth-child(even) .sil-work-shot { order: 2; }
+.sillage-preview .sil-work-row { min-width: 0; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: center; }
 .sillage-preview .sil-work-row:focus-visible { outline-offset: 8px; }
 .sillage-preview .sil-work-copy { min-width: 0; }
 .sillage-preview .sil-work-copy h3 { font-size: clamp(24px, 2.4vw, 34px); line-height: 1.15; margin-top: 14px; }
@@ -597,7 +587,6 @@ html:has(.sillage-preview[data-sil-scroll='smooth']) { scroll-behavior: auto; }
   .sillage-preview .sil-work-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sillage-preview .sil-work-shortcut { min-height: 104px; }
   .sillage-preview .sil-work-row { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .sillage-preview .sil-work-row:nth-child(even) .sil-work-shot { order: 0; }
 }
 @media (max-width: 700px) {
   .sillage-preview .sil-work-stage { padding-top: 32px; }
@@ -611,10 +600,8 @@ html:has(.sillage-preview[data-sil-scroll='smooth']) { scroll-behavior: auto; }
 @media (max-width: 360px) { .sillage-preview[lang='es'] .sil-intro > h2 { font-size: 30px; } }
 
 /* Selected work glide: one story at a time. */
-.sillage-preview .sil-work-shortcuts[role='tablist'] { position: static; }
 .sillage-preview .sil-work-shortcut[aria-selected='true'] { opacity: 1; }
 .sillage-preview .sil-work-shortcut[aria-selected='false'] { opacity: .55; }
-.sillage-preview .sil-work-row.sil-work-glide .sil-work-shot { order: 0; }
 .sillage-preview .sil-work-glide { animation: sil-work-glide .5s var(--sil-ease, ease) both; }
 @keyframes sil-work-glide { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .sillage-preview .sil-work-glide { animation: none; } }

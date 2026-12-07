@@ -1,7 +1,10 @@
-import type { PortfolioLanguage } from './portfolioRoutes';
+import type { PortfolioLanguage, PortfolioTrack } from './portfolioRoutes';
 
 /** Curated from PROJECT_EVIDENCE.md; the underlying project records stay shared. */
 export const engineeringProjectIds = ['soul-trains', 'campout', 'ernest', 'drake'] as const;
+export const inTrack = (id: string, track: PortfolioTrack) => track === 'ux' || (engineeringProjectIds as readonly string[]).includes(id);
+/** One ordered roster per track, used by the landing hero, cards, and the detail pager alike. */
+export const trackProjects = <T extends { id: string }>(projects: T[], track: PortfolioTrack) => track === 'ux' ? projects : engineeringProjectIds.flatMap(id => projects.filter(project => project.id === id));
 export const engineeringCopy = (language: PortfolioLanguage) => language === 'es' ? {
   title: 'Desarrollo de software y AI aplicada',
   intro: 'Desarrollo software para operaciones de campo, aplicaciones en la nube y herramientas internas. Me concentro en las reglas, los datos y lo que pasa cuando algo falla.',

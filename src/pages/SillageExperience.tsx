@@ -23,11 +23,10 @@ export default function SillageExperience({ language = 'en' }: { language?: Port
   const study = enterpriseProjects[index];
   useEffect(() => {
     if (!study) return;
-    const oldTitle = document.title; const oldLang = document.documentElement.lang;
+    const oldLang = document.documentElement.lang;
     document.documentElement.lang = language;
-    document.title = `${t(study.title)} | Margery Funes`;
     window.scrollTo(0, 0);
-    return () => { document.title = oldTitle; document.documentElement.lang = oldLang; };
+    return () => { document.documentElement.lang = oldLang; };
   }, [studyId, language]);
   if (!study) return <Navigate to={portfolioHome(language)} replace />;
   const total = enterpriseProjects.length;

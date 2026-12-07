@@ -13,28 +13,28 @@ import campoutCheckIn from '@/assets/sillage-campout.webp.asset.json';
  * A real screen from the app. `sampleData` marks signed-in screens rendered from the app's own code
  * with made-up records, so no customer details appear. Capture notes: ./PROJECT_EVIDENCE.md.
  */
-export interface ProjectScreen { src: string; alt: string; caption: string; sampleData?: boolean }
+export interface ProjectScreen { key: string; src: string; alt: string; caption: string; sampleData?: boolean }
 
 // The first screen of each project is the one shown on its card.
 export const projectScreens: Record<string, ProjectScreen[]> = {
   'soul-trains': [
-    { src: soulAdmin.url, alt: 'Soul Train’s Eatery admin dashboard listing new quote submissions and upcoming events with status, payment state, invoice number, and total', caption: 'The owner’s dashboard: new requests on top, then each event with its approval status and payment status side by side.', sampleData: true },
-    { src: soulQuote.url, alt: 'Step one of six in the Soul Train’s Eatery event quote form, asking for name, email, and phone', caption: 'The six-step quote form customers fill out.' },
+    { key: 'soul-admin', src: soulAdmin.url, alt: 'Soul Train’s Eatery admin dashboard listing new quote submissions and upcoming events with status, payment state, invoice number, and total', caption: 'The owner’s dashboard: new requests on top, then each event with its approval status and payment status side by side.', sampleData: true },
+    { key: 'soul-quote', src: soulQuote.url, alt: 'Step one of six in the Soul Train’s Eatery event quote form, asking for name, email, and phone', caption: 'The six-step quote form customers fill out.' },
   ],
   drake: [
-    { src: drakeKiosk.url, alt: 'Drake Fitness front-desk check-in tablet showing today’s classes with member names to tap', caption: 'The front-desk tablet. Classes and names only, with no billing or health details.', sampleData: true },
-    { src: drakeSchedule.url, alt: 'Drake Fitness weekly class schedule with in-studio and Zoom classes that members tap to book', caption: 'The weekly schedule members book from.' },
+    { key: 'drake-kiosk', src: drakeKiosk.url, alt: 'Drake Fitness front-desk check-in tablet showing today’s classes with member names to tap', caption: 'The front-desk tablet. Classes and names only, with no billing or health details.', sampleData: true },
+    { key: 'drake-schedule', src: drakeSchedule.url, alt: 'Drake Fitness weekly class schedule with in-studio and Zoom classes that members tap to book', caption: 'The weekly schedule members book from.' },
   ],
   rooted: [
-    { src: rootedPortal.url, alt: 'Rooted in the South member portal showing five sessions available, three carried over, two booked, and the upcoming visits', caption: 'The member portal: sessions available, what carried over, and what is booked.', sampleData: true },
+    { key: 'rooted-portal', src: rootedPortal.url, alt: 'Rooted in the South member portal showing five sessions available, three carried over, two booked, and the upcoming visits', caption: 'The member portal: sessions available, what carried over, and what is booked.', sampleData: true },
   ],
   ernest: [
-    { src: ernestEstimate.url, alt: 'ContractorPro estimate in labor-only mode, with materials listed for reference and left out of the total', caption: 'An estimate billed labor only. Materials are listed for reference and left out of the total.', sampleData: true },
-    { src: ernestSignIn.url, alt: 'ContractorPro sign-in screen with an English and Spanish language switch', caption: 'Sign-in, in English or Spanish.' },
+    { key: 'ernest-estimate', src: ernestEstimate.url, alt: 'ContractorPro estimate in labor-only mode, with materials listed for reference and left out of the total', caption: 'An estimate billed labor only. Materials are listed for reference and left out of the total.', sampleData: true },
+    { key: 'ernest-sign-in', src: ernestSignIn.url, alt: 'ContractorPro sign-in screen with an English and Spanish language switch', caption: 'Sign-in, in English or Spanish.' },
   ],
   campout: [
-    { src: campoutEquipment.url, alt: 'Melanated Campout staff equipment hub showing golf carts and walkie talkies currently out, totals for the day, and who has each item', caption: 'The equipment hub: what is out, who has it, and for how long.', sampleData: true },
-    { src: campoutStations.url, alt: 'Station picker with a tile for meals, drinks, headphones, golf carts, walkie talkies, fanny packs, T-shirts, the main gate, and wristband lookup', caption: 'Staff pick their station, and each one opens its own scan screen.' },
-    { src: campoutCheckIn.url, alt: 'Melanated Campout check-in screen on a phone, with registration lookup', caption: 'Attendee check-in on a phone.' },
+    { key: 'campout-equipment', src: campoutEquipment.url, alt: 'Melanated Campout staff equipment hub showing golf carts and walkie talkies currently out, totals for the day, and who has each item', caption: 'The equipment hub: what is out, who has it, and for how long.', sampleData: true },
+    { key: 'campout-stations', src: campoutStations.url, alt: 'Station picker with a tile for meals, drinks, headphones, golf carts, walkie talkies, fanny packs, T-shirts, the main gate, and wristband lookup', caption: 'Staff pick their station, and each one opens its own scan screen.' },
+    { key: 'campout-check-in', src: campoutCheckIn.url, alt: 'Melanated Campout check-in screen on a phone, with registration lookup', caption: 'Attendee check-in on a phone.' },
   ],
 };

@@ -10,7 +10,11 @@ import SillageExperience from './pages/SillageExperience';
 import SillageResume from './pages/SillageResume';
 import MkqConsulting from './pages/MkqConsulting';
 import NotFound from './pages/NotFound';
-import { archivedRoutes, portfolioWork } from './components/sillage/portfolioRoutes';
+import { archivedRoutes, portfolioWork, routePatterns } from './components/sillage/portfolioRoutes';
+import RouteMeta from './components/sillage/RouteMeta';
+
+const en = routePatterns('en');
+const es = routePatterns('es');
 
 const queryClient = new QueryClient();
 /** Old bookmarked URLs remain useful without exposing the archived portfolio. */
@@ -25,25 +29,26 @@ const App = () => (
       <Toaster /><Sonner />
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<SillagePreview />} />
-          <Route path="/servicios" element={<SillagePreview language="es" />} />
-          <Route path="/resume" element={<SillageResume />} />
-          <Route path="/servicios/resume" element={<SillageResume language="es" />} />
-          <Route path="/consulting" element={<MkqConsulting />} />
-          <Route path="/servicios/consulting" element={<MkqConsulting language="es" />} />
-          <Route path="/engineering" element={<SillageEngineering />} />
-          <Route path="/servicios/engineering" element={<SillageEngineering language="es" />} />
-          <Route path="/engineering/work/:projectId" element={<SillageProject track="engineering" />} />
-          <Route path="/servicios/engineering/work/:projectId" element={<SillageProject track="engineering" language="es" />} />
-          <Route path="/work/:projectId" element={<SillageProject />} />
-          <Route path="/servicios/work/:projectId" element={<SillageProject language="es" />} />
-          <Route path="/experience/:studyId" element={<SillageExperience />} />
-          <Route path="/servicios/experience/:studyId" element={<SillageExperience language="es" />} />
+          <Route path={en.home} element={<SillagePreview />} />
+          <Route path={es.home} element={<SillagePreview language="es" />} />
+          <Route path={en.resume} element={<SillageResume />} />
+          <Route path={es.resume} element={<SillageResume language="es" />} />
+          <Route path={en.consulting} element={<MkqConsulting />} />
+          <Route path={es.consulting} element={<MkqConsulting language="es" />} />
+          <Route path={en.engineering} element={<SillageEngineering />} />
+          <Route path={es.engineering} element={<SillageEngineering language="es" />} />
+          <Route path={en.engineeringWork} element={<SillageProject track="engineering" />} />
+          <Route path={es.engineeringWork} element={<SillageProject track="engineering" language="es" />} />
+          <Route path={en.work} element={<SillageProject />} />
+          <Route path={es.work} element={<SillageProject language="es" />} />
+          <Route path={en.experience} element={<SillageExperience />} />
+          <Route path={es.experience} element={<SillageExperience language="es" />} />
           {archivedRoutes.map(path => <Route key={path} path={path} element={<Navigate to="/" replace />} />)}
           <Route path="/sillage-preview" element={<PreviewRedirect />} />
           <Route path="/sillage-preview/work/:projectId" element={<PreviewRedirect />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        <RouteMeta />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

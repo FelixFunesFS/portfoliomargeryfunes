@@ -1,6 +1,10 @@
 
 import { CaseStudy } from '@/types/caseStudy';
 
+/** Approved result: Results, the System view, and the résumé all read these values. */
+export const guiEntryDuration = { before: '~2.5 hours', after: 'under 30 seconds' } as const;
+export const guiEntryOutcome = `GUI entry reduced from ${guiEntryDuration.before} to ${guiEntryDuration.after}`;
+
 export const caseStudy5: CaseStudy = {
   id: 5,
   title: "Data Entry Automation for DOD/Boeing GUI Systems",
@@ -17,7 +21,7 @@ export const caseStudy5: CaseStudy = {
   problem: "Users had to manually enter identical data across 50+ screens daily (~2.5 hours/day), leading to frequent errors.",
   solution: "Built a VBA tool that populated GUI screens in under 30 seconds using SQL data and HTML mapping.",
   keyOutcomes: [
-    "GUI entry reduced from ~2.5 hours to under 30 seconds",
+    guiEntryOutcome,
     "~2 hours/day returned to 50 users",
     "90% reduction in errors"
   ],

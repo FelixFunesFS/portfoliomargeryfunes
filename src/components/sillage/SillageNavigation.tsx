@@ -8,6 +8,7 @@ import { translator } from './localization';
 import { consultingPath, portfolioHome, portfolioWork, type PortfolioTrack, type PortfolioLanguage } from './portfolioRoutes';
 import { activeNavigationChapter, navigationChapters } from './navigationChapters';
 import { resumePath } from './resumeData';
+import { inTrack } from './engineeringData';
 
 export default function SillageNavigation({ subpage = false, language = 'en', projectId, track = 'ux', resume = false }: { subpage?: boolean; language?: PortfolioLanguage; projectId?: string; track?: PortfolioTrack; resume?: boolean }) {
   const [open, setOpen] = useState(false);
@@ -45,15 +46,15 @@ export default function SillageNavigation({ subpage = false, language = 'en', pr
   const other = language === 'es' ? 'en' : 'es';
   const languageLink = resume ? resumePath(other) : projectId ? portfolioWork(other, projectId, track) : portfolioHome(other, track);
   const languageLabel = language === 'es' ? 'English' : 'Español';
-  const item = (id: string, className: string | undefined, children: ReactNode, onClick?: () => void) => subpage
-    ? <Button asChild variant="ghost" className={className} key={id}><a href={`${portfolioHome(language, track)}#sil-${id}`} onClick={onClick}>{children}</a></Button>
-    : <Button asChild variant="ghost" className={className} key={id}><a href={`#sil-${id}`} aria-current={active === id ? 'location' : undefined} onClick={onClick}>{children}</a></Button>;
-  const tracks = <div className="sil-track-switch" role="group" aria-label={language === 'es' ? 'Portafolios' : 'Portfolio tracks'}>{(['ux', 'engineering'] as const).map(value => <Button asChild variant="ghost" className="sil-control sil-track-link" key={value}><Link to={projectId ? portfolioWork(language, projectId, value) : portfolioHome(language, value)} onClick={() => setOpen(false)} aria-current={track === value ? 'page' : undefined}>{value === 'ux' ? (language === 'es' ? 'UX y diseño' : 'UX & Design') : (language === 'es' ? 'Software y AI' : 'Software & AI')}</Link></Button>)}</div>;
+  const item = (id: string, target: string, className: string | undefined, children: ReactNode, onClick?: () => void) => subpage
+    ? <Button asChild variant="ghost" className={className} key={id}><a href={`${portfolioHome(language, track)}#${target}`} onClick={onClick}>{children}</a></Button>
+    : <Button asChild variant="ghost" className={className} key={id}><a href={`#${target}`} aria-current={active === id ? 'location' : undefined} onClick={onClick}>{children}</a></Button>;
+  const tracks = <div className="sil-track-switch" role="group" aria-label={language === 'es' ? 'Portafolios' : 'Portfolio tracks'}>{(['ux', 'engineering'] as const).map(value => <Button asChild variant="ghost" className="sil-control sil-track-link" key={value}><Link to={projectId && inTrack(projectId, value) ? portfolioWork(language, projectId, value) : { pathname: portfolioHome(language, value), hash: projectId ? '#sil-work' : '' }} onClick={() => setOpen(false)} aria-current={track === value ? 'page' : undefined}>{value === 'ux' ? (language === 'es' ? 'UX y diseño' : 'UX & Design') : (language === 'es' ? 'Software y AI' : 'Software & AI')}</Link></Button>)}</div>;
   return (
     <header className="sil-navigation" ref={headerRef}>
       <nav aria-label={t('Portfolio navigation')} className="sil-nav-bar">
-        {item('top', 'sil-label sil-home sil-control', <>MF<span className="sr-only">{t(' Margery Funes, top of page')}</span></>)}
-        <div className="sil-desktop-nav">{chapters.map(chapter => item(chapter.id, 'sil-label sil-chapter-link sil-control', chapter.label))}</div>
+        {item('top', 'sil-top', 'sil-label sil-home sil-control', <>MF<span className="sr-only">{t(' Margery Funes, top of page')}</span></>)}
+        <div className="sil-desktop-nav">{chapters.map(chapter => item(chapter.id, chapter.target, 'sil-label sil-chapter-link sil-control', chapter.label))}</div>
         {!subpage && <Button variant="ghost" className="sil-current-chapter sil-control" onClick={() => setOpen(true)} aria-label={language === 'es' ? 'Abrir capítulos de la página' : 'Open page chapters'} aria-haspopup="dialog"><span aria-hidden="true">/</span><span>{chapters.find(chapter => chapter.id === active)?.label ?? (language === 'es' ? 'Portafolio' : 'Portfolio')}</span><ChevronDown size={14} aria-hidden="true" /></Button>}
         {tracks}
         <Button asChild variant="ghost" className="sil-control sil-resume-nav"><Link to={resumePath(language)} aria-current={resume ? 'page' : undefined}>{language === 'es' ? 'CV' : 'Résumé'}</Link></Button>
@@ -66,7 +67,7 @@ export default function SillageNavigation({ subpage = false, language = 'en', pr
             <Dialog.Content lang={language} className="sillage-preview sil-menu-panel" aria-describedby={undefined}>
               <div className="sil-menu-head"><Dialog.Title className="sil-label">Margery Funes</Dialog.Title><Dialog.Close asChild><Button variant="ghost" size="icon" className="sil-control" aria-label={t('Close navigation')}><X /></Button></Dialog.Close></div>
               {tracks}
-              <nav aria-label={t('Mobile portfolio navigation')}>{chapters.map(chapter => item(chapter.id, 'sil-control sil-chapter-link', <>{chapter.label}<ArrowUpRight aria-hidden="true" /></>, () => setOpen(false)))}</nav>
+              <nav aria-label={t('Mobile portfolio navigation')}>{chapters.map(chapter => item(chapter.id, chapter.target, 'sil-control sil-chapter-link', <>{chapter.label}<ArrowUpRight aria-hidden="true" /></>, () => setOpen(false)))}</nav>
               <Button asChild variant="ghost" className="sil-control sil-text-link"><Link to={resumePath(language)} onClick={() => setOpen(false)} aria-current={resume ? 'page' : undefined}>{language === 'es' ? 'Currículum' : 'Résumé'}<ArrowUpRight size={18} aria-hidden="true" /></Link></Button>
               <Button asChild variant="ghost" className="sil-control sil-text-link"><Link to={consultingPath(language)} onClick={() => setOpen(false)}>MKQ Consulting LLC<ArrowUpRight size={18} aria-hidden="true" /></Link></Button>
               <a href={`mailto:${contactEmail}`} className="sil-email">{contactEmail}</a>

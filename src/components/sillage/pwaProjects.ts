@@ -36,6 +36,14 @@ export interface PwaProject {
   study?: (typeof caseStudiesData)[number];
 }
 const soulStudy = caseStudiesData.find((study) => study.id === 6);
+/** The public catering result quotes the research write-up's measured outcome, so the two cannot drift. */
+export function quoteResult(language: 'en' | 'es') {
+  const outcome = soulStudy?.keyOutcomes.find((item) => /quote response/i.test(item)) ?? '';
+  const match = outcome.match(/from (.+?) hours? to under (\d+(?:\.\d+)?) hours?/i);
+  if (!match) throw new Error(`Catering study outcome is not a measured quote-response result: "${outcome}"`);
+  const [, before, after] = match;
+  return language === 'es' ? `Respuestas a cotizaciones en menos de ${after} horas, frente a ${before}` : `Quote replies in under ${after} hours, down from ${before}`;
+}
 
 // Decisions, edge cases, and highlights are backed by source review: ./PROJECT_EVIDENCE.md.
 // The Soul Train's result title quotes case study 6; the other titles describe behavior, not measured outcomes.
@@ -43,7 +51,7 @@ export const selectedProjects: PwaProject[] = [
   {
     id: 'soul-trains', title: "Soul Train’s Eatery", context: "Catering / North Charleston, SC", shortcut: { domain: 'Event coordination & milestone payments', detail: 'Saved drafts & quote workflows' }, url: "https://www.soultrainseatery.com", signInUrl: "https://www.soultrainseatery.com/admin/auth", site: "soultrainseatery.com",
     categories: ['UX Design', 'Systems Architecture', 'Automation', 'PWA & Field'], study: soulStudy, screens: projectScreens["soul-trains"],
-    resultTitle: "Quote replies in under 4 hours, down from 24–48",
+    resultTitle: quoteResult('en'),
     role: soulStudy?.myRole.title ?? 'UX research, design, and engineering',
     intro: "I researched how the business handled catering requests, designed the customer and staff flows, and built the app. The research has its own write-up. This page is about the build.",
     problemShort: "A catering request keeps changing after it is sent, and three groups need the current version.",
