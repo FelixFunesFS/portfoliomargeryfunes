@@ -27,4 +27,14 @@ describe('resume employment and education rules', () => {
     expect(resumeDownload('en')).toBe('/downloads/margery-funes-resume-en.pdf');
     expect(resumeDownload('es')).toBe('/downloads/margery-funes-resume-es.pdf');
   });
+  test('résumé positioning names B2B SaaS in both languages', () => {
+    const en = resumeData('en');
+    const es = resumeData('es');
+    expect(en.summary).toContain('B2B SaaS platforms');
+    expect(es.summary).toContain('plataformas B2B SaaS');
+    expect(en.consulting.scope).toContain('B2B SaaS platforms');
+    expect(es.consulting.scope).toContain('plataformas B2B SaaS');
+    expect(en.skills.some(group => group.methods.includes('B2B SaaS'))).toBe(true);
+    expect(es.skills.some(group => group.methods.includes('B2B SaaS'))).toBe(true);
+  });
 });

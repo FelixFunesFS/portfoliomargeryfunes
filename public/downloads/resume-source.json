@@ -38,7 +38,7 @@
     }
    ],
    "role": "UX research + design + engineering",
-   "scope": "I research, design, and build field operations software, cloud applications, and internal tools for small businesses and event teams."
+   "scope": "I research, design, and build field operations software, B2B SaaS platforms, and internal operational tools for small businesses and event teams."
   },
   "credentials": [
    {
@@ -151,9 +151,17 @@
      "Tableau"
     ],
     "title": "Enterprise tools & data analysis"
+   },
+   {
+    "methods": [
+     "B2B SaaS",
+     "Internal tools",
+     "Field operations software"
+    ],
+    "title": "Product & platform contexts"
    }
   ],
-  "summary": "I research, design, and build field operations software, cloud applications, and internal tools through MKQ Consulting LLC. My background in C-17 maintenance planning and Boeing engine-record automation informs how I work with complex workflows, data, and small teams.",
+  "summary": "I research, design, and build field operations software, B2B SaaS platforms, and internal operational tools through MKQ Consulting LLC. My background in C-17 maintenance planning and Boeing engine-record automation informs how I work with complex workflows, data, and small teams.",
   "title": "UX research + design + engineering",
   "website": "https://margeryfunes.com"
  },
@@ -196,7 +204,7 @@
     }
    ],
    "role": "Investigación UX + diseño + ingeniería",
-   "scope": "Investigo, diseño y desarrollo software para operaciones de campo, aplicaciones en la nube y herramientas internas para pequeños negocios y equipos de eventos."
+   "scope": "Investigo, diseño y desarrollo software de operaciones de campo, plataformas B2B SaaS y herramientas operativas internas para pequeños negocios y equipos de eventos."
   },
   "credentials": [
    {
@@ -309,9 +317,17 @@
      "Tableau"
     ],
     "title": "Herramientas empresariales y análisis de datos"
+   },
+   {
+    "methods": [
+     "B2B SaaS",
+     "Internal tools",
+     "Field operations software"
+    ],
+    "title": "Contextos de producto y plataforma"
    }
   ],
-  "summary": "Investigo, diseño y desarrollo software para operaciones de campo, aplicaciones en la nube y herramientas internas a través de MKQ Consulting LLC. Mi experiencia en planificación de mantenimiento del C-17 y automatización de registros de motores en Boeing orienta mi trabajo con flujos complejos, datos y equipos pequeños.",
+  "summary": "Investigo, diseño y desarrollo software de operaciones de campo, plataformas B2B SaaS y herramientas operativas internas a través de MKQ Consulting LLC. Mi experiencia en planificación de mantenimiento del C-17 y automatización de registros de motores en Boeing orienta mi trabajo con flujos complejos, datos y equipos pequeños.",
   "title": "Investigación UX + diseño + ingeniería",
   "website": "https://margeryfunes.com"
  }
