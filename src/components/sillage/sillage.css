@@ -128,7 +128,7 @@
 .sillage-preview .sil-appraisal blockquote, .sillage-preview .sil-award-docket blockquote { margin: 0; }
 .sillage-preview .sil-appraisal blockquote p { font-family: 'Sillage Mozilla', Arial, sans-serif; font-size: 42px; font-weight: 300; line-height: 1.15; max-width: 780px; }
 .sillage-preview .sil-appraisal figcaption { color: hsl(var(--sil-inverse-secondary)); max-width: 280px; }
-.sillage-preview .sil-award-docket { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; padding: 0; margin: 32px 0 0; border-bottom: 1px solid hsl(var(--sil-rule)); }
+.sillage-preview .sil-award-docket { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; padding: 0; margin: 32px 0 0; }
 .sillage-preview .sil-award-docket > li { min-width: 0; padding: 28px; border-top: 1px solid hsl(var(--sil-rule)); }
 .sillage-preview .sil-award-docket > li:nth-child(odd) { border-right: 1px solid hsl(var(--sil-rule)); padding-left: 0; }
 .sillage-preview .sil-award-docket > li:nth-child(even) { padding-right: 0; }
@@ -153,7 +153,7 @@
 .sillage-preview .sil-enterprise h3 { margin-top: 24px; font-size: 32px; }
 .sillage-preview .sil-enterprise-list { margin-top: 32px; }
 .sillage-preview .sil-enterprise-link { display: grid; grid-template-columns: minmax(0, 1fr) 24px; align-items: start; gap: 24px; padding: 28px 0; border-top: 1px solid hsl(var(--sil-rule)); }
-.sillage-preview .sil-enterprise-link:last-child { border-bottom: 1px solid hsl(var(--sil-rule)); }
+/* Section rules own the divider: Recognition's border-top closes the Enterprise list. */
 .sillage-preview .sil-enterprise-link > svg { margin-top: 2px; }
 .sillage-preview .sil-enterprise-link-copy { min-width: 0; }
 .sillage-preview .sil-enterprise-role { display: block; color: hsl(var(--sil-secondary)); margin-bottom: 10px; }
