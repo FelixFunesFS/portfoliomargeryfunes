@@ -284,10 +284,10 @@ const spanishProjects: Record<string, ProjectCopy> = {
     ],
   },
   campout: {
-    context: 'Evento al aire libre / Atlanta, GA', resultTitle: 'Escaneos que se conservan hasta recuperar la señal', role: 'Investigación UX, diseño e ingeniería',
+    context: 'Evento anual de 3 días al aire libre / Atlanta, GA', resultTitle: 'Escaneos que se conservan hasta recuperar la señal', role: 'Investigación UX, diseño e ingeniería',
     intro: 'Diseñé y desarrollé las herramientas de registro y estaciones para el personal: pulseras, entrada, comidas, bebidas y equipos.',
     problemShort: 'Un escaneo que falla sin aviso puede duplicar u omitir un registro.',
-    problem: 'En un evento al aire libre no siempre hay conexión estable. El personal escanea pulseras en la entrada y en las estaciones. Un fallo sin aviso puede contar a alguien dos veces o dejarlo sin registrar.',
+    problem: 'Un evento al aire libre que dura tres días es un lugar donde no siempre hay conexión estable. El personal escanea pulseras en la entrada y en las estaciones durante todo el fin de semana. Un fallo sin aviso puede contar a alguien dos veces o dejarlo sin registrar.',
     decisions: [
       { choice: 'Asignar un identificador a cada escaneo en el dispositivo', over: 'Confiar en que la red entregue cada escaneo exactamente una vez', why: 'Cada escaneo recibe un identificador antes de enviarse. Si se reintenta o se envía más tarde desde la cola, la base de datos lo acepta una vez.' },
       { choice: 'Crear una pantalla por estación', over: 'Un panel que lo haga todo', why: 'Entrada, comidas, bebidas, mercancía y equipos tienen su propia pantalla con las acciones de esa estación.' },

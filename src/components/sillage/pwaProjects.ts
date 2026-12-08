@@ -153,13 +153,13 @@ export const selectedProjects: PwaProject[] = [
     ],
   },
   {
-    id: 'campout', title: "Melanated Campout", context: "Outdoor event / Atlanta, GA", shortcut: { domain: 'Offline field check-in & station sync', detail: 'Wristbands, meals & equipment custody' }, url: "https://go.melanatedcampout.com", signInUrl: "https://go.melanatedcampout.com/staff", site: "go.melanatedcampout.com",
+    id: 'campout', title: "Melanated Campout", context: "Annual 3-day outdoor event / Atlanta, GA", shortcut: { domain: 'Offline field check-in & station sync', detail: 'Wristbands, meals & equipment custody' }, url: "https://go.melanatedcampout.com", signInUrl: "https://go.melanatedcampout.com/staff", site: "go.melanatedcampout.com",
     categories: ['UX Design', 'Systems Architecture', 'Automation', 'PWA & Field'], screens: projectScreens["campout"],
     resultTitle: "Scans that hold until the signal comes back",
     role: 'UX research, design, and engineering',
     intro: "I designed and built the check-in and station tools the event staff use: wristband assignment, the gate, meals, drinks, and equipment.",
     problemShort: "A scan that quietly fails means someone is counted twice or missed.",
-    problem: "An outdoor event is a hard place to depend on a connection. Staff scan wristbands at the gate, at meals, and at equipment stations, and a scan that quietly fails means someone is counted twice or missed.",
+    problem: "An event that runs three days outdoors is a hard place to depend on a connection. Staff scan wristbands at the gate, at meals, and at equipment stations across the full weekend, and a scan that quietly fails means someone is counted twice or missed.",
     decisions: [
       { choice: "Give each scan its own ID on the device", over: "Trusting the network to deliver each scan exactly once", why: "Each scan gets an ID before it is sent. If it is retried, or sent later from the queue, the database accepts it once." },
       { choice: "Build one screen per station", over: "One dashboard that does everything", why: "Gate, meals, drinks, merchandise, and equipment each get a screen with that station’s action and little else." },

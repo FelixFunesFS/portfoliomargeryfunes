@@ -62,7 +62,7 @@ describe('owner-confirmed business names and locations', () => {
     'soul-trains': ["Soul Train’s Eatery", 'Catering / North Charleston, SC'],
     drake: ['Drake Fitness', 'Fitness studio / Charleston, SC'],
     ernest: ['ContractorPro', 'Contractor Pro Invoicing / Charleston, SC'],
-    campout: ['Melanated Campout', 'Outdoor event / Atlanta, GA'],
+    campout: ['Melanated Campout', 'Annual 3-day outdoor event / Atlanta, GA'],
   };
   for (const [id, [title, context]] of Object.entries(expected)) test(`${id} uses the confirmed business identity`, () => {
     const project = selectedProjects.find((item) => item.id === id);
