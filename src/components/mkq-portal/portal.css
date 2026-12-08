@@ -81,3 +81,12 @@
 .mkq-portal .portal-recurring-table a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}
 .mkq-portal .portal-recurring-table tbody tr{cursor:default}
 @media(max-width:600px){.portal-sales-detail{flex-direction:column;gap:.35rem}.portal-sales-detail>span:last-child{text-align:left;white-space:normal}.portal-slicers label{width:100%}}
+
+button.portal-kpi{text-align:left;background:transparent;color:inherit;cursor:pointer;font:inherit}
+button.portal-kpi:hover,button.portal-kpi[aria-pressed=true]{border-color:hsl(var(--foreground))}
+button.portal-kpi:focus-visible,.portal-ledger-row:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
+.portal-kpi-hint{font-size:.75rem;text-decoration:underline;margin-top:auto}
+.portal-ledger-row{display:flex;justify-content:space-between;gap:1rem;width:100%;padding:.6rem 0;background:transparent;color:inherit;font:inherit;text-align:left;border:0;border-bottom:1px solid hsl(var(--border))}
+button.portal-ledger-row{cursor:pointer}
+.portal-ledger-project{padding-left:1rem}
+.portal-ledger-total{border-bottom:0}
