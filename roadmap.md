@@ -269,3 +269,6 @@
 - [x] Merge the duplicate blank-email client into Misty’s existing Square-linked profile, preserving drafts, projects, and billing.
 - [x] Replace offscreen confirmations with a centered review dialog and visible pending, success, and error feedback.
 - [x] Verify the owner’s single Misty profile, two preserved projects/drafts, and desktop/390px confirmation/pending/error/success flows with Square writes intercepted; 59 portal tests pass. No live billing created or sent.
+
+# Tax confirmation friction
+- [x] Add in-dialog tax verification, save it before approval, preserve it for unchanged tax details, and reset it when rate/treatment changes; verify owner phone/desktop flow with Square writes intercepted and regression tests passing.
