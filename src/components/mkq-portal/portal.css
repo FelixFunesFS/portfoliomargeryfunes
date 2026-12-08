@@ -72,4 +72,12 @@
 .portal-drill{margin:1.5rem 0;padding:1rem;border:1px solid hsl(var(--border))}
 .portal-sales-detail{display:flex;justify-content:space-between;align-items:start;gap:1rem;padding:.75rem 0;border-bottom:1px solid hsl(var(--border));overflow-wrap:anywhere}
 .portal-sales-detail>span:last-child{text-align:right;white-space:nowrap}
+.mkq-portal .portal-recurring-actions{margin-bottom:1.5rem;align-items:center}
+.mkq-portal .portal-recurring{margin-bottom:2rem;padding-block:1.25rem;border-block:1px solid hsl(var(--border))}
+.mkq-portal .portal-recurring>.portal-actions{justify-content:space-between;align-items:center;margin-bottom:1rem}
+.mkq-portal .portal-recurring h2{margin-bottom:0}
+.mkq-portal .portal-recurring-table th:first-child{min-width:240px;max-width:360px;white-space:normal}
+.mkq-portal .portal-recurring-table th span{display:block;font-weight:400;margin-top:4px}
+.mkq-portal .portal-recurring-table a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}
+.mkq-portal .portal-recurring-table tbody tr{cursor:default}
 @media(max-width:600px){.portal-sales-detail{flex-direction:column;gap:.35rem}.portal-sales-detail>span:last-child{text-align:left;white-space:normal}.portal-slicers label{width:100%}}

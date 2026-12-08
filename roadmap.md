@@ -255,6 +255,7 @@
 - [x] Verify real owner manual save, one AI invoice edit, reload readback, desktop/phone review, and six project exclusions; no Square writes performed. Approval payload/status/version protections covered by tests; live apply/send remains unexecuted intentionally.
 
 # Complete Square sales reporting
+- [x] Include monthly invoice series and subscription-backed monthly billing once; expose contributors, latest-invoice pricing differences, and unconfirmed/stopped series. Verified owner dashboard and drill-down at 1368px/390px, 51 portal tests pass, build OK; Square unchanged.
 - [x] Import completed direct Square payments without storing card details or counting invoice-linked payments twice.
 - [x] Add source filtering, direct-payment KPIs, refunds, and transaction drill-downs to Sales & cashflow.
 - [x] Refresh real Square data (401 payments, 45 direct), verify signed-in desktop/phone reporting, and run 128 regression tests; save without publishing.
