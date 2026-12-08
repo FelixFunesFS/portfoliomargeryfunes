@@ -1,0 +1,3 @@
+ALTER TABLE public.mkq_billing_drafts DROP CONSTRAINT mkq_billing_drafts_status_check;
+ALTER TABLE public.mkq_billing_drafts ADD CONSTRAINT mkq_billing_drafts_status_check CHECK (status = ANY (ARRAY['draft','square_draft','sent','paid','canceled','subscription_active','autopay_link']));
+ALTER TABLE public.mkq_billing_drafts ADD COLUMN square_payment_link_id text, ADD COLUMN square_payment_link_url text;

@@ -43,6 +43,13 @@
       "when": 1796713534186,
       "tag": "0005_mkq_square_payment_sales",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796721043953,
+      "tag": "0006_mkq_autopay_links",
+      "breakpoints": true
     }
   ]
 }

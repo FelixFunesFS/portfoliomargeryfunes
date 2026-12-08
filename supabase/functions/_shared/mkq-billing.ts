@@ -22,7 +22,7 @@ export function billingBlocker(d: {tax_confirmed:boolean; surcharge_requested:bo
   if (d.surcharge_requested) return 'Card surcharges need verified Square eligibility and a compliant rate. No surcharge has been applied.';
   if (!d.card_enabled && !d.ach_enabled) return 'Enable at least one payment method.';
   if (d.cadence !== 'once' && d.ach_enabled) return 'Square subscriptions do not support ACH. Use a one-time invoice for ACH.';
-  if (d.cadence !== 'once' && d.save_card) return 'Saving a card is available on one-time invoices. Subscription autopay must be authorized and set up in Square.';
+  if (d.cadence !== 'once' && d.save_card && !d.card_enabled) return 'Card autopay needs card payments enabled.';
   if (d.cadence !== 'once' && d.tax_mode === 'inclusive' && d.tax_percent > 0) return 'Use tax-added pricing for a taxed Square subscription to avoid rounding drift.';
   if (d.cadence !== 'once' && d.line_items?.some(l => (l.discount_cents ?? 0) > 0)) return 'Set up recurring line-item discounts in Square so customers see the standard price and discount separately. This portal cannot activate that discounted subscription.';
   return null;
@@ -31,3 +31,9 @@ export const hostingExample = [
   { project_id: null, description: 'Poco Coco Retreats · Website hosting', amount_cents: 4200 },
   { project_id: null, description: 'Misty Lister Yoga · Website hosting', amount_cents: 4200, discount_cents: 2200 },
 ];
+
+/** Recurring autopay price: the client authorizes the full taxed amount on Square's signup page. */
+export function autopayPrice(lines: BillingLine[], mode: TaxMode, rate: number) {
+  const t = billingTotals(lines, mode, rate);
+  return { amount: t.total, tax: t.tax };
+}

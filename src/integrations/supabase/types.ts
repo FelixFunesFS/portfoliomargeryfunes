@@ -57,6 +57,8 @@ export type Database = {
           square_invoice_id: string | null
           square_invoice_url: string | null
           square_order_id: string | null
+          square_payment_link_id: string | null
+          square_payment_link_url: string | null
           square_plan_id: string | null
           square_subscription_id: string | null
           status: string
@@ -81,6 +83,8 @@ export type Database = {
           square_invoice_id?: string | null
           square_invoice_url?: string | null
           square_order_id?: string | null
+          square_payment_link_id?: string | null
+          square_payment_link_url?: string | null
           square_plan_id?: string | null
           square_subscription_id?: string | null
           status?: string
@@ -104,6 +108,8 @@ export type Database = {
           square_invoice_id?: string | null
           square_invoice_url?: string | null
           square_order_id?: string | null
+          square_payment_link_id?: string | null
+          square_payment_link_url?: string | null
           square_plan_id?: string | null
           square_subscription_id?: string | null
           status?: string

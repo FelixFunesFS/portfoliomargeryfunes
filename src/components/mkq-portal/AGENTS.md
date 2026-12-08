@@ -12,3 +12,4 @@
 
 - Confirm Square actions in a locked Radix dialog with local feedback, so outcomes stay visible.
 - Preserve tax verification until rate or treatment changes; save explicit dialog verification before a Square action, so retries do not demand repeated approval or bypass server checks.
+- Recurring card autopay uses a Square subscription signup link the client authorizes; creating it sends nothing, so the portal never charges a card without client consent.

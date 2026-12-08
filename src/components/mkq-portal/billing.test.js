@@ -26,3 +26,8 @@ test('fractional cents rejected',()=>expect(()=>billingTotals([{project_id:null,
 test('hosting tax is 6% SC plus 3% local, totaling 9%',()=>expect(hostingTax).toEqual({state:6,local:3,total:9}));
 test('9% hosting added to $62 is $5.58, totaling $67.58',()=>expect(billingTotals(hostingExample,'exclusive',hostingTax.total)).toEqual({subtotal:6200,tax:558,total:6758}));
 test('9% included hosting preserves $62, with $5.12 included tax',()=>expect(billingTotals(hostingExample,'inclusive',hostingTax.total)).toEqual({subtotal:5688,tax:512,total:6200}));
+
+import { autopayPrice } from '../../../supabase/functions/_shared/mkq-billing';
+test('recurring card autopay is allowed when cards are accepted',()=>expect(billingBlocker({...defaults,cadence:'monthly',ach_enabled:false,save_card:true,tax_mode:'exclusive'})).toBeNull());
+test('recurring autopay needs cards enabled',()=>expect(billingBlocker({...defaults,cadence:'monthly',ach_enabled:false,card_enabled:false,save_card:true,tax_mode:'exclusive'})).toBeTruthy());
+test('autopay price for $42 hosting with 9% tax added is $45.78',()=>expect(autopayPrice([{project_id:null,description:'Hosting',amount_cents:4200}],'exclusive',9)).toEqual({amount:4578,tax:378}));
