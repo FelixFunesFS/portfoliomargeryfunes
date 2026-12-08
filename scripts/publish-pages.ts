@@ -41,6 +41,15 @@ export function publishPages(): Plugin {
           await mkdir(path.dirname(file), { recursive: true });
           await writeFile(file, html);
         }
+        for (const privatePath of ['/consulting/portal', '/consulting/auth']) {
+          const html = shell.replace('</head>', '<meta name="robots" content="noindex, nofollow, noarchive" /></head>')
+            .replace(/<title>[^<]*<\/title>/, '<title>MKQ Consulting LLC | Private owner portal</title>')
+            .replace(/(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*"/g, '$1Private MKQ workspace for clients, project scopes, and billing."')
+            .replace(/(<meta (?:name|property)="(?:og:title|twitter:title)" content=")[^"]*"/g, '$1MKQ Consulting LLC | Private owner portal"');
+          const file = path.join(outDir, privatePath, 'index.html');
+          await mkdir(path.dirname(file), { recursive: true });
+          await writeFile(file, html);
+        }
       } finally { await server.close(); }
     },
   };

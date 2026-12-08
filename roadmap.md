@@ -224,8 +224,11 @@
 - [x] Regenerate both PDFs and verify both résumé pages and actual downloads in both languages; add a résumé positioning test and run the suite.
 
 # Private MKQ operations portal
-- [ ] Add owner-only login and client/project scope records.
-- [ ] Add editable billing drafts with $42 Poco Coco hosting and discounted $20 yoga hosting.
-- [ ] Connect Square invoices and recurring billing with review-before-send controls.
-- [ ] Add on-demand AI command interpretation without autonomous loops or AI calculations.
-- [ ] Verify access, draft persistence, billing safeguards, and desktop/phone layouts.
+- [x] Add owner-only login and client/project scope records; authorize envision@mkqconsulting.com after verification.
+- [x] Add editable billing drafts with $42 Poco Coco hosting and discounted $20 yoga hosting.
+- [x] Connect Square invoices and recurring billing with review-before-send controls; deployed and read connection verified, no live invoice sent or subscription activated.
+- [x] Add on-demand AI command interpretation without autonomous loops or AI calculations; one real command and cached result reuse verified.
+- [x] Verify access, draft persistence, billing safeguards, and desktop/phone layouts; 95 tests pass and signed-in $62 draft reads back after reload.
+- [ ] Enable automatic Square payment updates: waits on owner webhook subscription and signature key in the Square connection.
+- [ ] Enable compliant card surcharges: waits on confirmed merchant/card eligibility and approved rate; blocked meanwhile.
+- [ ] Verify first live invoice/subscription: waits on client billing email, confirmed applicable tax rate, and explicit approval to send.

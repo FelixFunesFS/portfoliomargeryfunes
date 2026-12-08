@@ -1,4 +1,6 @@
-.mkq-portal { --background: var(--mkq-paper); --foreground: var(--mkq-ink); --primary: var(--mkq-blue); --primary-foreground: var(--mkq-on-blue); --border: var(--mkq-line); --input: var(--mkq-line); --ring: var(--mkq-blue); --accent: var(--mkq-blue-soft); --accent-foreground: var(--mkq-ink); min-height:100svh; }
+.mkq-consulting.mkq-portal { --background: var(--mkq-paper); --foreground: var(--mkq-ink); --primary: var(--mkq-blue); --primary-foreground: var(--mkq-on-blue); --border: var(--mkq-line); --input: var(--mkq-line); --ring: var(--mkq-blue); --accent: var(--mkq-blue-soft); --accent-foreground: var(--mkq-ink); min-height:100svh; }
+.mkq-portal :focus-visible {outline-color:hsl(var(--mkq-blue));}
+.mkq-portal .portal-top :focus-visible {outline-color:hsl(var(--mkq-lime));}
 .mkq-portal .portal-top {display:flex;align-items:center;justify-content:space-between;gap:16px;background:hsl(var(--mkq-blue));color:hsl(var(--mkq-on-blue));padding:20px 32px;}
 .mkq-portal .portal-brand {display:flex;align-items:center;gap:16px;font-size:14px;}
 .mkq-portal .portal-brand strong {font-family:'Sillage Mozilla',Arial,sans-serif;font-size:32px;font-weight:400;}
