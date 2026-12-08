@@ -264,3 +264,8 @@
 # Explicit hosting discounts
 - [x] Add manual/NLP line discounts, preserve gross/discount/net in drafts and review, and show Misty Yoga as $42 less $22.
 - [x] Verify discount arithmetic, owner draft save/reload, desktop/390px phone display, and approval safeguards without sending or changing live Square billing. Recurring line-item discount activation remains in Square rather than silently hiding the discount in a STATIC price.
+
+# Misty client merge and visible Square confirmations
+- [x] Merge the duplicate blank-email client into Misty’s existing Square-linked profile, preserving drafts, projects, and billing.
+- [x] Replace offscreen confirmations with a centered review dialog and visible pending, success, and error feedback.
+- [x] Verify the owner’s single Misty profile, two preserved projects/drafts, and desktop/390px confirmation/pending/error/success flows with Square writes intercepted; 59 portal tests pass. No live billing created or sent.
