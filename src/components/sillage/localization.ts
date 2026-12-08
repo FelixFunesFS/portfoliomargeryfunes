@@ -127,8 +127,6 @@ const spanish: Record<string, string> = {
   'Who touches the work, in order, from first contact to done.': 'Quién participa en cada paso, desde el primer contacto hasta el cierre.',
   'For people / ': 'Para las personas / ', 'Under the hood / ': 'Implementación / ', 'More projects': 'Más proyectos',
   'Previous / ': 'Anterior / ', 'Next / ': 'Siguiente / ', ' Shown with sample data.': ' Se muestra con datos de ejemplo.',
-  'These details come from the app’s own code. Where I do not have a measured number, I have not made one up.': 'Estos detalles se basan en el código de la aplicación. Si no tengo una cifra medida, no la invento.',
-  ' Signed-in screens are shown with sample data, so no customer details appear.': ' Las pantallas privadas muestran datos de ejemplo, sin información de clientes.',
   'UX Optimization for Boeing F117 Engine Logistics Tracking System': 'Optimización UX del seguimiento logístico de motores Boeing F117',
   'OQAR Data Extraction Automation': 'Automatización de extracción de datos OQAR',
   'Data Entry Automation for DOD/Boeing GUI Systems': 'Automatización de entrada de datos en sistemas DOD/Boeing',

@@ -394,7 +394,6 @@ html:has(.sillage-preview[data-sil-scroll='smooth']) { scroll-behavior: auto; }
 .sillage-preview .sil-built { margin-top: 0; max-width: 900px; }
 .sillage-preview .sil-built h3 { font-size: 20px; line-height: 1.3; font-weight: 600; text-transform: none; }
 .sillage-preview .sil-built li .sil-label { margin-bottom: 0; }
-.sillage-preview .sil-detail-note { padding: 0 var(--sil-gutter) 56px; max-width: 760px; font-size: 14px; line-height: 1.5; color: hsl(var(--sil-secondary)); }
 .sillage-preview .sil-pager { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid hsl(var(--sil-ink)); }
 .sillage-preview .sil-pager a { display: flex; flex-direction: column; gap: 14px; padding: 40px var(--sil-gutter); }
 .sillage-preview .sil-pager a + a { border-left: 1px solid hsl(var(--sil-ink)); align-items: flex-end; text-align: right; }

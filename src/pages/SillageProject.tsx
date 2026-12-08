@@ -52,7 +52,6 @@ export default function SillageProject({ language = 'en', track = 'ux' }: { lang
   const previous = selectedProjects[(index - 1 + total) % total];
   const next = selectedProjects[(index + 1) % total];
   const [mainScreen, ...moreScreens] = project.screens;
-  const usesSampleData = project.screens.some((screen) => screen.sampleData);
 
   return (
     <div lang={language} className="sillage-preview sil-detail" id="sil-top" ref={rootRef}>
@@ -134,8 +133,6 @@ export default function SillageProject({ language = 'en', track = 'ux' }: { lang
             </TabsContent>
           </Tabs>
         </section>
-
-        <p className="sil-detail-note">{t('These details come from the app’s own code. Where I do not have a measured number, I have not made one up.')}{usesSampleData && t(' Signed-in screens are shown with sample data, so no customer details appear.')}</p>
 
         <nav className="sil-pager" aria-label={t('More projects')}>
           <Link to={portfolioWork(language, previous.id, track)}><span className="sil-label"><ArrowLeft aria-hidden="true" size={16} /> {t('Previous / ')}{previous.title}</span><strong>{previous.resultTitle}</strong></Link>
