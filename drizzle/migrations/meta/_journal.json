@@ -36,6 +36,13 @@
       "when": 1796710814169,
       "tag": "0004_mkq_billing_edit_proposals",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796713534186,
+      "tag": "0005_mkq_square_payment_sales",
+      "breakpoints": true
     }
   ]
 }

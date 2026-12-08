@@ -259,6 +259,7 @@ export type Database = {
           id: string
           invoice_number: string | null
           location_id: string
+          order_id: string | null
           paid_cents: number | null
           public_url: string | null
           scheduled_at: string | null
@@ -278,6 +279,7 @@ export type Database = {
           id: string
           invoice_number?: string | null
           location_id: string
+          order_id?: string | null
           paid_cents?: number | null
           public_url?: string | null
           scheduled_at?: string | null
@@ -296,6 +298,7 @@ export type Database = {
           id?: string
           invoice_number?: string | null
           location_id?: string
+          order_id?: string | null
           paid_cents?: number | null
           public_url?: string | null
           scheduled_at?: string | null
@@ -308,6 +311,66 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "mkq_square_invoices_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "mkq_clients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mkq_square_payments: {
+        Row: {
+          amount_cents: number | null
+          client_id: string | null
+          created_at: string | null
+          currency: string | null
+          id: string
+          location_id: string
+          note: string
+          order_id: string | null
+          receipt_url: string | null
+          refunded_cents: number
+          source_type: string
+          status: string
+          synced_at: string
+          updated_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount_cents?: number | null
+          client_id?: string | null
+          created_at?: string | null
+          currency?: string | null
+          id: string
+          location_id: string
+          note?: string
+          order_id?: string | null
+          receipt_url?: string | null
+          refunded_cents?: number
+          source_type?: string
+          status: string
+          synced_at?: string
+          updated_at?: string | null
+        }
+        Update: {
+          amount_cents?: number | null
+          client_id?: string | null
+          created_at?: string | null
+          currency?: string | null
+          id?: string
+          location_id?: string
+          note?: string
+          order_id?: string | null
+          receipt_url?: string | null
+          refunded_cents?: number
+          source_type?: string
+          status?: string
+          synced_at?: string
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mkq_square_payments_client_id_fkey"
             columns: ["client_id"]
             isOneToOne: false
             referencedRelation: "mkq_clients"

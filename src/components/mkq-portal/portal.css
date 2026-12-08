@@ -70,3 +70,6 @@
 .portal-pivot tfoot th,.portal-pivot tfoot td{font-weight:700}
 .portal-overdue{color:hsl(var(--destructive))}
 .portal-drill{margin:1.5rem 0;padding:1rem;border:1px solid hsl(var(--border))}
+.portal-sales-detail{display:flex;justify-content:space-between;align-items:start;gap:1rem;padding:.75rem 0;border-bottom:1px solid hsl(var(--border));overflow-wrap:anywhere}
+.portal-sales-detail>span:last-child{text-align:right;white-space:nowrap}
+@media(max-width:600px){.portal-sales-detail{flex-direction:column;gap:.35rem}.portal-sales-detail>span:last-child{text-align:left;white-space:normal}.portal-slicers label{width:100%}}

@@ -253,3 +253,9 @@
 - [x] Add manual and on-demand AI edits for imported invoice metadata/payment dates/options and subscription STATIC prices/tax, with saved proposals, stale-version checks, explicit approval, and separate draft publishing confirmation. Invoice amounts/taxes, itemized pricing, and recurring schedules remain managed in Square.
 - [x] Remove only the six owner-confirmed projects without custom addresses; preserve clients and billing.
 - [x] Verify real owner manual save, one AI invoice edit, reload readback, desktop/phone review, and six project exclusions; no Square writes performed. Approval payload/status/version protections covered by tests; live apply/send remains unexecuted intentionally.
+
+# Complete Square sales reporting
+- [x] Import completed direct Square payments without storing card details or counting invoice-linked payments twice.
+- [x] Add source filtering, direct-payment KPIs, refunds, and transaction drill-downs to Sales & cashflow.
+- [x] Refresh real Square data (401 payments, 45 direct), verify signed-in desktop/phone reporting, and run 128 regression tests; save without publishing.
+- [x] Record Erin Adams' owner-confirmed $42 monthly hosting price and future $80 monthly PWA milestone on her private client record; no billing applied or sent. Her itemized Square plan correctly blocks portal price overrides and requires owner-approved editing in Square.

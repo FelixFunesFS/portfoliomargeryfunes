@@ -6,6 +6,7 @@ import type {} from '../_shared/ai-gateway/models.d.ts';
 import { billingTotals, billingBlocker, hostingTax, isHosting } from '../_shared/mkq-billing.ts';
 import { squarePages, customerName, matchClient, subscriptionRecord, type SquareCustomer, type SquareSubscription, type CatalogPlan, type LocalClient } from '../_shared/mkq-square-sync.ts';
 import { invoiceRecord, type SquareInvoice } from '../_shared/mkq-invoices.ts';
+import { paymentRecord, type SquarePayment } from '../_shared/mkq-payments.ts';
 import { editBlocker, squareEditPayload, type EditOriginal } from '../_shared/mkq-billing-edits.ts';
 const EditValues = z.object({title:z.string().max(200),notes:z.string().max(2000),due_date:z.union([z.literal(''),z.string().regex(/^\d{4}-\d{2}-\d{2}$/)]),payment_uid:z.string().max(200),card_enabled:z.boolean(),ach_enabled:z.boolean(),save_card:z.boolean(),amount_cents:z.number().int().min(0).max(100000000).nullable(),tax_percent:z.number().min(0).max(100),tax_confirmed:z.boolean()}).strict();
 const Line = z.object({project_id:z.string().uuid().nullable(),description:z.string().trim().min(1).max(200),amount_cents:z.number().int().min(0).max(100000000)});
@@ -93,17 +94,22 @@ Deno.serve(async req=>{
   }catch(e){await db.from('mkq_billing_edits').update({status:'failed'}).eq('id',edit.id);throw e;}
  }
  if(input.action==='sync_square'){
-  // Read-only Square requests: importing never starts, cancels, or charges subscriptions.
+  // Read-only Square requests: importing never starts, cancels, charges, or sends billing.
   const [customers,subscriptions,locationsResult]=await Promise.all([
    squarePages<SquareCustomer>(async cursor=>{const q=new URLSearchParams({limit:'100',...(cursor?{cursor}:{})});const r=await square(`customers?${q}`);return {items:r.customers??[],cursor:r.cursor};}),
    squarePages<SquareSubscription>(async cursor=>{const r=await square('subscriptions/search','POST',{limit:100,...(cursor?{cursor}:{})});return {items:r.subscriptions??[],cursor:r.cursor};}),
    square('locations')
   ]);
-  const invoices:SquareInvoice[]=[];
+  const invoices:SquareInvoice[]=[],payments:SquarePayment[]=[];
   for(const location of locationsResult.locations??[]){
-   invoices.push(...await squarePages<SquareInvoice>(async cursor=>{const q=new URLSearchParams({location_id:location.id,limit:'100',...(cursor?{cursor}:{})});const r=await square(`invoices?${q}`);return {items:r.invoices??[],cursor:r.cursor};}));
+   const [locationInvoices,locationPayments]=await Promise.all([
+    squarePages<SquareInvoice>(async cursor=>{const q=new URLSearchParams({location_id:location.id,limit:'100',...(cursor?{cursor}:{})});const r=await square(`invoices?${q}`);return {items:r.invoices??[],cursor:r.cursor};}),
+    squarePages<SquarePayment>(async cursor=>{const q=new URLSearchParams({location_id:location.id,limit:'100',sort_order:'ASC',...(cursor?{cursor}:{})});const r=await square(`payments?${q}`);return {items:r.payments??[],cursor:r.cursor};})
+   ]);
+   invoices.push(...locationInvoices);payments.push(...locationPayments);
   }
-  for(const id of new Set(subscriptions.map(s=>s.customer_id))){if(!customers.some(c=>c.id===id)){const {customer}=await square(`customers/${encodeURIComponent(id)}`);customers.push(customer);}}
+  const customerIds=new Set([...subscriptions.map(s=>s.customer_id),...payments.flatMap(p=>p.customer_id?[p.customer_id]:[])]);
+  for(const id of customerIds){if(!customers.some(c=>c.id===id)){const {customer}=await square(`customers/${encodeURIComponent(id)}`);customers.push(customer);}}
   const plans=new Map<string,CatalogPlan>();
   const planIds=[...new Set(subscriptions.flatMap(s=>s.plan_variation_id?[s.plan_variation_id]:s.plan_id?[s.plan_id]:[]))];
   for(let i=0;i<planIds.length;i+=100){const r=await square('catalog/batch-retrieve','POST',{object_ids:planIds.slice(i,i+100),include_related_objects:true});for(const p of [...(r.objects??[]),...(r.related_objects??[])])plans.set(p.id,p);}
@@ -122,7 +128,11 @@ Deno.serve(async req=>{
   if(records.length){const {error}=await db.from('mkq_square_subscriptions').upsert(records,{onConflict:'id'});if(error)throw error;}
   const invoiceRecords=invoices.map(i=>invoiceRecord(i,mapping.get(i.primary_recipient?.customer_id??'')??null));
   for(let i=0;i<invoiceRecords.length;i+=100){const {error}=await db.from('mkq_square_invoices').upsert(invoiceRecords.slice(i,i+100),{onConflict:'id'});if(error)throw error;}
-  return reply({customers:customers.length,subscriptions:records.length,invoices:invoiceRecords.length,added,linked,synced_at:new Date().toISOString()});
+  const paymentRecords=payments.map(p=>paymentRecord(p,mapping.get(p.customer_id??'')??null));
+  for(let i=0;i<paymentRecords.length;i+=100){const {error}=await db.from('mkq_square_payments').upsert(paymentRecords.slice(i,i+100),{onConflict:'id'});if(error)throw error;}
+  const invoiceOrders=new Set(invoiceRecords.map(i=>i.order_id).filter(Boolean));
+  const directPayments=paymentRecords.filter(p=>p.status==='COMPLETED'&&(!p.order_id||!invoiceOrders.has(p.order_id))).length;
+  return reply({customers:customers.length,subscriptions:records.length,invoices:invoiceRecords.length,payments:paymentRecords.length,direct_payments:directPayments,added,linked,synced_at:new Date().toISOString()});
  }
  if(input.action==='interpret'||input.action==='interpret_edit'){
   let editContext:{kind:string;original:EditOriginal;values:z.infer<typeof EditValues>}|undefined;

@@ -1,6 +1,7 @@
 # Portal architecture
 
 - Cache imported Square invoices and subscriptions in owner-only tables, refresh on explicit request, preserve provider amounts/status, and distinguish number-inferred invoice series from verified subscription links, so portal defaults cannot misrepresent or change live billing.
+- Cache completed direct Square payments without tender details, subtract refunds, and exclude payments whose order belongs to an imported invoice, so sales reporting captures non-invoice revenue without double-counting.
 - Register reviewed workspace projects by unique source project ID with verified custom URLs and evidenced scopes; leave unknown contacts, fees, and addresses unconfirmed, so repeated inventory work cannot create duplicate projects or guessed billing.
 
 - Edit invoice metadata, existing installment dates, and supported payment options through sparse Square updates; keep invoice amounts/taxes and recurring schedules in Square, so historical totals and payment allocations cannot be silently rewritten.
