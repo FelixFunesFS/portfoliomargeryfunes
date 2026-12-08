@@ -1,0 +1,11 @@
+import { test, expect } from 'bun:test';
+import { editBlocker, squareEditPayload } from '../../../supabase/functions/_shared/mkq-billing-edits';
+const values = {title:'Hosting',notes:'',due_date:'2026-12-20',payment_uid:'balance',card_enabled:true,ach_enabled:true,save_card:false,amount_cents:6200,tax_percent:9,tax_confirmed:true};
+const original = {version:3,status:'DRAFT',values,amount_editable:true,currency:'USD',label:'Hosting',payment_dates:[{uid:'balance',due_date:'2026-12-20',label:'Balance'}],has_saved_card:false};
+test('editing an invoice keeps its version and original installment UID',()=>expect(squareEditPayload('invoice',original,{...values,due_date:'2027-01-10'},'saved-1').invoice).toMatchObject({version:3,payment_requests:[{uid:'balance',due_date:'2027-01-10'}]}));
+test('approval retries reuse the saved proposal idempotency key',()=>expect(squareEditPayload('invoice',original,values,'saved-1').idempotency_key).toBe('edit-saved-1'));
+test('paid invoices cannot be changed',()=>expect(editBlocker('invoice',{...original,status:'PAID'},values)).toContain('status'));
+test('invoice edits cannot silently change financial totals',()=>expect(editBlocker('invoice',original,{...values,amount_cents:7000})).toContain('Square'));
+test('subscription edit requires owner tax confirmation',()=>expect(editBlocker('subscription',{...original,status:'ACTIVE'},{...values,tax_confirmed:false})).toContain('Confirm'));
+test('approved hosting edit sends 9% and $62 override without charging a card',()=>expect(squareEditPayload('subscription',{...original,status:'ACTIVE',values:{...values,amount_cents:4200}},values,'saved-2').subscription).toEqual({version:3,tax_percentage:'9',price_override_money:{amount:6200,currency:'USD'}}));
+test('itemized subscriptions cannot silently receive static price overrides',()=>expect(editBlocker('subscription',{...original,status:'ACTIVE',amount_editable:false},{...values,amount_cents:7000})).toContain('itemized'));

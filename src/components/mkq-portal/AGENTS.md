@@ -2,3 +2,7 @@
 
 - Cache imported Square invoices and subscriptions in owner-only tables, refresh on explicit request, preserve provider amounts/status, and distinguish number-inferred invoice series from verified subscription links, so portal defaults cannot misrepresent or change live billing.
 - Register reviewed workspace projects by unique source project ID with verified custom URLs and evidenced scopes; leave unknown contacts, fees, and addresses unconfirmed, so repeated inventory work cannot create duplicate projects or guessed billing.
+
+- Edit invoice metadata, existing installment dates, and supported payment options through sparse Square updates; keep invoice amounts/taxes and recurring schedules in Square, so historical totals and payment allocations cannot be silently rewritten.
+- Edit only STATIC subscription price overrides and tax rates, preserve cadence/card authorization, and warn that existing saved-card authorization applies to future bills; reject stale versions and claim each approval once to avoid duplicate actions.
+- Store imported billing edits in owner-scoped proposals separate from live records and approve only saved proposals, so AI and draft saves never change Square.

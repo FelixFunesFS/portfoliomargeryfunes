@@ -123,6 +123,43 @@ export type Database = {
           },
         ]
       }
+      mkq_billing_edits: {
+        Row: {
+          created_at: string
+          id: string
+          kind: string
+          original: NonNullable<Json>
+          proposed: NonNullable<Json>
+          result: Json | null
+          square_id: string
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          kind: string
+          original: NonNullable<Json>
+          proposed: NonNullable<Json>
+          result?: Json | null
+          square_id: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          kind?: string
+          original?: NonNullable<Json>
+          proposed?: NonNullable<Json>
+          result?: Json | null
+          square_id?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       mkq_clients: {
         Row: {
           created_at: string

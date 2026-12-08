@@ -247,4 +247,9 @@
 - [x] Import and display Square invoices, including subscription-linked recurring invoices.
 - [x] Review all 18 owned published projects plus this portfolio; register 19 scopes with 13 verified custom addresses, without guessed fees or client contacts.
 - [x] Verify real owner portal at 1368px and 390px: tax defaults, recurring filters/search/pagination, subscriptions, project links, reload persistence; 112 tests pass and build OK.
-- [ ] Complete six missing custom addresses: awaiting owner URLs for Living Oak, Ortiz Contractor, Benefits Beyond the VA Wall, Visions of Hope, Taniti, and Barber Schedule Hub.
+- [x] Exclude the six owner-confirmed projects without custom addresses from the register.
+
+# Edit imported Square billing
+- [x] Add manual and on-demand AI edits for imported invoice metadata/payment dates/options and subscription STATIC prices/tax, with saved proposals, stale-version checks, explicit approval, and separate draft publishing confirmation. Invoice amounts/taxes, itemized pricing, and recurring schedules remain managed in Square.
+- [x] Remove only the six owner-confirmed projects without custom addresses; preserve clients and billing.
+- [x] Verify real owner manual save, one AI invoice edit, reload readback, desktop/phone review, and six project exclusions; no Square writes performed. Approval payload/status/version protections covered by tests; live apply/send remains unexecuted intentionally.

@@ -3,10 +3,11 @@ import { ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import type { Database } from '@/integrations/supabase/types';
 import { invoiceKind } from '../../../supabase/functions/_shared/mkq-invoices';
+import { invoiceEditable } from '../../../supabase/functions/_shared/mkq-billing-edits';
 type Invoice = Database['public']['Tables']['mkq_square_invoices']['Row'];
 type Client = Database['public']['Tables']['mkq_clients']['Row'];
 const money = (cents: number | null, currency: string | null) => cents === null ? 'Not reported' : new Intl.NumberFormat('en-US', { style: 'currency', currency: currency ?? 'USD' }).format(cents / 100);
-export default function SquareInvoices({ invoices, clients }: { invoices: Invoice[]; clients: Client[] }) {
+export default function SquareInvoices({ invoices, clients, onEdit }: { invoices: Invoice[]; clients: Client[]; onEdit: (id: string) => void }) {
   const [query, setQuery] = useState('');
   const [kind, setKind] = useState('all');
   const [status, setStatus] = useState('all');
@@ -30,7 +31,7 @@ export default function SquareInvoices({ invoices, clients }: { invoices: Invoic
       <div><h3>{i.title || 'Square invoice'} · {money(i.amount_cents, i.currency)}</h3><p>{clients.find(c => c.id === i.client_id)?.name ?? 'Unlinked client'} · {i.status.toLowerCase().replace(/_/g, ' ')}</p>
         <p className="portal-muted">#{i.invoice_number ?? '—'} · Due {i.due_date ?? '—'} · {invoiceKind(i) === 'subscription' ? 'Subscription invoice' : invoiceKind(i) === 'series' ? 'Series-numbered invoice' : 'Invoice'}</p>
         <p className="portal-muted">Paid {money(i.paid_cents, i.currency)}{i.scheduled_at ? ` · Scheduled ${new Date(i.scheduled_at).toLocaleDateString()}` : ''}</p></div>
-      {i.public_url && <Button variant="outline" asChild><a href={i.public_url} target="_blank" rel="noopener noreferrer"><ExternalLink />Open invoice</a></Button>}
+      <div className="portal-actions">{invoiceEditable(i.status) && <Button variant="outline" onClick={() => onEdit(i.id)}>Edit invoice</Button>}{i.public_url && <Button variant="outline" asChild><a href={i.public_url} target="_blank" rel="noopener noreferrer"><ExternalLink />Open invoice</a></Button>}</div>
     </article>)}
     {filtered.length > 25 && <div className="portal-actions"><Button variant="outline" disabled={currentPage === 0} onClick={() => setPage(currentPage - 1)}>Previous</Button><span>Page {currentPage + 1} of {Math.ceil(filtered.length / 25)} · {filtered.length} invoices</span><Button variant="outline" disabled={(currentPage + 1) * 25 >= filtered.length} onClick={() => setPage(currentPage + 1)}>Next</Button></div>}
   </section>;

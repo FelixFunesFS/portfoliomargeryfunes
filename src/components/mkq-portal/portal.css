@@ -51,5 +51,9 @@
 .mkq-portal .portal-google {background:hsl(var(--google-button-bg));color:hsl(var(--google-button-text));border:1px solid hsl(var(--google-button-border));font-weight:500;min-height:44px;gap:10px;}
 .mkq-portal .portal-google svg {width:18px;height:18px;}
 .mkq-portal .portal-loading {padding:60px;text-align:center;}
+.mkq-portal.portal-edit-dialog {max-width:760px;width:calc(100% - 24px);max-height:90svh;min-height:0;overflow-y:auto;gap:18px;letter-spacing:0;}
+.mkq-portal .portal-edit-comparison .portal-total-row>* {width:50%;overflow-wrap:anywhere;white-space:pre-wrap;}
+.mkq-portal .portal-edit-comparison .portal-total-row {font-size:14px;}
+.mkq-portal .portal-edit-comparison>div {padding-block:8px;}
 @media(max-width:900px){.mkq-portal .portal-shell{grid-template-columns:1fr}.mkq-portal .portal-nav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid hsl(var(--mkq-line));padding:12px 20px}.mkq-portal .portal-nav .portal-nav-button{flex-shrink:0}.mkq-portal .portal-main{padding:28px 24px 60px}.mkq-portal .portal-two{grid-template-columns:1fr}.mkq-portal .portal-summary{position:static}.mkq-portal .portal-heading{flex-wrap:wrap}.mkq-portal .portal-top{padding:16px 24px}}
 @media(max-width:500px){.mkq-portal .portal-fields{grid-template-columns:1fr}.mkq-portal .portal-command-row{flex-direction:column;align-items:stretch}.mkq-portal .portal-line{grid-template-columns:minmax(0,1fr) 90px 44px}.mkq-portal .portal-metrics{grid-template-columns:1fr}.mkq-portal .portal-metric{border-right:0;border-bottom:1px solid hsl(var(--mkq-line))}.mkq-portal .portal-record{flex-direction:column}.mkq-portal h1{font-size:34px}.mkq-portal .portal-brand span{display:none}.mkq-portal .portal-main{padding-inline:20px}.mkq-portal .portal-actions>*{min-height:44px}}
