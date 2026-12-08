@@ -4,4 +4,4 @@
 - Titles and share tags come from pageMeta; scripts/publish-pages.ts writes per-page HTML at build and fails when public/downloads/resume-source.json is stale, so old PDFs cannot publish.
 - Share cards: run scripts/generate-og-images.py (dev server up) whenever pageMeta titles, descriptions or first project screens change; publish-pages stamps each page's card into its HTML.
 - Homepage positioning uses shared translated strings in both placements; below 700px show disciplines in the hero and offerings in the introduction, so phone hierarchy does not duplicate the labels.
-- The hero scroll scrub owns `--sil-spread` on `.sil-hero-media`; the fan container never redeclares it, and fan position/tilt come from `--sil-fan-base`/`--sil-fan-tilt`, so the spread preview cannot be silently pinned closed.
+- Use Bespoke below 700px and the steady four-screen fan at 701px and above; keep tablet fan geometry compact and scrolling native, with no preview switchers or retired variants.

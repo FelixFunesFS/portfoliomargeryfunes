@@ -2,13 +2,13 @@
 // MIT notice is retained in src/components/sillage/LICENSE.
 import { useEffect, useRef, useState } from 'react';
 import c17Photo from '@/assets/c17-charleston-hangar.jpg.asset.json';
-import { Link, useLocation, useSearchParams } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ArrowDown, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import SillageNavigation from '@/components/sillage/SillageNavigation';
 import SelectedWork from '@/components/sillage/SelectedWork';
-import { desktopPreviews, mobilePreviews, resolveDesktopPreview, resolveMobilePreview, type DesktopPreview, type MobilePreview } from '@/components/sillage/mobilePreview';
-import MobileDirections, { MobileProjectDeck } from '@/components/sillage/MobileDirections';
+import { desktopPreview, mobilePreview } from '@/components/sillage/mobilePreview';
+import MobileDirections, { Wordmark } from '@/components/sillage/MobileDirections';
 import CareerRecognition from '@/components/sillage/CareerRecognition';
 import { useSillageMotion } from '@/components/sillage/useSillageMotion';
 import { careerFoundation, contactEmail, contactLinkedIn, education, enterpriseProjects, funFacts, priorEducation, selectedCredentials, services } from '@/components/sillage/previewData';
@@ -19,28 +19,18 @@ import fishingPhoto from '@/assets/margery-catch-fish.jpg.asset.json';
 import craterPhoto from '@/assets/crater-rim-peace.jpg.asset.json';
 import profilePhoto from '@/assets/margery-macaws.jpg.asset.json';
 import '@/components/sillage/sillage.css';
-import { Wordmark } from '@/components/sillage/MobileDirections';
 
 export default function SillagePreview({ language = 'en' }: { language?: PortfolioLanguage }) {
   const t = translator(language);
   const disciplines = t('UX research + design + engineering');
   const offerings = t('Field workflows + cloud applications + internal tools');
   const { hash } = useLocation();
-  const [searchParams, setSearchParams] = useSearchParams();
-  const mobilePreview = resolveMobilePreview(searchParams.get('mobile-preview'));
-  const desktopPreview = resolveDesktopPreview(searchParams.get('desktop-preview'));
   const [activeCard, setActiveCard] = useState(-1);
-  const choosePreview = (variant: MobilePreview | DesktopPreview, key = 'mobile-preview') => {
-    const next = new URLSearchParams(searchParams);
-    next.set(key, variant);
-    setSearchParams(next, { replace: true, preventScrollReset: true });
-  };
   const selectedProjects = localizedProjects(language);
   const copy = translateData({ careerFoundation, education, funFacts, priorEducation, selectedCredentials, services }, language);
   const rootRef = useRef<HTMLDivElement>(null);
   const [motionPaused, setMotionPaused] = useState(false);
   useSillageMotion(rootRef, motionPaused, language);
-  const featured = selectedProjects.find((project) => project.id === 'soul-trains');
   useEffect(() => {
     const oldLanguage = document.documentElement.lang;
     document.documentElement.lang = language;
@@ -57,18 +47,8 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
     <div className="sillage-preview" lang={language} id="sil-top" ref={rootRef} data-mobile-preview={mobilePreview} data-desktop-preview={desktopPreview}>
       <a className="sil-skip" href="#sil-main">{t('Skip to content')}</a>
       <SillageNavigation language={language} />
-      <div className="sil-preview-chooser" role="group" aria-label={language === 'es' ? 'Comparar diseños móviles' : 'Mobile layout comparison'}>
-        {mobilePreviews.map((variant) => <Button key={variant} variant="ghost" className="sil-control" aria-pressed={mobilePreview === variant} onClick={() => choosePreview(variant)}>
-          {({ editorial: 'Editorial', visual: 'Visual', artifact: language === 'es' ? '01 / Producto' : '01 / Artifact', recruiter: language === 'es' ? '02 / Reclutador' : '02 / Recruiter', bespoke: language === 'es' ? '03 / A medida' : '03 / Bespoke', tracks: language === 'es' ? '04 / Rutas' : '04 / Tracks' })[variant]}
-        </Button>)}
-      </div>
-      <div className="sil-desktop-chooser" role="group" aria-label={language === 'es' ? 'Comparar portadas de escritorio' : 'Desktop hero comparison'}>
-        {desktopPreviews.map((variant) => <Button key={variant} variant="ghost" className="sil-control" aria-pressed={desktopPreview === variant} onClick={() => choosePreview(variant, 'desktop-preview')}>
-          {({ single: language === 'es' ? 'Pantalla única' : 'Single screen', fan: language === 'es' ? 'A / Abanico fijo' : 'A / Steady fan', spread: language === 'es' ? 'B / Abanico al desplazar' : 'B / Scroll spread' })[variant]}
-        </Button>)}
-      </div>
       <main id="sil-main">
-        <MobileDirections variant={mobilePreview} language={language} featured={featured} projects={selectedProjects} />
+        <MobileDirections language={language} projects={selectedProjects} />
         <section className="sil-hero" aria-labelledby="sil-name">
           <h1 id="sil-name" className="sil-name"><span className="sr-only">{t('Margery Funes. UX research, design, and engineering for the tools teams run their day on.')}</span><Wordmark /></h1>
           <div className="sil-hero-info">
@@ -76,12 +56,11 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
             <p className="sil-label sil-desktop-positioning">{offerings}</p>
             <div className="sil-hero-actions"><a href="#sil-work" className="sil-label sil-inline">{t('See the work ')}<ArrowDown aria-hidden="true" size={16} /></a><Button variant="ghost" size="icon" className="sil-control sil-motion-toggle" aria-label={motionPaused ? t('Resume animations') : t('Pause animations')} title={motionPaused ? t('Resume animations') : t('Pause animations')} aria-pressed={motionPaused} onClick={() => setMotionPaused((value) => !value)}>{motionPaused ? <Play aria-hidden="true" size={16} /> : <Pause aria-hidden="true" size={16} />}</Button></div>
           </div>
-          {featured && desktopPreview !== 'single' && (() => { const fan = selectedProjects.slice(0, 4); const shown = fan[activeCard] ?? fan[0]; return <figure className="sil-hero-media"><div className="sil-hero-window sil-hero-fan" onMouseLeave={() => setActiveCard(-1)}>
+          {selectedProjects.length > 0 && (() => { const fan = selectedProjects.slice(0, 4); const shown = fan[activeCard] ?? fan[0]; return <figure className="sil-hero-media"><div className="sil-hero-window sil-hero-fan" onMouseLeave={() => setActiveCard(-1)}>
             {fan.map((project, index) => <Link key={project.id} to={portfolioWork(language, project.id)} className="sil-fan-card" style={{ ['--i' as string]: index }} data-active={index === activeCard || undefined} onMouseEnter={() => setActiveCard(index)} onFocus={() => setActiveCard(index)} aria-label={language === 'es' ? `Ver ${project.title}` : `View ${project.title}`}>
               <img src={project.screens[0].src} alt={project.screens[0].alt} {...(index ? { loading: 'lazy' as const } : { fetchpriority: 'high' })} />
             </Link>)}
           </div><figcaption aria-live="polite"><span className="sil-label">{shown.title} / {shown.resultTitle}</span><Link to={portfolioWork(language, shown.id)} aria-label={language === 'es' ? `Ver detalles de ${shown.title}` : `Read the ${shown.title} breakdown`}><ArrowUpRight aria-hidden="true" size={22} /></Link></figcaption></figure>; })()}
-          {featured && desktopPreview === 'single' && <figure className="sil-hero-media"><div className="sil-hero-window"><img src={featured.screens[0].src} alt={featured.screens[0].alt} {...{ fetchpriority: 'high' }} /></div><figcaption><span className="sil-label">{featured.title} / {featured.resultTitle}</span><Link to={portfolioWork(language, featured.id)} aria-label={language === 'es' ? `Ver detalles de ${featured.title}` : `Read the ${featured.title} breakdown`}><ArrowUpRight aria-hidden="true" size={22} /></Link></figcaption></figure>}
         </section>
 
         <section className="sil-intro sil-section" aria-labelledby="sil-positioning">
@@ -97,7 +76,6 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
         <section id="sil-work" className="sil-work" aria-labelledby="sil-work-title">
           <div className="sil-section sil-section-head"><h2 id="sil-work-title">{t('Selected')}{' '}<br />{t('work.')}</h2><p>{t('Four live apps for real businesses. Each one opens with the problem that mattered most and what I decided to do about it.')}</p></div>
           <div className="sil-standard-work"><SelectedWork projects={selectedProjects} language={language} /></div>
-          {mobilePreview === 'recruiter' && <MobileProjectDeck projects={selectedProjects} language={language} />}
           <div id="sil-corporate" className="sil-divider">
             <img className="sil-divider-photo" src={c17Photo.url} width={1920} height={1280} loading="lazy" decoding="async" alt={language === 'es' ? 'Dos aviones C-17 de Charleston en un hangar al atardecer.' : 'Two Charleston C-17 aircraft in a hangar at sunset.'} />
             <div className="sil-divider-copy">

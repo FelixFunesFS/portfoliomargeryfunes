@@ -35,22 +35,31 @@ export default function SelectedWork({ projects, language }: { projects: Project
   const [index, setIndex] = useState(0);
   const touchX = useRef<number | null>(null);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const shortcutRail = useRef<HTMLDivElement>(null);
   const go = (next: number, focus = false) => {
     const i = (next + projects.length) % projects.length;
     setIndex(i);
-    if (focus) tabs.current[i]?.focus();
+    const tab = tabs.current[i];
+    const rail = shortcutRail.current;
+    if (focus) tab?.focus();
+    if (rail && tab && rail.scrollWidth > rail.clientWidth) {
+      rail.scrollTo({
+        left: Math.max(0, tab.offsetLeft - (rail.clientWidth - tab.clientWidth) / 2),
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      });
+    }
   };
   const project = projects[index];
   if (!project) return null;
   return (
     <div className="sil-work-block">
-      <div className="sil-work-shortcuts" role="tablist" aria-label={t('Jump to a project')} onKeyDown={(e) => {
+      <div className="sil-work-shortcuts" ref={shortcutRail} role="tablist" aria-label={t('Jump to a project')} onKeyDown={(e) => {
         if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1, true); }
         if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1, true); }
       }}>
         {projects.map((item, i) => (
           <Button variant="ghost" key={item.id} ref={(el) => { tabs.current[i] = el; }} role="tab" id={`sil-work-tab-${item.id}`} aria-controls="sil-work-panel" aria-selected={i === index} tabIndex={i === index ? 0 : -1} className="sil-control sil-work-shortcut" onClick={() => go(i)}>
-            <span className="sil-work-shortcut-heading"><span className="sil-label">0{i + 1}</span><span className="sil-work-domain">{t(item.shortcut.domain)}</span><span className="sil-work-compact-name">{item.title}</span></span>
+            <span className="sil-work-shortcut-heading"><span className="sil-label">0{i + 1}</span><span className="sil-work-domain">{t(item.shortcut.domain)}</span></span>
             <span className="sil-work-shortcut-detail">{t(item.shortcut.detail)}</span>
           </Button>
         ))}

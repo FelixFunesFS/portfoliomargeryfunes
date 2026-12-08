@@ -189,3 +189,9 @@
 - [x] Build Single screen, A / Steady fan and B / Scroll spread hero variants from the four real project screens.
 - [x] Make the scroll spread actually open: the fan starts as a tight hand of cards and widens to the full fan while the name disperses, so B reads differently from A.
 - [x] Verify both languages at the preview window size with no overflow, no runtime errors, and the steady fan unchanged; 82 tests pass.
+
+# Final responsive layout selection
+- [x] Keep Bespoke on phones and the steady fan on tablets/desktops; remove all other previews and switchers.
+- [x] Carry the desktop domain and outcome copy into a modern swipeable phone project rail.
+- [x] Remove the outer border from Selected Work images and tighten tablet fan geometry and small-phone screen-stack clearance.
+- [x] Verify both languages, touch/keyboard project selection, tablet and desktop motion, and responsive layouts.
