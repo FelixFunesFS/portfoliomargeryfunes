@@ -1,5 +1,6 @@
 // Sillage design adaptation: Copyright (c) 2026 8B (https://8b.com).
 // MIT notice is retained in src/components/sillage/LICENSE.
+import PhoneOverlay from '@/components/sillage/PhoneOverlay';
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
@@ -16,12 +17,13 @@ import '@/components/sillage/sillage.css';
 const number = (index: number) => String(index + 1).padStart(2, '0');
 
 /** One real screen; opens full size in a new tab so small text stays readable. */
-function Screen({ screen, lead = false, language = 'en' }: { screen: ProjectScreen; lead?: boolean; language?: PortfolioLanguage }) {
+function Screen({ screen, lead = false, language = 'en', phone }: { screen: ProjectScreen; lead?: boolean; language?: PortfolioLanguage; phone?: ProjectScreen }) {
   // Lowercase attribute: React 18 does not recognize the camelCase fetchPriority prop.
   const loading = lead ? { fetchpriority: 'high' } : { loading: 'lazy' as const };
   return (
-    <figure className="sil-detail-screen">
+    <figure className={phone ? 'sil-detail-screen sil-has-phone' : 'sil-detail-screen'}>
       <a href={screen.src} target="_blank" rel="noopener noreferrer" aria-label={language === 'es' ? `Abrir a tamaño completo: ${screen.alt} (se abre en otra pestaña)` : `Open full size: ${screen.alt} (opens in a new tab)`}><img src={screen.src} alt={screen.alt} {...loading} /></a>
+      <PhoneOverlay screen={phone} />
       <figcaption>{screen.caption}{screen.sampleData && translator(language)(' Shown with sample data.')}</figcaption>
     </figure>
   );
@@ -75,7 +77,7 @@ export default function SillageProject({ language = 'en', track = 'ux' }: { lang
 
         <div className="sil-detail-body">
           <div className="sil-detail-screens">
-            <Screen screen={mainScreen} language={language} lead />
+            <Screen screen={mainScreen} language={language} lead phone={project.phoneScreen} />
             {moreScreens.length > 0 && <div className="sil-detail-more">{moreScreens.map((screen) => <Screen screen={screen} language={language} key={screen.src} />)}</div>}
           </div>
           <div className="sil-detail-story">

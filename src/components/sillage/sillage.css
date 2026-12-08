@@ -675,3 +675,14 @@ html:has(.sillage-preview[data-sil-scroll='smooth']) { scroll-behavior: auto; }
 @media (min-width: 1101px) and (hover: hover) and (pointer: fine) {
   .sillage-preview[data-sil-scroll='smooth'] .sil-hero-fan { height: 100%; }
 }
+
+/* Phone capture layered over the main project screen (bottom-right), like a paired device. */
+.sillage-preview .sil-has-phone { position: relative; overflow: visible; }
+.sillage-preview .sil-detail-screen.sil-has-phone > a { display: block; }
+.sillage-preview .sil-phone-overlay { position: absolute; right: 4%; bottom: -6%; width: 22%; max-width: 190px; aspect-ratio: 390 / 844; overflow: hidden; border: 5px solid hsl(var(--sil-ink)); border-radius: 18px; background: hsl(var(--sil-paper)); box-shadow: 0 18px 40px -16px hsl(var(--sil-ink) / .45); pointer-events: none; }
+.sillage-preview .sil-phone-overlay img { width: 100%; height: 100%; object-fit: cover; object-position: top; transform: none !important; }
+.sillage-preview .sil-detail-screen.sil-has-phone .sil-phone-overlay { bottom: 3.5rem; }
+@media (max-width: 700px) {
+  .sillage-preview .sil-phone-overlay { right: 3%; bottom: -4%; width: 24%; border-width: 3px; border-radius: 11px; }
+  .sillage-preview .sil-detail-screen.sil-has-phone .sil-phone-overlay { bottom: 3rem; }
+}

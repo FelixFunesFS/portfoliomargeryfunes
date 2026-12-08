@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import type { PwaProject as Project } from './pwaProjects';
 import { translator } from './localization';
+import PhoneOverlay from './PhoneOverlay';
 import { portfolioWork, type PortfolioLanguage } from './portfolioRoutes';
 
 function Summary({ project, index, language }: { project: Project; index: number; language: PortfolioLanguage }) {
@@ -27,7 +28,7 @@ function Summary({ project, index, language }: { project: Project; index: number
 
 function Shot({ project, eager = false }: { project: Project; eager?: boolean }) {
   const screen = project.screens[0];
-  return <div className="sil-project-image sil-work-shot"><img src={screen.src} alt={screen.alt} loading={eager ? 'eager' : 'lazy'} /></div>;
+  return <div className="sil-project-image sil-work-shot sil-has-phone"><img src={screen.src} alt={screen.alt} loading={eager ? 'eager' : 'lazy'} /><PhoneOverlay screen={project.phoneScreen} /></div>;
 }
 
 /** One project at a time: tabs (or arrow keys / swipe) glide between stories to keep the page short. */

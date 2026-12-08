@@ -254,7 +254,7 @@ const spanishProjects: Record<string, ProjectCopy> = {
   ernest: {
     context: 'Contractor Pro Invoicing / Charleston, Carolina del Sur', resultTitle: 'El mismo total en el presupuesto, la factura y el PDF', role: 'Investigación UX, diseño e ingeniería',
     intro: 'Diseñé y desarrollé ContractorPro, una aplicación de presupuestos y facturación para contratistas que trabajan en inglés y español.',
-    problemShort: 'Si cada pantalla calcula por su cuenta, el presupuesto, la factura y el PDF pueden diferir.',
+    problemShort: 'Si cada pantalla calcula por su cuenta, el presupuesto, la factura y el PDF pueden diferir, en cualquiera de los dos idiomas.',
     problem: 'Los contratistas cobran de distintas maneras: mano de obra y materiales, o solo mano de obra con materiales como referencia. Si cada pantalla calcula por separado, los documentos pueden mostrar totales distintos y el cliente nota la diferencia.',
     decisions: [
       { choice: 'Centralizar los cálculos en tres modos de cobro con nombre', over: 'Una casilla de «solo mano de obra» interpretada por cada pantalla', why: 'Estándar, solo mano de obra con materiales ocultos y solo mano de obra con materiales de referencia. Formulario, documento, correo y PDF consultan el mismo módulo de totales.' },
@@ -286,7 +286,7 @@ const spanishProjects: Record<string, ProjectCopy> = {
   campout: {
     context: 'Evento anual de 3 días al aire libre / Atlanta, GA', resultTitle: 'Escaneos que se conservan hasta recuperar la señal', role: 'Investigación UX, diseño e ingeniería',
     intro: 'Diseñé y desarrollé las herramientas de registro y estaciones para el personal: pulseras, entrada, comidas, bebidas y equipos.',
-    problemShort: 'Un escaneo que falla sin aviso puede duplicar u omitir un registro.',
+    problemShort: 'En un evento de tres días al aire libre con poca señal, un escaneo que falla sin aviso puede duplicar u omitir un registro.',
     problem: 'Un evento al aire libre que dura tres días es un lugar donde no siempre hay conexión estable. El personal escanea pulseras en la entrada y en las estaciones durante todo el fin de semana. Un fallo sin aviso puede contar a alguien dos veces o dejarlo sin registrar.',
     decisions: [
       { choice: 'Asignar un identificador a cada escaneo en el dispositivo', over: 'Confiar en que la red entregue cada escaneo exactamente una vez', why: 'Cada escaneo recibe un identificador antes de enviarse. Si se reintenta o se envía más tarde desde la cola, la base de datos lo acepta una vez.' },
@@ -329,10 +329,14 @@ export const spanishScreens: Record<string, { alt: string; caption: string }> = 
   'campout-equipment': { alt: 'Centro de equipos del personal de Melanated Campout con carritos de golf y radios prestados, totales del día y quién tiene cada artículo', caption: 'El centro de equipos: qué está prestado, quién lo tiene y por cuánto tiempo.' },
   'campout-stations': { alt: 'Selector de estaciones con opciones para comidas, bebidas, audífonos, carritos de golf, radios, riñoneras, camisetas, entrada principal y búsqueda de pulseras', caption: 'El personal elige su estación y cada una abre su propia pantalla de escaneo.' },
   'campout-check-in': { alt: 'Pantalla de registro de Melanated Campout en un teléfono, con búsqueda de inscripción', caption: 'Registro de asistentes en un teléfono.' },
+  'soul-quote-phone': { alt: 'Formulario de cotización de Soul Train’s Eatery en un teléfono', caption: '' },
+  'drake-schedule-phone': { alt: 'Horario semanal de Drake Fitness en un teléfono, con clases para reservar', caption: '' },
+  'ernest-sign-in-phone': { alt: 'Inicio de sesión bilingüe de ContractorPro en un teléfono', caption: '' },
+  'campout-check-in-phone': { alt: 'Registro de asistentes de Melanated Campout en un teléfono', caption: '' },
 };
 
 export function localizedProjects(language: PortfolioLanguage): PwaProject[] {
   if (language === 'en') return selectedProjects;
   // Facts (id, URLs, screens' files, sample-data flags) stay English-sourced; only authored copy is overridden.
-  return selectedProjects.map(project => ({ ...project, ...spanishProjects[project.id], screens: project.screens.map(screen => ({ ...screen, ...spanishScreens[screen.key] })) }));
+  return selectedProjects.map(project => ({ ...project, ...spanishProjects[project.id], screens: project.screens.map(screen => ({ ...screen, ...spanishScreens[screen.key] })), ...(project.phoneScreen && { phoneScreen: { ...project.phoneScreen, ...spanishScreens[project.phoneScreen.key] } }) }));
 }

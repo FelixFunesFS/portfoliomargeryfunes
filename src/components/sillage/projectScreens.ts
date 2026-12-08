@@ -8,6 +8,10 @@ import ernestSignIn from '@/assets/sillage-ernest.webp.asset.json';
 import campoutEquipment from '@/assets/sillage-screen-campout-equipment.webp.asset.json';
 import campoutStations from '@/assets/sillage-screen-campout-stations.webp.asset.json';
 import campoutCheckIn from '@/assets/sillage-campout.webp.asset.json';
+import phoneSoul from '@/assets/sillage-phone-soul-quote.webp.asset.json';
+import phoneDrake from '@/assets/sillage-phone-drake-schedule.webp.asset.json';
+import phoneErnest from '@/assets/sillage-phone-contractorpro-sign-in.webp.asset.json';
+import phoneCampout from '@/assets/sillage-phone-campout-check-in.webp.asset.json';
 
 /**
  * A real screen from the app. `sampleData` marks signed-in screens rendered from the app's own code
@@ -37,4 +41,12 @@ export const projectScreens: Record<string, ProjectScreen[]> = {
     { key: 'campout-stations', src: campoutStations.url, alt: 'Station picker with a tile for meals, drinks, headphones, golf carts, walkie talkies, fanny packs, T-shirts, the main gate, and wristband lookup', caption: 'Staff pick their station, and each one opens its own scan screen.' },
     { key: 'campout-check-in', src: campoutCheckIn.url, alt: 'Melanated Campout check-in screen on a phone, with registration lookup', caption: 'Attendee check-in on a phone.' },
   ],
+};
+
+/** Public pages captured at 390px wide, shown as a phone over the project's main screen. */
+export const phoneScreens: Record<string, ProjectScreen> = {
+  'soul-trains': { key: 'soul-quote-phone', src: phoneSoul.url, alt: 'Soul Train’s Eatery quote request on a phone', caption: '' },
+  drake: { key: 'drake-schedule-phone', src: phoneDrake.url, alt: 'Drake Fitness weekly schedule on a phone, with classes to book', caption: '' },
+  ernest: { key: 'ernest-sign-in-phone', src: phoneErnest.url, alt: 'ContractorPro bilingual sign-in on a phone', caption: '' },
+  campout: { key: 'campout-check-in-phone', src: phoneCampout.url, alt: 'Melanated Campout attendee check-in on a phone', caption: '' },
 };

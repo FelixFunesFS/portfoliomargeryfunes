@@ -1,5 +1,5 @@
 import { caseStudiesData } from '@/data/caseStudies';
-import { projectScreens, type ProjectScreen } from './projectScreens';
+import { phoneScreens, projectScreens, type ProjectScreen } from './projectScreens';
 
 export const disciplines = ['All work', 'UX Design', 'Systems Architecture', 'Automation', 'PWA & Field'] as const;
 export type Discipline = typeof disciplines[number];
@@ -33,6 +33,8 @@ export interface PwaProject {
   summary: string;
   highlights: ProjectHighlight[];
   screens: ProjectScreen[];
+  /** Optional phone capture layered over the main screen. */
+  phoneScreen?: ProjectScreen;
   study?: (typeof caseStudiesData)[number];
 }
 const soulStudy = caseStudiesData.find((study) => study.id === 6);
@@ -50,7 +52,7 @@ export function quoteResult(language: 'en' | 'es') {
 export const selectedProjects: PwaProject[] = [
   {
     id: 'soul-trains', title: "Soul Train’s Eatery", context: "Catering / North Charleston, SC", shortcut: { domain: 'Event coordination & milestone payments', detail: 'Historical pricing & payment plans' }, url: "https://www.soultrainseatery.com", signInUrl: "https://www.soultrainseatery.com/admin/auth", site: "soultrainseatery.com",
-    categories: ['UX Design', 'Systems Architecture', 'Automation', 'PWA & Field'], study: soulStudy, screens: projectScreens["soul-trains"],
+    categories: ['UX Design', 'Systems Architecture', 'Automation', 'PWA & Field'], study: soulStudy, screens: projectScreens["soul-trains"], phoneScreen: phoneScreens["soul-trains"],
     resultTitle: quoteResult('en'),
     role: soulStudy?.myRole.title ?? 'UX research, design, and engineering',
     intro: "I researched how the business handled catering requests, designed the customer and staff workflows, and built the application from the first estimate through payment tracking.",
@@ -84,7 +86,7 @@ export const selectedProjects: PwaProject[] = [
   },
   {
     id: 'drake', title: "Drake Fitness", context: "Fitness studio / Charleston, SC", shortcut: { domain: 'Front-desk kiosk & attendance state', detail: 'Bookings, credits & waitlists' }, url: "https://www.drake.fitness", signInUrl: "https://www.drake.fitness/auth", site: "drake.fitness",
-    categories: ['UX Design', 'Systems Architecture', 'Automation', 'PWA & Field'], screens: projectScreens["drake"],
+    categories: ['UX Design', 'Systems Architecture', 'Automation', 'PWA & Field'], screens: projectScreens["drake"], phoneScreen: phoneScreens["drake"],
     resultTitle: "Bookings, credits, and check-ins that match",
     role: 'UX research, design, and engineering',
     intro: "I designed and built the member, coach, and front-desk sides of the studio’s app, from the public schedule through billing.",
@@ -119,11 +121,11 @@ export const selectedProjects: PwaProject[] = [
   },
   {
     id: 'ernest', title: "ContractorPro", context: "Contractor Pro Invoicing / Charleston, SC", shortcut: { domain: 'Jobsite estimating & offline signing', detail: 'Shared totals & bilingual documents' }, url: "https://contractorchs.com", signInUrl: "https://contractorchs.com/login", site: "contractorchs.com",
-    categories: ['UX Design', 'Systems Architecture', 'Automation', 'PWA & Field'], screens: projectScreens["ernest"],
+    categories: ['UX Design', 'Systems Architecture', 'Automation', 'PWA & Field'], screens: projectScreens["ernest"], phoneScreen: phoneScreens["ernest"],
     resultTitle: "The same total on the estimate, the invoice, and the PDF",
     role: 'UX research, design, and engineering',
     intro: "I designed and built this estimating and invoicing app, called ContractorPro, for contractors who work in English and Spanish.",
-    problemShort: "If each screen does its own math, the estimate, the invoice, and the PDF can disagree.",
+    problemShort: "If each screen does its own math, the estimate, the invoice, and the PDF can disagree, in either language.",
     problem: "Contractors price jobs in different ways. Some bill labor and materials. Some bill labor only and list materials for reference. If each screen does its own math, the estimate, the invoice, and the PDF can disagree, and the customer is the one who notices.",
     decisions: [
       { choice: "Put the math in one place, with three named billing modes", over: "A “labor only” checkbox that each screen handles its own way", why: "Standard, labor only with materials hidden, and labor only with materials listed for reference. The form, the document view, the email, and the PDF all ask the same module for the total." },
@@ -154,11 +156,11 @@ export const selectedProjects: PwaProject[] = [
   },
   {
     id: 'campout', title: "Melanated Campout", context: "Annual 3-day outdoor event / Atlanta, GA", shortcut: { domain: 'Offline field check-in & station sync', detail: 'Wristbands, meals & equipment custody' }, url: "https://go.melanatedcampout.com", signInUrl: "https://go.melanatedcampout.com/staff", site: "go.melanatedcampout.com",
-    categories: ['UX Design', 'Systems Architecture', 'Automation', 'PWA & Field'], screens: projectScreens["campout"],
+    categories: ['UX Design', 'Systems Architecture', 'Automation', 'PWA & Field'], screens: projectScreens["campout"], phoneScreen: phoneScreens["campout"],
     resultTitle: "Scans that hold until the signal comes back",
     role: 'UX research, design, and engineering',
     intro: "I designed and built the check-in and station tools the event staff use: wristband assignment, the gate, meals, drinks, and equipment.",
-    problemShort: "A scan that quietly fails means someone is counted twice or missed.",
+    problemShort: "Over a three-day outdoor event with weak signal, a scan that quietly fails means someone is counted twice or missed.",
     problem: "An event that runs three days outdoors is a hard place to depend on a connection. Staff scan wristbands at the gate, at meals, and at equipment stations across the full weekend, and a scan that quietly fails means someone is counted twice or missed.",
     decisions: [
       { choice: "Give each scan its own ID on the device", over: "Trusting the network to deliver each scan exactly once", why: "Each scan gets an ID before it is sent. If it is retried, or sent later from the queue, the database accepts it once." },
