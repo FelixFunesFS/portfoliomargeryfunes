@@ -206,6 +206,66 @@ export type Database = {
           },
         ]
       }
+      mkq_square_subscriptions: {
+        Row: {
+          amount_cents: number | null
+          cadence: string | null
+          canceled_date: string | null
+          charged_through_date: string | null
+          client_id: string
+          currency: string | null
+          has_saved_card: boolean
+          id: string
+          location_id: string
+          name: string
+          plan_id: string | null
+          start_date: string | null
+          status: string
+          synced_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_cents?: number | null
+          cadence?: string | null
+          canceled_date?: string | null
+          charged_through_date?: string | null
+          client_id: string
+          currency?: string | null
+          has_saved_card?: boolean
+          id: string
+          location_id: string
+          name: string
+          plan_id?: string | null
+          start_date?: string | null
+          status: string
+          synced_at?: string
+        }
+        Update: {
+          amount_cents?: number | null
+          cadence?: string | null
+          canceled_date?: string | null
+          charged_through_date?: string | null
+          client_id?: string
+          currency?: string | null
+          has_saved_card?: boolean
+          id?: string
+          location_id?: string
+          name?: string
+          plan_id?: string | null
+          start_date?: string | null
+          status?: string
+          synced_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mkq_square_subscriptions_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "mkq_clients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       mkq_webhook_events: {
         Row: {
           event_id: string

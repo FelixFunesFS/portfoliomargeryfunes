@@ -4,10 +4,11 @@ import { z } from 'npm:zod@3';
 import { streamResponse, GatewayError } from 'npm:@lovable.dev/ai-gateway@0.1.22';
 import type {} from '../_shared/ai-gateway/models.d.ts';
 import { billingTotals, billingBlocker } from '../_shared/mkq-billing.ts';
+import { squarePages, customerName, matchClient, subscriptionRecord, type SquareCustomer, type SquareSubscription, type CatalogPlan, type LocalClient } from '../_shared/mkq-square-sync.ts';
 const Line = z.object({project_id:z.string().uuid().nullable(),description:z.string().trim().min(1).max(200),amount_cents:z.number().int().min(0).max(100000000)});
 const Draft = z.object({client_id:z.string().uuid(),title:z.string().trim().min(1).max(200),line_items:z.array(Line).min(1).max(20),tax_mode:z.enum(['inclusive','exclusive','none']),tax_percent:z.number().min(0).max(100),tax_confirmed:z.boolean(),card_enabled:z.boolean(),ach_enabled:z.boolean(),save_card:z.boolean(),surcharge_requested:z.boolean(),cadence:z.enum(['once','monthly','yearly']),due_date:z.string().regex(/^\d{4}-\d{2}-\d{2}$/),notes:z.string().max(2000)});
 const Input = z.discriminatedUnion('action',[
- z.object({action:z.literal('config')}),z.object({action:z.literal('interpret'),request_id:z.string().uuid(),command:z.string().trim().min(1).max(1500)}),
+ z.object({action:z.literal('config')}),z.object({action:z.literal('sync_square')}),z.object({action:z.literal('interpret'),request_id:z.string().uuid(),command:z.string().trim().min(1).max(1500)}),
  z.object({action:z.literal('save'),id:z.string().uuid().optional(),draft:Draft}),
  z.object({action:z.enum(['create_invoice','publish_invoice','activate_subscription','refresh','cancel_subscription']),id:z.string().uuid(),confirmed:z.literal(true)})
 ]);
@@ -32,6 +33,31 @@ Deno.serve(async req=>{
  if(roleError||!allowed)return reply({error:'This account is not authorized for MKQ.'},403);
  const db=createClient(url,service); const parsed=Input.safeParse(await req.json());
  if(!parsed.success)return reply({error:parsed.error.flatten()},400); const input=parsed.data;
+ if(input.action==='sync_square'){
+  // Read-only Square requests: importing never starts, cancels, or charges subscriptions.
+  const [customers,subscriptions]=await Promise.all([
+   squarePages<SquareCustomer>(async cursor=>{const q=new URLSearchParams({limit:'100',...(cursor?{cursor}:{})});const r=await square(`customers?${q}`);return {items:r.customers??[],cursor:r.cursor};}),
+   squarePages<SquareSubscription>(async cursor=>{const r=await square('subscriptions/search','POST',{limit:100,...(cursor?{cursor}:{})});return {items:r.subscriptions??[],cursor:r.cursor};})
+  ]);
+  for(const id of new Set(subscriptions.map(s=>s.customer_id))){if(!customers.some(c=>c.id===id)){const {customer}=await square(`customers/${encodeURIComponent(id)}`);customers.push(customer);}}
+  const plans=new Map<string,CatalogPlan>();
+  const planIds=[...new Set(subscriptions.flatMap(s=>s.plan_variation_id?[s.plan_variation_id]:s.plan_id?[s.plan_id]:[]))];
+  for(let i=0;i<planIds.length;i+=100){const r=await square('catalog/batch-retrieve','POST',{object_ids:planIds.slice(i,i+100),include_related_objects:true});for(const p of [...(r.objects??[]),...(r.related_objects??[])])plans.set(p.id,p);}
+  const {data:existing,error:clientError}=await db.from('mkq_clients').select('id,name,email,square_customer_id');if(clientError)throw clientError;
+  const local:LocalClient[]=existing??[];const mapping=new Map<string,string>();let added=0,linked=0;
+  for(const c of customers){
+   const match=matchClient(c,local);
+   if(match){
+    if(!match.square_customer_id){const {error}=await db.from('mkq_clients').update({square_customer_id:c.id}).eq('id',match.id).is('square_customer_id',null);if(error)throw error;match.square_customer_id=c.id;linked++;}
+    mapping.set(c.id,match.id);
+   }else{
+    const {data,error}=await db.from('mkq_clients').insert({name:customerName(c),email:c.email_address??'',square_customer_id:c.id}).select('id,name,email,square_customer_id').single();if(error)throw error;local.push(data);mapping.set(c.id,data.id);added++;
+   }
+  }
+  const records=subscriptions.map(s=>{const clientId=mapping.get(s.customer_id);if(!clientId)throw new Error('A subscription customer could not be linked. Refresh safely to resume.');return subscriptionRecord(s,clientId,plans.get(s.plan_variation_id??s.plan_id??''));});
+  if(records.length){const {error}=await db.from('mkq_square_subscriptions').upsert(records,{onConflict:'id'});if(error)throw error;}
+  return reply({customers:customers.length,subscriptions:records.length,added,linked,synced_at:new Date().toISOString()});
+ }
  if(input.action==='interpret'){
   const {data:prior}=await db.from('mkq_ai_requests').select('status,result').eq('id',input.request_id).eq('user_id',user.id).maybeSingle();
   if(prior)return prior.status==='completed'?reply({suggestion:prior.result,cached:true}):reply({error:'This command already started. Its result may be billed; do not automatically resend.'},409);

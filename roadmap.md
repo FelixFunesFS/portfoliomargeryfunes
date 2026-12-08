@@ -236,3 +236,8 @@
 # MKQ service priorities
 - [x] Put websites last across bilingual service cards, introduction, capability strip, and metadata.
 - [x] Remove service-card counters and verify English/Spanish on desktop and phone.
+
+# Square clients and subscription import
+- [x] Import all paginated Square customers and subscriptions without changing billing; preserve local client notes and avoid duplicate links. Imported 19 Square customers and 8 subscriptions; retained 2 existing local clients.
+- [x] Show imported subscriptions separately from drafts with actual status, plan, available amount, and dates; provide manual refresh without AI usage. Variable or unavailable plan prices are labeled rather than guessed.
+- [x] Run the live import, verify signed-in desktop/phone readback and repeat-sync safety (zero new clients on repeat), and run regression tests. No Square billing changed; build OK.

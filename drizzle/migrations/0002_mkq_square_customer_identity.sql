@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX mkq_clients_square_customer_unique ON public.mkq_clients(square_customer_id) WHERE square_customer_id IS NOT NULL;

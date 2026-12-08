@@ -8,6 +8,20 @@
       "when": 1796708243015,
       "tag": "0000_mkq_private_portal",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796709576901,
+      "tag": "0001_mkq_square_subscription_import",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796709646264,
+      "tag": "0002_mkq_square_customer_identity",
+      "breakpoints": true
     }
   ]
 }
