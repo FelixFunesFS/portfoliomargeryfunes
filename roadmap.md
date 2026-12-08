@@ -272,3 +272,7 @@
 
 # Tax confirmation friction
 - [x] Add in-dialog tax verification, save it before approval, preserve it for unchanged tax details, and reset it when rate/treatment changes; verify owner phone/desktop flow with Square writes intercepted and regression tests passing.
+
+# Two-path billing desk
+- [x] Simplify new billing into one-time invoices and recurring subscriptions, with explicit collection choices and existing billing preserved.
+- [x] Verify action routing through tests and signed-in desktop/phone controls without live Square writes; live subscription creation remains intentionally untested.
