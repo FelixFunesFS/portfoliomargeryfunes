@@ -10,12 +10,13 @@ test('monthly ongoing billing creates a subscription rather than an invoice', ()
 test('annual ongoing billing creates a subscription rather than an invoice', () => {
   expect(billingWorkflow({ cadence: 'yearly', save_card: false }).action).toBe('activate_subscription');
 });
-test('recurring autopay retains client authorization rather than directly charging a card', () => {
-  expect(billingWorkflow({ cadence: 'monthly', save_card: true }).action).toBe('create_autopay_link');
+test('legacy recurring save-card drafts also create actual subscriptions, never payment links', () => {
+  expect(billingWorkflow({ cadence: 'monthly', save_card: true }).action).toBe('activate_subscription');
+  expect(billingWorkflow({ cadence: 'yearly', save_card: true }).action).toBe('activate_subscription');
 });
 test('recurring collection excludes unsupported ACH without changing tax verification', () => {
-  expect(cadencePatch('monthly')).toEqual({ cadence: 'monthly', card_enabled: true, ach_enabled: false });
-  expect(cadencePatch('yearly')).toEqual({ cadence: 'yearly', card_enabled: true, ach_enabled: false });
+  expect(cadencePatch('monthly')).toEqual({ cadence: 'monthly', card_enabled: true, ach_enabled: false, save_card: false });
+  expect(cadencePatch('yearly')).toEqual({ cadence: 'yearly', card_enabled: true, ach_enabled: false, save_card: false });
 });
 test('one-time invoices preserve chosen payment options', () => {
   expect(cadencePatch('once')).toEqual({ cadence: 'once' });

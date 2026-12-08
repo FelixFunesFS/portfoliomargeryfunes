@@ -8,9 +8,9 @@
 - Edit only STATIC subscription price overrides and tax rates, preserve cadence/card authorization, and warn that existing saved-card authorization applies to future bills; reject stale versions and claim each approval once to avoid duplicate actions.
 - Store imported billing edits in owner-scoped proposals separate from live records and approve only saved proposals, so AI and draft saves never change Square.
 
-- Store draft standard prices and fixed line discounts separately in integer cents; use explicit Square order discounts for invoices and standard/discount notes with net STATIC subscription pricing, so recurring discounts remain visible.
+- Store draft standard prices and fixed line discounts separately in integer cents; use explicit Square order discounts for invoices and RELATIVE subscriptions backed by DRAFT order templates containing every service catalog variation, so recurring bills retain itemized pricing and discounts.
 
 - Confirm Square actions in a locked Radix dialog with local feedback, so outcomes stay visible.
 - Preserve tax verification until rate or treatment changes; save explicit dialog verification before a Square action, so retries do not demand repeated approval or bypass server checks.
-- Recurring card autopay uses a Square subscription signup link the client authorizes; creating it sends nothing, so the portal never charges a card without client consent.
+- Create recurring billing directly under the Square customer with the Subscriptions API; do not generate checkout links or attach saved cards implicitly, so owner approval creates the requested subscription without implying customer autopay authorization.
 - Present one-time invoices and recurring subscriptions as the two billing types; use explicit recurring collection choices and shared action routing without converting existing invoice series, so simplifying the desk cannot change billing or imply unauthorized autopay.

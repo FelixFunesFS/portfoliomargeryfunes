@@ -16,7 +16,7 @@ test('discount must be whole nonnegative cents',()=>{
  for(const discount_cents of [-1,22.5])expect(()=>billingTotals([{project_id:null,description:'Hosting',amount_cents:4200,discount_cents}],'none',0)).toThrow();
 });
 test('recurring discounted drafts are allowed',()=>expect(billingBlocker({...defaults,cadence:'monthly',ach_enabled:false,save_card:true,line_items:hostingExample})).toBeNull());
-test('recurring plan name shows $42 standard less $22 discount',()=>expect(recurringPlanName('Website hosting',hostingExample)).toBe('Website hosting (Misty Lister Yoga · Website hosting: $42 standard less $22 discount)'));
+test('legacy plan descriptions include both projects and the $22 Yoga discount',()=>expect(recurringPlanName('Website hosting',hostingExample)).toBe('Website hosting (Poco Coco Retreats · Website hosting: $42 standard; Misty Lister Yoga · Website hosting: $42 standard less $22 discount)'));
 test('recurring discounted hosting with 9% tax is $67.58',()=>expect(billingTotals(hostingExample,'exclusive',9).total).toBe(6758));
 test('combined hosting is $62 with included taxes',()=>expect(billingTotals(hostingExample,'inclusive',8).total).toBe(6200));
 test('inclusive tax is extracted, not added',()=>expect(billingTotals([{project_id:null,description:'Hosting',amount_cents:10800}],'inclusive',8)).toEqual({subtotal:10000,tax:800,total:10800}));

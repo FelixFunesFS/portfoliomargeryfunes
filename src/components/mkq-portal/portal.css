@@ -52,6 +52,9 @@
 .mkq-portal .portal-google svg {width:18px;height:18px;}
 .mkq-portal .portal-loading {padding:60px;text-align:center;}
 .mkq-portal.portal-edit-dialog {max-width:760px;width:calc(100% - 24px);max-height:90svh;min-height:0;overflow-y:auto;gap:18px;letter-spacing:0;}
+.mkq-portal.portal-edit-dialog .portal-total-row:last-child {font-size:14px;font-weight:400;}
+.mkq-portal.portal-edit-dialog .portal-total-row>:first-child {min-width:0;overflow-wrap:anywhere;}
+.mkq-portal.portal-edit-dialog .portal-total-row>:last-child {flex-shrink:0;white-space:nowrap;}
 .mkq-portal .portal-edit-comparison .portal-total-row>* {width:50%;overflow-wrap:anywhere;white-space:pre-wrap;}
 .mkq-portal .portal-edit-comparison .portal-total-row {font-size:14px;}
 .mkq-portal .portal-edit-comparison>div {padding-block:8px;}

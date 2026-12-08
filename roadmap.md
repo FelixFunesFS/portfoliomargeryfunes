@@ -276,3 +276,7 @@
 # Two-path billing desk
 - [x] Simplify new billing into one-time invoices and recurring subscriptions, with explicit collection choices and existing billing preserved.
 - [x] Verify action routing through tests and signed-in desktop/phone controls without live Square writes; live subscription creation remains intentionally untested.
+
+# Actual itemized Square subscriptions
+- [x] Replace checkout links with direct customer subscriptions and include every reviewed project, standard price, discount, and tax; preserve existing billing and mark legacy checkout records.
+- [x] Verify owner desktop/phone two-project review with intercepted writes, complete itemized payloads and retry safety through 89 passing tests; deploy the function. Live subscription activation remains intentionally unexecuted to avoid emailing or billing customers.

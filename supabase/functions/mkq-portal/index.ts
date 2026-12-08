@@ -3,7 +3,8 @@ import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { z } from 'npm:zod@3';
 import { streamResponse, GatewayError } from 'npm:@lovable.dev/ai-gateway@0.1.22';
 import type {} from '../_shared/ai-gateway/models.d.ts';
-import { billingTotals, billingBlocker, autopayPrice, hostingTax, isHosting, squareOrderLines, recurringPlanName } from '../_shared/mkq-billing.ts';
+import { billingTotals, billingBlocker, hostingTax, isHosting, squareOrderLines } from '../_shared/mkq-billing.ts';
+import { createItemizedSubscription } from '../_shared/mkq-subscriptions.ts';
 import { squarePages, customerName, matchClient, subscriptionRecord, type SquareCustomer, type SquareSubscription, type CatalogPlan, type LocalClient } from '../_shared/mkq-square-sync.ts';
 import { invoiceRecord, type SquareInvoice } from '../_shared/mkq-invoices.ts';
 import { paymentRecord, type SquarePayment } from '../_shared/mkq-payments.ts';
@@ -19,7 +20,7 @@ const Input = z.discriminatedUnion('action',[
  z.object({action:z.literal('interpret_edit'),id:z.string().uuid(),values:EditValues,request_id:z.string().uuid(),command:z.string().trim().min(1).max(1500)}),
  z.object({action:z.literal('apply_edit'),id:z.string().uuid(),confirmed:z.literal(true)}),
  z.object({action:z.literal('publish_edit'),id:z.string().uuid(),confirmed:z.literal(true)}),
- z.object({action:z.enum(['create_invoice','create_autopay_link','publish_invoice','activate_subscription','refresh','cancel_subscription']),id:z.string().uuid(),confirmed:z.literal(true)})
+ z.object({action:z.enum(['create_invoice','publish_invoice','activate_subscription','refresh','cancel_subscription']),id:z.string().uuid(),confirmed:z.literal(true)})
 ]);
 const reply=(data:unknown,status=200)=>new Response(JSON.stringify(data),{status,headers:{...corsHeaders,'Content-Type':'application/json'}});
 class SquareError extends Error { constructor(public status:number,public details:string){super(`Square [${status}]: ${details}`)} }
@@ -185,25 +186,11 @@ Deno.serve(async req=>{
  if(!client.email||!z.string().email().safeParse(client.email).success)return reply({error:'Add a valid client billing email before sending to Square.'},400);
  let customerId=client.square_customer_id;
  if(!customerId){const {customer}=await square('customers','POST',{idempotency_key:`mkq-client-${client.id}`,given_name:client.name,email_address:client.email,reference_id:client.id});customerId=customer.id;const {error}=await db.from('mkq_clients').update({square_customer_id:customerId}).eq('id',client.id);if(error)throw error;}
- if(input.action==='create_autopay_link'){
-  if(d.cadence==='once'||!d.save_card)throw new Error('Turn on card autopay for a recurring draft first.');
-  if(stored.square_payment_link_url)return reply({url:stored.square_payment_link_url});
-  if(stored.status!=='draft')throw new Error('This draft already has a billing action.');
-  const price=autopayPrice(d.line_items,d.tax_mode,d.tax_percent);const base=recurringPlanName(d.title,d.line_items);const name=price.tax>0?`${base} (includes ${d.tax_percent}% tax)`:base;
-  const {catalog_object:plan}=await square('catalog/object','POST',{idempotency_key:`autopay-plan-${stored.id}`,object:{type:'SUBSCRIPTION_PLAN',id:'#mkq-autopay-plan',subscription_plan_data:{name,all_items:true}}});
-  const {catalog_object:variation}=await square('catalog/object','POST',{idempotency_key:`autopay-variation-${stored.id}`,object:{type:'SUBSCRIPTION_PLAN_VARIATION',id:'#mkq-autopay-variation',subscription_plan_variation_data:{name,subscription_plan_id:plan.id,phases:[{cadence:d.cadence==='monthly'?'MONTHLY':'ANNUAL',ordinal:0,pricing:{type:'STATIC',price:{amount:price.amount,currency:'USD'}}}]}}});
-  const {payment_link}=await square('online-checkout/payment-links','POST',{idempotency_key:`autopay-link-${stored.id}`,quick_pay:{name,price_money:{amount:price.amount,currency:'USD'},location_id:location.id},checkout_options:{subscription_plan_id:variation.id,accepted_payment_methods:{apple_pay:true,google_pay:true,cash_app_pay:false,afterpay_clearpay:false}},pre_populated_data:{buyer_email:client.email},payment_note:stored.id});
-  const {error}=await db.from('mkq_billing_drafts').update({square_plan_id:variation.id,square_payment_link_id:payment_link.id,square_payment_link_url:payment_link.url,status:'autopay_link'}).eq('id',stored.id);if(error)throw error;return reply({url:payment_link.url});
- }
  if(input.action==='activate_subscription'){
-  if(d.save_card)throw new Error('This draft uses client-authorized autopay. Create the autopay link instead.');
   if(d.cadence==='once')throw new Error('Choose monthly or yearly first.');
   if(stored.square_subscription_id)return reply({subscription_id:stored.square_subscription_id});
   if(stored.status!=='draft')throw new Error('This draft already has a billing action.');
-  const totals=billingTotals(d.line_items,d.tax_mode,d.tax_percent);
-  const {catalog_object:plan}=await square('catalog/object','POST',{idempotency_key:`plan-${stored.id}`,object:{type:'SUBSCRIPTION_PLAN',id:'#mkq-plan',subscription_plan_data:{name:recurringPlanName(d.title,d.line_items),all_items:true}}});
-  const {catalog_object:variation}=await square('catalog/object','POST',{idempotency_key:`variation-${stored.id}`,object:{type:'SUBSCRIPTION_PLAN_VARIATION',id:'#mkq-variation',subscription_plan_variation_data:{name:recurringPlanName(d.title,d.line_items),subscription_plan_id:plan.id,phases:[{cadence:d.cadence==='monthly'?'MONTHLY':'ANNUAL',ordinal:0,pricing:{type:'STATIC',price:{amount:totals.subtotal,currency:'USD'}}}]}}});
-  const {subscription}=await square('subscriptions','POST',{idempotency_key:`subscription-${stored.id}`,location_id:location.id,plan_variation_id:variation.id,customer_id:customerId,start_date:d.due_date,...(d.tax_mode==='exclusive'?{tax_percentage:String(d.tax_percent)}:{})});
+  const subscription=await createItemizedSubscription({...d,id:stored.id},location.id,customerId,square,async values=>{const {error}=await db.from('mkq_billing_drafts').update(values).eq('id',stored.id);if(error)throw error;});
   const {error}=await db.from('mkq_billing_drafts').update({square_plan_id:variation.id,square_subscription_id:subscription.id,status:'subscription_active'}).eq('id',stored.id);if(error)throw error;return reply({subscription_id:subscription.id});
  }
  if(d.cadence!=='once')throw new Error('Recurring drafts must use Activate subscription.');
