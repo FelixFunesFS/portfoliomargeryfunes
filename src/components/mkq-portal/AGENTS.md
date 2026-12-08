@@ -7,3 +7,5 @@
 - Edit invoice metadata, existing installment dates, and supported payment options through sparse Square updates; keep invoice amounts/taxes and recurring schedules in Square, so historical totals and payment allocations cannot be silently rewritten.
 - Edit only STATIC subscription price overrides and tax rates, preserve cadence/card authorization, and warn that existing saved-card authorization applies to future bills; reject stale versions and claim each approval once to avoid duplicate actions.
 - Store imported billing edits in owner-scoped proposals separate from live records and approve only saved proposals, so AI and draft saves never change Square.
+
+- Store draft standard prices and fixed line discounts separately in integer cents; use the shared net calculation and explicit Square order discounts, blocking discounted STATIC subscriptions, so client-facing billing cannot disguise discounts as standard prices.

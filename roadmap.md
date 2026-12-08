@@ -260,3 +260,7 @@
 - [x] Add source filtering, direct-payment KPIs, refunds, and transaction drill-downs to Sales & cashflow.
 - [x] Refresh real Square data (401 payments, 45 direct), verify signed-in desktop/phone reporting, and run 128 regression tests; save without publishing.
 - [x] Record Erin Adams' owner-confirmed $42 monthly hosting price and future $80 monthly PWA milestone on her private client record; no billing applied or sent. Her itemized Square plan correctly blocks portal price overrides and requires owner-approved editing in Square.
+
+# Explicit hosting discounts
+- [x] Add manual/NLP line discounts, preserve gross/discount/net in drafts and review, and show Misty Yoga as $42 less $22.
+- [x] Verify discount arithmetic, owner draft save/reload, desktop/390px phone display, and approval safeguards without sending or changing live Square billing. Recurring line-item discount activation remains in Square rather than silently hiding the discount in a STATIC price.
