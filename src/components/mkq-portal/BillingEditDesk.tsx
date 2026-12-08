@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
-import { ExternalLink, Save, ShieldCheck, Sparkles } from 'lucide-react';
+import { ExternalLink, Save, ShieldCheck, Sparkles, Trash2, Undo2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { supabase } from '@/integrations/supabase/client';
 import { editBlocker, type EditKind, type EditValues, type EditOriginal } from '../../../supabase/functions/_shared/mkq-billing-edits';
 export type EditTarget = { kind: EditKind; square_id: string };
-type Proposal = { id: string; kind: EditKind; square_id: string; original: EditOriginal; proposed: EditValues; status: string; result?: {status:string;version:number} | null };
+type Proposal = { id: string; kind: EditKind; square_id: string; original: EditOriginal; proposed: EditValues; status: string; deleted_at?: string | null; result?: {status:string;version:number} | null };
 const money = (v: number | null, currency: string) => v === null ? 'Not reported' : new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(v / 100);
 export default function BillingEditDesk({ target, invoke, onApplied }: { target: EditTarget | null; invoke: (body: unknown) => Promise<any>; onApplied: () => Promise<void> }) {
+  const [showTrash,setShowTrash]=useState(false),[deleteTarget,setDeleteTarget]=useState<Proposal|null>(null);
   const [edit, setEdit] = useState<Proposal | null>(null), [values, setValues] = useState<EditValues | null>(null);
   const [saved, setSaved] = useState<Proposal[]>([]), [open, setOpen] = useState(false), [busy, setBusy] = useState(false), [message, setMessage] = useState(''), [command, setCommand] = useState(''), [review, setReview] = useState(false);
   async function loadSaved() {
@@ -16,6 +17,7 @@ export default function BillingEditDesk({ target, invoke, onApplied }: { target:
     setSaved((data ?? []).map(d => ({ ...d, kind: d.kind as EditKind, original: d.original as unknown as EditOriginal, proposed: d.proposed as unknown as EditValues, result: d.result as unknown as Proposal['result'] })));
   }
   async function run(fn: () => Promise<void>) { setBusy(true); setMessage(''); try { await fn(); } catch (e) { setMessage(e instanceof Error ? e.message : 'Request failed.'); } finally { setBusy(false); } }
+  async function trash(d:Proposal,restore=false){await run(async()=>{await invoke({action:restore?'restore_edit':'delete_edit',id:d.id,confirmed:true});setDeleteTarget(null);if(edit?.id===d.id)setOpen(false);await loadSaved();setMessage(restore?'Proposal restored. Square unchanged.':'Proposal moved to Trash. Square unchanged.');});}
   function display(d: Proposal) { setEdit(d); setValues(d.proposed); setReview(false); setCommand(''); setMessage(''); setOpen(true); }
   useEffect(() => { void loadSaved().catch(e => setMessage(e.message)); }, []);
   useEffect(() => { if (!target) return; setOpen(true); setEdit(null); setValues(null); void run(async () => { const { edit: d } = await invoke({ action: 'open_edit', ...target }); display(d); await loadSaved(); }); }, [target]);
@@ -31,8 +33,9 @@ export default function BillingEditDesk({ target, invoke, onApplied }: { target:
     { key: 'card_enabled', label: 'Accept cards', format: v => v.card_enabled ? 'Yes' : 'No' }, { key: 'ach_enabled', label: 'Accept ACH', format: v => v.ach_enabled ? 'Yes' : 'No' }, { key: 'save_card', label: 'Offer save card', format: v => v.save_card ? 'Yes' : 'No' },
   ];
   return <>
-    {saved.length > 0 && <details className="mb-6"><summary className="cursor-pointer py-3 font-medium">Billing edit proposals · {saved.filter(d => d.status === 'draft').length} awaiting review</summary>{saved.map(d => <div className="portal-record" key={d.id}><div><h3>{d.original.label}</h3><p className="portal-muted">{d.kind} · {d.status === 'failed' || d.status === 'applying' ? 'Check Square before attempting another change' : d.status === 'draft' ? 'Not approved or sent' : 'Applied in Square'}</p></div><Button variant="outline" onClick={() => display(d)}>Review {d.status === 'draft' ? 'draft' : 'result'}</Button></div>)}</details>}
+    {saved.length > 0 && <details className="mb-6"><summary className="cursor-pointer py-3 font-medium">Billing edit proposals · {saved.filter(d => d.status === 'draft'&&!d.deleted_at).length} awaiting review</summary><Button variant="outline" onClick={()=>setShowTrash(v=>!v)}><Trash2/>{showTrash?'Show proposals':'Trash'}</Button>{saved.filter(d=>showTrash?!!d.deleted_at:!d.deleted_at).map(d => <div className="portal-record" key={d.id}><div><h3>{d.original.label}</h3><p className="portal-muted">{d.kind} · {d.status === 'failed' || d.status === 'applying' ? 'Check Square before attempting another change' : d.status === 'draft' ? 'Not approved or sent' : 'Applied in Square'}</p></div><div className="portal-actions">{d.deleted_at?<Button variant="outline" disabled={busy} onClick={()=>trash(d,true)}><Undo2/>Restore</Button>:<><Button variant="outline" onClick={() => display(d)}>Review {d.status === 'draft' ? 'draft' : 'result'}</Button>{d.status==='draft'&&<Button variant="outline" size="icon" aria-label={`Delete proposal ${d.original.label}`} disabled={busy} onClick={()=>setDeleteTarget(d)}><Trash2/></Button>}</>}</div></div>)}</details>}
     {message && !open && <p className="portal-error" role="status">{message}</p>}
+    <Dialog open={!!deleteTarget} onOpenChange={v=>{if(!v&&!busy)setDeleteTarget(null);}}><DialogContent className="mkq-consulting mkq-portal portal-edit-dialog"><DialogTitle>Delete this edit proposal?</DialogTitle><DialogDescription>Move {deleteTarget?.original.label} to Trash. You can restore it later. Nothing changes in Square.</DialogDescription><div className="portal-actions"><Button variant="outline" disabled={busy} onClick={()=>setDeleteTarget(null)}>Keep proposal</Button><Button disabled={busy} onClick={()=>{if(deleteTarget)void trash(deleteTarget);}}><Trash2/>Move to Trash</Button></div></DialogContent></Dialog>
     <Dialog open={open} onOpenChange={value => { if (!busy) { setOpen(value); setReview(false); } }}>
       <DialogContent className="mkq-consulting mkq-portal portal-edit-dialog" onInteractOutside={e => { if (busy) e.preventDefault(); }} onEscapeKeyDown={e => { if (busy) e.preventDefault(); }}>
         <DialogTitle>{review ? 'Approve billing changes' : edit ? `Edit ${edit.kind}` : 'Opening Square record…'}</DialogTitle>
@@ -58,7 +61,7 @@ export default function BillingEditDesk({ target, invoke, onApplied }: { target:
               </>}
             </fieldset>
             {blocker && <p className="portal-error">{blocker}</p>}
-            <div className="portal-actions"><Button variant="outline" disabled={busy} onClick={() => run(async () => { const { edit: d } = await invoke({ action: 'save_edit', id: edit.id, values }); setEdit(d); await loadSaved(); setMessage('Proposal saved. Nothing changed in Square.'); })}><Save />Save proposal</Button><Button disabled={busy || !!blocker} onClick={() => run(async () => { const { edit: d } = await invoke({ action: 'save_edit', id: edit.id, values }); setEdit(d); setValues(d.proposed); setReview(true); await loadSaved(); })}><ShieldCheck />Review changes</Button></div>
+            <div className="portal-actions"><Button variant="outline" disabled={busy} onClick={() => run(async () => { const { edit: d } = await invoke({ action: 'save_edit', id: edit.id, values }); setEdit(d); await loadSaved(); setMessage('Proposal saved. Nothing changed in Square.'); })}><Save />Save proposal</Button><Button variant="outline" disabled={busy} onClick={()=>{setValues(edit.proposed);setReview(false);}}>Discard changes</Button><Button disabled={busy || !!blocker} onClick={() => run(async () => { const { edit: d } = await invoke({ action: 'save_edit', id: edit.id, values }); setEdit(d); setValues(d.proposed); setReview(true); await loadSaved(); })}><ShieldCheck />Review changes</Button></div>
             {changed && <p className="portal-note">Unsaved changes</p>}
           </>}
           {(review || edit.status !== 'draft') && <>

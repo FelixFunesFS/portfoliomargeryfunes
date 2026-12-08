@@ -49,6 +49,7 @@ export type Database = {
           card_enabled: boolean
           client_id: string
           created_at: string
+          deleted_at: string | null
           due_date: string
           id: string
           line_items: NonNullable<Json>
@@ -75,6 +76,7 @@ export type Database = {
           card_enabled?: boolean
           client_id: string
           created_at?: string
+          deleted_at?: string | null
           due_date?: string
           id?: string
           line_items?: NonNullable<Json>
@@ -100,6 +102,7 @@ export type Database = {
           card_enabled?: boolean
           client_id?: string
           created_at?: string
+          deleted_at?: string | null
           due_date?: string
           id?: string
           line_items?: NonNullable<Json>
@@ -132,6 +135,7 @@ export type Database = {
       mkq_billing_edits: {
         Row: {
           created_at: string
+          deleted_at: string | null
           id: string
           kind: string
           original: NonNullable<Json>
@@ -144,6 +148,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           created_at?: string
+          deleted_at?: string | null
           id?: string
           kind: string
           original: NonNullable<Json>
@@ -155,6 +160,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          deleted_at?: string | null
           id?: string
           kind?: string
           original?: NonNullable<Json>

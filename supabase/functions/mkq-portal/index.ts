@@ -4,6 +4,7 @@ import { z } from 'npm:zod@3';
 import { streamResponse, GatewayError } from 'npm:@lovable.dev/ai-gateway@0.1.22';
 import type {} from '../_shared/ai-gateway/models.d.ts';
 import { billingTotals, billingBlocker, hostingTax, isHosting, squareOrderLines } from '../_shared/mkq-billing.ts';
+import { trashBlocker } from '../_shared/mkq-draft-lifecycle.ts';
 import { createItemizedSubscription, matchingSubscription } from '../_shared/mkq-subscriptions.ts';
 import { squarePages, customerName, matchClient, subscriptionRecord, type SquareCustomer, type SquareSubscription, type CatalogPlan, type LocalClient } from '../_shared/mkq-square-sync.ts';
 import { invoiceRecord, type SquareInvoice } from '../_shared/mkq-invoices.ts';
@@ -14,6 +15,7 @@ const Line = z.object({project_id:z.string().uuid().nullable(),description:z.str
 const Draft = z.object({client_id:z.string().uuid(),title:z.string().trim().min(1).max(200),line_items:z.array(Line).min(1).max(20),tax_mode:z.enum(['inclusive','exclusive','none']),tax_percent:z.number().min(0).max(100),tax_confirmed:z.boolean(),card_enabled:z.boolean(),ach_enabled:z.boolean(),save_card:z.boolean(),surcharge_requested:z.boolean(),cadence:z.enum(['once','monthly','yearly']),due_date:z.string().regex(/^\d{4}-\d{2}-\d{2}$/),notes:z.string().max(2000)});
 const Input = z.discriminatedUnion('action',[
  z.object({action:z.literal('config')}),z.object({action:z.literal('sync_square')}),z.object({action:z.literal('interpret'),request_id:z.string().uuid(),command:z.string().trim().min(1).max(1500)}),
+ z.object({action:z.enum(['delete_draft','restore_draft','delete_edit','restore_edit']),id:z.string().uuid(),confirmed:z.literal(true)}),
  z.object({action:z.literal('save'),id:z.string().uuid().optional(),draft:Draft}),
  z.object({action:z.literal('open_edit'),kind:z.enum(['invoice','subscription']),square_id:z.string().min(1).max(200)}),
  z.object({action:z.literal('save_edit'),id:z.string().uuid(),values:EditValues}),
@@ -43,7 +45,19 @@ Deno.serve(async req=>{
  if(roleError||!allowed)return reply({error:'This account is not authorized for MKQ.'},403);
  const db=createClient(url,service); const parsed=Input.safeParse(await req.json());
  if(!parsed.success)return reply({error:parsed.error.flatten()},400); const input=parsed.data;
+ if(['delete_draft','restore_draft','delete_edit','restore_edit'].includes(input.action)){
+  if(!('id' in input))return reply({error:'Select a record.'},400);
+  const isEdit=input.action.endsWith('_edit'),restore=input.action.startsWith('restore_');
+  const table=isEdit?'mkq_billing_edits':'mkq_billing_drafts';
+  let query=db.from(table).select('*').eq('id',input.id);if(isEdit)query=query.eq('user_id',user.id);
+  const {data:record,error}=await query.single();if(error||!record)return reply({error:'Record not found.'},404);
+  const blocker=trashBlocker(record,isEdit);if(blocker)return reply({error:blocker},409);
+  const {error:updateError}=await db.from(table).update({deleted_at:restore?null:new Date().toISOString()}).eq('id',record.id);
+  if(updateError){if(updateError.code==='23505')return reply({error:'Another pending proposal already exists. Delete it before restoring this one.'},409);throw updateError;}
+  return reply({id:record.id,deleted:!restore});
+ }
  if(input.action==='open_edit'){
+  const {data:pending,error:pendingError}=await db.from('mkq_billing_edits').select('*').eq('user_id',user.id).eq('kind',input.kind).eq('square_id',input.square_id).eq('status','draft').is('deleted_at',null).maybeSingle();if(pendingError)throw pendingError;if(pending)return reply({edit:pending});
   const table=input.kind==='invoice'?'mkq_square_invoices':'mkq_square_subscriptions';
   const {data:cached}=await db.from(table).select('*').eq('id',input.square_id).single();if(!cached)return reply({error:'Import this record from Square first.'},404);
   let original:EditOriginal;
@@ -59,10 +73,10 @@ Deno.serve(async req=>{
    if(planId){const {object}=await square(`catalog/object/${encodeURIComponent(planId)}`);const phases=object.subscription_plan_variation_data?.phases??object.subscription_plan_data?.phases??[];staticPrice=phases.length>0&&phases.every((p:{pricing?:{type:string};recurring_price_money?:unknown})=>p.pricing?.type==='STATIC'||!!p.recurring_price_money);}
    original={version:s.version,status:s.status,label:cached.name,amount_editable:staticPrice,currency:s.price_override_money?.currency??cached.currency??'USD',payment_dates:[],has_saved_card:!!s.card_id,values:{...defaults,title:cached.name,amount_cents:s.price_override_money?.amount??cached.amount_cents,tax_percent:Number(s.tax_percentage??0)}};
   }
-  const {data:edit,error}=await db.from('mkq_billing_edits').insert({user_id:user.id,kind:input.kind,square_id:input.square_id,original,proposed:original.values}).select().single();if(error)throw error;return reply({edit});
+  const {data:edit,error}=await db.from('mkq_billing_edits').insert({user_id:user.id,kind:input.kind,square_id:input.square_id,original,proposed:original.values}).select().single();if(error){if(error.code==='23505'){const {data:existing}=await db.from('mkq_billing_edits').select('*').eq('user_id',user.id).eq('kind',input.kind).eq('square_id',input.square_id).eq('status','draft').is('deleted_at',null).single();if(existing)return reply({edit:existing});}throw error;}return reply({edit});
  }
  if(input.action==='save_edit'||input.action==='apply_edit'||input.action==='publish_edit'){
-  const {data:edit,error}=await db.from('mkq_billing_edits').select('*').eq('id',input.id).eq('user_id',user.id).single();if(error||!edit)return reply({error:'Edit proposal not found.'},404);
+  const {data:edit,error}=await db.from('mkq_billing_edits').select('*').eq('id',input.id).eq('user_id',user.id).single();if(error||!edit||edit.deleted_at)return reply({error:'Edit proposal not found or in Trash.'},404);
   if(input.action==='save_edit'){
    if(edit.status!=='draft')return reply({error:'Open a fresh edit; this proposal already reached approval.'},409);
    const {data:saved,error:saveError}=await db.from('mkq_billing_edits').update({proposed:input.values}).eq('id',edit.id).eq('status','draft').select().single();if(saveError)throw saveError;return reply({edit:saved});
@@ -146,7 +160,7 @@ Deno.serve(async req=>{
  }
  if(input.action==='interpret'||input.action==='interpret_edit'){
   let editContext:{kind:string;original:EditOriginal;values:z.infer<typeof EditValues>}|undefined;
-  if(input.action==='interpret_edit'){const {data:edit}=await db.from('mkq_billing_edits').select('*').eq('id',input.id).eq('user_id',user.id).eq('status','draft').single();if(!edit)return reply({error:'Open a draft edit first.'},404);editContext={kind:edit.kind,original:edit.original as EditOriginal,values:input.values};}
+  if(input.action==='interpret_edit'){const {data:edit}=await db.from('mkq_billing_edits').select('*').eq('id',input.id).eq('user_id',user.id).eq('status','draft').is('deleted_at',null).single();if(!edit)return reply({error:'Open a draft edit first.'},404);editContext={kind:edit.kind,original:edit.original as EditOriginal,values:input.values};}
   const {data:prior}=await db.from('mkq_ai_requests').select('status,result').eq('id',input.request_id).eq('user_id',user.id).maybeSingle();
   if(prior)return prior.status==='completed'?reply({suggestion:prior.result,cached:true}):reply({error:'This command already started. Its result may be billed; do not automatically resend.'},409);
   const {error:claimError}=await db.from('mkq_ai_requests').insert({id:input.request_id,user_id:user.id,command:input.command});
@@ -172,14 +186,14 @@ Deno.serve(async req=>{
   const {data:client}=await db.from('mkq_clients').select('id').eq('id',d.client_id).maybeSingle();if(!client)return reply({error:'Choose an existing client.'},400);
   const ids=d.line_items.flatMap(l=>l.project_id?[l.project_id]:[]);
   if(ids.length){const {data:projects}=await db.from('mkq_projects').select('id,client_id').in('id',ids);if(ids.some(id=>!projects?.some(p=>p.id===id&&p.client_id===d.client_id)))return reply({error:'Each project must belong to this client.'},400);}
-  if(input.id){const {data:old}=await db.from('mkq_billing_drafts').select('status,square_order_id').eq('id',input.id).single();if(old?.status!=='draft'||old.square_order_id)return reply({error:'Square-linked drafts cannot be edited here. Make a new draft.'},409);}
+  if(input.id){const {data:old}=await db.from('mkq_billing_drafts').select('status,square_order_id,deleted_at').eq('id',input.id).single();if(old?.status!=='draft'||old.square_order_id||old.deleted_at)return reply({error:'Square-linked drafts cannot be edited here. Make a new draft.'},409);}
   const query=input.id?db.from('mkq_billing_drafts').update(d).eq('id',input.id):db.from('mkq_billing_drafts').insert(d);
   const {data,error}=await query.select().single();if(error)throw error;return reply({draft:data});
  }
  const {locations=[]}=await square('locations');const location=locations.find((l:{status:string;currency:string})=>l.status==='ACTIVE'&&l.currency==='USD');
  if(!location)throw new Error('An active USD Square location is required.');
  if(input.action==='config')return reply({environment:Deno.env.get('SQUARE_CONNECTION_ENVIRONMENT'),location:location.name,currency:location.currency,connected:true,webhook_ready:!!Deno.env.get('SQUARE_WEBHOOK_SIGNATURE_KEY')});
- const {data:stored,error:readError}=await db.from('mkq_billing_drafts').select('*').eq('id',input.id).single();if(readError||!stored)return reply({error:'Draft not found.'},404);
+ const {data:stored,error:readError}=await db.from('mkq_billing_drafts').select('*').eq('id',input.id).single();if(readError||!stored||stored.deleted_at)return reply({error:'Draft not found or in Trash.'},404);
  const d=Draft.parse(stored);const {data:client}=await db.from('mkq_clients').select('*').eq('id',d.client_id).single();if(!client)throw new Error('Client not found.');
  if(input.action==='refresh'){
   if(stored.square_invoice_id){const {invoice}=await square(`invoices/${stored.square_invoice_id}`);const status=invoice.status==='PAID'?'paid':invoice.status==='CANCELED'?'canceled':invoice.status==='DRAFT'?'square_draft':'sent';await db.from('mkq_billing_drafts').update({status,square_invoice_url:invoice.public_url??null}).eq('id',stored.id);return reply({status});}

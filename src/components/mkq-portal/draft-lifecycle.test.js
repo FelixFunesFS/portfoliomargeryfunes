@@ -1,0 +1,10 @@
+import {test,expect} from 'bun:test';
+import {trashBlocker} from '../../../supabase/functions/_shared/mkq-draft-lifecycle.ts';
+test('unused drafts can be deleted and restored',()=>expect(trashBlocker({status:'draft'},false)).toBeNull());
+test('legacy link can be hidden without deleting Square billing',()=>expect(trashBlocker({status:'autopay_link'},false)).toBeNull());
+test('active Misty subscription is protected',()=>expect(trashBlocker({status:'subscription_active',square_subscription_id:'19f4293e-b020-4641-adf1-84312508593e'},false)).toBeTruthy());
+test('partially created Square order is protected',()=>expect(trashBlocker({status:'draft',square_order_id:'order'},false)).toBeTruthy());
+test('Square invoice cannot be locally deleted',()=>expect(trashBlocker({status:'square_draft',square_invoice_id:'invoice'},false)).toBeTruthy());
+test('unapproved Erin proposal can be deleted',()=>expect(trashBlocker({status:'draft'},true)).toBeNull());
+test('approved proposal cannot be erased',()=>expect(trashBlocker({status:'applied'},true)).toBeTruthy());
+test('in-flight proposal cannot be erased',()=>expect(trashBlocker({status:'applying'},true)).toBeTruthy());
