@@ -14,16 +14,249 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      mkq_ai_requests: {
+        Row: {
+          command: string
+          created_at: string
+          id: string
+          result: Json | null
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          command: string
+          created_at?: string
+          id: string
+          result?: Json | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          command?: string
+          created_at?: string
+          id?: string
+          result?: Json | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      mkq_billing_drafts: {
+        Row: {
+          ach_enabled: boolean
+          cadence: string
+          card_enabled: boolean
+          client_id: string
+          created_at: string
+          due_date: string
+          id: string
+          line_items: NonNullable<Json>
+          notes: string
+          save_card: boolean
+          square_invoice_id: string | null
+          square_invoice_url: string | null
+          square_order_id: string | null
+          square_plan_id: string | null
+          square_subscription_id: string | null
+          status: string
+          surcharge_requested: boolean
+          tax_confirmed: boolean
+          tax_mode: string
+          tax_percent: number
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          ach_enabled?: boolean
+          cadence?: string
+          card_enabled?: boolean
+          client_id: string
+          created_at?: string
+          due_date?: string
+          id?: string
+          line_items?: NonNullable<Json>
+          notes?: string
+          save_card?: boolean
+          square_invoice_id?: string | null
+          square_invoice_url?: string | null
+          square_order_id?: string | null
+          square_plan_id?: string | null
+          square_subscription_id?: string | null
+          status?: string
+          surcharge_requested?: boolean
+          tax_confirmed?: boolean
+          tax_mode?: string
+          tax_percent?: number
+          title: string
+        }
+        Update: {
+          ach_enabled?: boolean
+          cadence?: string
+          card_enabled?: boolean
+          client_id?: string
+          created_at?: string
+          due_date?: string
+          id?: string
+          line_items?: NonNullable<Json>
+          notes?: string
+          save_card?: boolean
+          square_invoice_id?: string | null
+          square_invoice_url?: string | null
+          square_order_id?: string | null
+          square_plan_id?: string | null
+          square_subscription_id?: string | null
+          status?: string
+          surcharge_requested?: boolean
+          tax_confirmed?: boolean
+          tax_mode?: string
+          tax_percent?: number
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mkq_billing_drafts_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "mkq_clients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mkq_clients: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          name: string
+          notes: string
+          square_customer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email?: string
+          id?: string
+          name: string
+          notes?: string
+          square_customer_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          name?: string
+          notes?: string
+          square_customer_id?: string | null
+        }
+        Relationships: []
+      }
+      mkq_owner_emails: {
+        Row: {
+          email: string
+        }
+        ComputedFields: never
+        Insert: {
+          email: string
+        }
+        Update: {
+          email?: string
+        }
+        Relationships: []
+      }
+      mkq_projects: {
+        Row: {
+          client_id: string
+          created_at: string
+          hosting_cents: number
+          id: string
+          name: string
+          scope: string
+          status: string
+          url: string
+        }
+        ComputedFields: never
+        Insert: {
+          client_id: string
+          created_at?: string
+          hosting_cents?: number
+          id?: string
+          name: string
+          scope?: string
+          status?: string
+          url?: string
+        }
+        Update: {
+          client_id?: string
+          created_at?: string
+          hosting_cents?: number
+          id?: string
+          name?: string
+          scope?: string
+          status?: string
+          url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mkq_projects_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "mkq_clients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mkq_webhook_events: {
+        Row: {
+          event_id: string
+          received_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          event_id: string
+          received_at?: string
+        }
+        Update: {
+          event_id?: string
+          received_at?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      claim_mkq_owner: { Args: Record<PropertyKey, never>; Returns: boolean }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +383,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin"],
+    },
   },
 } as const

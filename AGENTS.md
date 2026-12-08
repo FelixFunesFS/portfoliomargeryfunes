@@ -24,3 +24,6 @@
 
 - Use Bespoke below 700px and the steady four-screen fan at 701px and above; keep tablet fan geometry compact and scrolling native, with no preview switchers or retired variants.
 - Selected Work uses an integrated counter/name/arrow header and a domain eyebrow on phones while preserving the full screenshot, problem, and decision layout; retain desktop tabs and pager, so mobile navigation is not duplicated.
+- Keep the MKQ owner portal separate from public consulting pages; authorize verified emails through a protected allowlist and server-validated roles, so public signup cannot expose client records.
+- MKQ AI extracts editable drafts only on explicit requests; use shared integer-cent billing rules and stored request IDs, so calculations and retries do not trigger autonomous model spending.
+- Square actions require explicit confirmation and stable record-derived idempotency keys; invoice status comes from Square, and unsupported surcharges or recurring ACH remain blocked, so drafts cannot silently charge clients.

@@ -158,6 +158,6 @@ export default function MkqConsulting({ language = 'en' }: { language?: Portfoli
         <div className="mkq-wrap mkq-contact-grid"><div><p className="mkq-label">{c.contact.eyebrow}</p><h2 id="mkq-contact-title">{c.contact.title}</h2></div><div className="mkq-contact-copy"><p>{c.contact.intro}</p><Button asChild className="mkq-button"><a href={mailto}>{c.contact.primary}<ArrowRight size={18} aria-hidden="true" /></a></Button></div></div>
       </section>
     </main>
-    <footer className="mkq-footer"><div className="mkq-wrap mkq-footer-inner"><span>© {new Date().getFullYear()} {mkqCompany.name} · {c.footer}</span><div className="mkq-footer-links"><Link to={portfolioHome(language)}>{c.portfolio}</Link><a href={mkqCompany.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="#mkq-top">{c.backToTop} ↑</a></div></div></footer>
+    <footer className="mkq-footer"><div className="mkq-wrap mkq-footer-inner"><span>© {new Date().getFullYear()} {mkqCompany.name} · {c.footer}</span><div className="mkq-footer-links"><Link to="/consulting/portal">{language === 'es' ? 'Portal del propietario' : 'Owner portal'}</Link><Link to={portfolioHome(language)}>{c.portfolio}</Link><a href={mkqCompany.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="#mkq-top">{c.backToTop} ↑</a></div></div></footer>
   </div>;
 }

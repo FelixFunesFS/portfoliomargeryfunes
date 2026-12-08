@@ -1,0 +1,12 @@
+import { test, expect } from 'bun:test';
+import { billingTotals, billingBlocker, hostingExample } from '../../../supabase/functions/_shared/mkq-billing';
+const defaults = {tax_confirmed:true,surcharge_requested:false,card_enabled:true,ach_enabled:true,cadence:'once',save_card:true,tax_mode:'inclusive',tax_percent:0};
+test('Poco Coco hosting is $42',()=>expect(hostingExample[0].amount_cents).toBe(4200));
+test('Yoga hosting is discounted to $20',()=>expect(hostingExample[1].amount_cents).toBe(2000));
+test('combined hosting is $62 with included taxes',()=>expect(billingTotals(hostingExample,'inclusive',8).total).toBe(6200));
+test('inclusive tax is extracted, not added',()=>expect(billingTotals([{project_id:null,description:'Hosting',amount_cents:10800}],'inclusive',8)).toEqual({subtotal:10000,tax:800,total:10800}));
+test('ACH invoice has no method surcharge',()=>expect(billingTotals(hostingExample,'none',0).total).toBe(6200));
+test('unconfirmed tax cannot send',()=>expect(billingBlocker({...defaults,tax_confirmed:false})).toContain('Confirm'));
+test('unverified card surcharge cannot send',()=>expect(billingBlocker({...defaults,surcharge_requested:true})).toContain('surcharges'));
+test('subscriptions with ACH cannot activate',()=>expect(billingBlocker({...defaults,cadence:'monthly'})).toContain('do not support ACH'));
+test('fractional cents rejected',()=>expect(()=>billingTotals([{project_id:null,description:'Hosting',amount_cents:42.5}],'none',0)).toThrow());

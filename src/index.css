@@ -284,6 +284,9 @@ body {
   --mkq-ink: 218 72% 12%;
   --mkq-muted: 215 17% 42%;
   --mkq-line: 215 24% 80%;
+  --google-button-bg: 0 0% 100%;
+  --google-button-text: 0 0% 12.2%;
+  --google-button-border: 220 1.2% 46.1%;
   --mkq-on-blue: 60 20% 96%;
   --mkq-on-blue-muted: 213 30% 76%;
   --background: var(--mkq-paper);

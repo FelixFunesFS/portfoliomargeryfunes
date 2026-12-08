@@ -222,3 +222,10 @@
 # B2B SaaS keyword on the résumé
 - [x] Name B2B SaaS platforms in both résumé summaries, the consulting scope, and a capabilities group; leave the homepage hero and metadata wording unchanged.
 - [x] Regenerate both PDFs and verify both résumé pages and actual downloads in both languages; add a résumé positioning test and run the suite.
+
+# Private MKQ operations portal
+- [ ] Add owner-only login and client/project scope records.
+- [ ] Add editable billing drafts with $42 Poco Coco hosting and discounted $20 yoga hosting.
+- [ ] Connect Square invoices and recurring billing with review-before-send controls.
+- [ ] Add on-demand AI command interpretation without autonomous loops or AI calculations.
+- [ ] Verify access, draft persistence, billing safeguards, and desktop/phone layouts.

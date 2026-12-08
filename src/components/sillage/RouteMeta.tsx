@@ -8,6 +8,18 @@ const setMeta = (selector: string, attribute: 'content' | 'href', value: string)
 export default function RouteMeta() {
   const { pathname } = useLocation();
   useEffect(() => {
+    const privatePortal = pathname === '/consulting/portal' || pathname === '/consulting/auth';
+    let robots = document.head.querySelector<HTMLMetaElement>('meta[name="robots"][data-mkq-private]');
+    if (privatePortal) {
+      if (!robots) { robots = document.createElement('meta'); robots.name = 'robots'; robots.dataset.mkqPrivate = 'true'; document.head.appendChild(robots); }
+      robots.content = 'noindex, nofollow, noarchive';
+      document.title = 'MKQ Consulting LLC | Private owner portal';
+      for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) setMeta(selector, 'content', 'Private MKQ workspace for clients, project scopes, and billing.');
+      for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) setMeta(selector, 'content', document.title);
+      document.documentElement.lang = 'en';
+      return;
+    }
+    robots?.remove();
     const meta = pageMeta(pathname) ?? pageMeta('/');
     if (!meta) return;
     document.title = meta.title;
