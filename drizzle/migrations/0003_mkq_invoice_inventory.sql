@@ -1,0 +1,11 @@
+CREATE TABLE public.mkq_square_invoices (id text PRIMARY KEY, client_id uuid REFERENCES public.mkq_clients(id), location_id text NOT NULL, subscription_id text, invoice_number text, title text NOT NULL DEFAULT '', status text NOT NULL, currency text, amount_cents bigint, paid_cents bigint, due_date date, public_url text, scheduled_at timestamptz, created_at timestamptz, updated_at timestamptz, synced_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT ON public.mkq_square_invoices TO authenticated;
+GRANT ALL ON public.mkq_square_invoices TO service_role;
+ALTER TABLE public.mkq_square_invoices ENABLE ROW LEVEL SECURITY;
+CREATE POLICY owner_invoices_read ON public.mkq_square_invoices FOR SELECT TO authenticated USING (public.has_role(auth.uid(), 'admin'::public.app_role));
+CREATE INDEX mkq_square_invoices_client_idx ON public.mkq_square_invoices(client_id);
+ALTER TABLE public.mkq_projects ADD COLUMN source_project_id text;
+CREATE UNIQUE INDEX mkq_projects_source_idx ON public.mkq_projects(source_project_id) WHERE source_project_id IS NOT NULL;
+ALTER TABLE public.mkq_projects ADD COLUMN hosting_tax_percent numeric NOT NULL DEFAULT 9 CHECK (hosting_tax_percent >= 0 AND hosting_tax_percent <= 100);
+ALTER TABLE public.mkq_square_subscriptions ADD COLUMN hosting_tax_default numeric;
+COMMENT ON COLUMN public.mkq_square_subscriptions.hosting_tax_default IS 'Local owner-requested tax default only; never an assertion of actual Square subscription tax.';

@@ -1,5 +1,7 @@
 export type BillingLine = { project_id: string | null; description: string; amount_cents: number };
 export type TaxMode = 'inclusive' | 'exclusive' | 'none';
+export const hostingTax = { state: 6, local: 3, total: 9 } as const;
+export function isHosting(description: string) { return /\bhosting\b/i.test(description); }
 export function billingTotals(lines: BillingLine[], mode: TaxMode, rate: number) {
   if (!lines.length || lines.length > 20 || lines.some(l => !Number.isSafeInteger(l.amount_cents) || l.amount_cents < 0 || !l.description.trim())) throw new Error('Add valid line items in cents.');
   if (!Number.isFinite(rate) || rate < 0 || rate > 100) throw new Error('Tax must be between 0 and 100%.');

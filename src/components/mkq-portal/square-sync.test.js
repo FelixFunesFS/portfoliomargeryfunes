@@ -25,3 +25,5 @@ test('subscription price overrides plan amount without guessed hosting prices',(
  const record=subscriptionRecord({id:'s',customer_id:'c',location_id:'l',status:'ACTIVE',price_override_money:{amount:6200,currency:'USD'}},'local',{subscription_plan_variation_data:{name:'Hosting',phases:[{cadence:'MONTHLY',pricing:{price:{amount:4200,currency:'USD'}}}]}});
  expect(record.amount_cents).toBe(6200);expect(record.cadence).toBe('MONTHLY');expect(record.name).toBe('Hosting');
 });
+test("hosting subscription uses local 9% default without changing Square price",()=>{const row=subscriptionRecord({id:"s",customer_id:"c",location_id:"l",status:"ACTIVE",price_override_money:{amount:4200,currency:"USD"}},"local",{subscription_plan_data:{name:"Website Hosting"}});expect(row.hosting_tax_default).toBe(9);expect(row.amount_cents).toBe(4200);});
+test("non-hosting subscription has no inferred hosting tax",()=>expect(subscriptionRecord({id:"s",customer_id:"c",location_id:"l",status:"ACTIVE"},"local",{subscription_plan_data:{name:"Virtual Assistant"}}).hosting_tax_default).toBeNull());

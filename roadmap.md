@@ -241,3 +241,10 @@
 - [x] Import all paginated Square customers and subscriptions without changing billing; preserve local client notes and avoid duplicate links. Imported 19 Square customers and 8 subscriptions; retained 2 existing local clients.
 - [x] Show imported subscriptions separately from drafts with actual status, plan, available amount, and dates; provide manual refresh without AI usage. Variable or unavailable plan prices are labeled rather than guessed.
 - [x] Run the live import, verify signed-in desktop/phone readback and repeat-sync safety (zero new clients on repeat), and run regression tests. No Square billing changed; build OK.
+
+# Hosting tax, Square invoices, and project inventory
+- [x] Apply owner-requested hosting default: 9% (6% SC + 3% local), without changing live Square charges.
+- [x] Import and display Square invoices, including subscription-linked recurring invoices.
+- [x] Review all 18 owned published projects plus this portfolio; register 19 scopes with 13 verified custom addresses, without guessed fees or client contacts.
+- [x] Verify real owner portal at 1368px and 390px: tax defaults, recurring filters/search/pagination, subscriptions, project links, reload persistence; 112 tests pass and build OK.
+- [ ] Complete six missing custom addresses: awaiting owner URLs for Living Oak, Ortiz Contractor, Benefits Beyond the VA Wall, Visions of Hope, Taniti, and Barber Schedule Hub.

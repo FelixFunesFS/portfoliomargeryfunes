@@ -3,8 +3,9 @@ import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { z } from 'npm:zod@3';
 import { streamResponse, GatewayError } from 'npm:@lovable.dev/ai-gateway@0.1.22';
 import type {} from '../_shared/ai-gateway/models.d.ts';
-import { billingTotals, billingBlocker } from '../_shared/mkq-billing.ts';
+import { billingTotals, billingBlocker, hostingTax, isHosting } from '../_shared/mkq-billing.ts';
 import { squarePages, customerName, matchClient, subscriptionRecord, type SquareCustomer, type SquareSubscription, type CatalogPlan, type LocalClient } from '../_shared/mkq-square-sync.ts';
+import { invoiceRecord, type SquareInvoice } from '../_shared/mkq-invoices.ts';
 const Line = z.object({project_id:z.string().uuid().nullable(),description:z.string().trim().min(1).max(200),amount_cents:z.number().int().min(0).max(100000000)});
 const Draft = z.object({client_id:z.string().uuid(),title:z.string().trim().min(1).max(200),line_items:z.array(Line).min(1).max(20),tax_mode:z.enum(['inclusive','exclusive','none']),tax_percent:z.number().min(0).max(100),tax_confirmed:z.boolean(),card_enabled:z.boolean(),ach_enabled:z.boolean(),save_card:z.boolean(),surcharge_requested:z.boolean(),cadence:z.enum(['once','monthly','yearly']),due_date:z.string().regex(/^\d{4}-\d{2}-\d{2}$/),notes:z.string().max(2000)});
 const Input = z.discriminatedUnion('action',[
@@ -35,10 +36,15 @@ Deno.serve(async req=>{
  if(!parsed.success)return reply({error:parsed.error.flatten()},400); const input=parsed.data;
  if(input.action==='sync_square'){
   // Read-only Square requests: importing never starts, cancels, or charges subscriptions.
-  const [customers,subscriptions]=await Promise.all([
+  const [customers,subscriptions,locationsResult]=await Promise.all([
    squarePages<SquareCustomer>(async cursor=>{const q=new URLSearchParams({limit:'100',...(cursor?{cursor}:{})});const r=await square(`customers?${q}`);return {items:r.customers??[],cursor:r.cursor};}),
-   squarePages<SquareSubscription>(async cursor=>{const r=await square('subscriptions/search','POST',{limit:100,...(cursor?{cursor}:{})});return {items:r.subscriptions??[],cursor:r.cursor};})
+   squarePages<SquareSubscription>(async cursor=>{const r=await square('subscriptions/search','POST',{limit:100,...(cursor?{cursor}:{})});return {items:r.subscriptions??[],cursor:r.cursor};}),
+   square('locations')
   ]);
+  const invoices:SquareInvoice[]=[];
+  for(const location of locationsResult.locations??[]){
+   invoices.push(...await squarePages<SquareInvoice>(async cursor=>{const q=new URLSearchParams({location_id:location.id,limit:'100',...(cursor?{cursor}:{})});const r=await square(`invoices?${q}`);return {items:r.invoices??[],cursor:r.cursor};}));
+  }
   for(const id of new Set(subscriptions.map(s=>s.customer_id))){if(!customers.some(c=>c.id===id)){const {customer}=await square(`customers/${encodeURIComponent(id)}`);customers.push(customer);}}
   const plans=new Map<string,CatalogPlan>();
   const planIds=[...new Set(subscriptions.flatMap(s=>s.plan_variation_id?[s.plan_variation_id]:s.plan_id?[s.plan_id]:[]))];
@@ -56,7 +62,9 @@ Deno.serve(async req=>{
   }
   const records=subscriptions.map(s=>{const clientId=mapping.get(s.customer_id);if(!clientId)throw new Error('A subscription customer could not be linked. Refresh safely to resume.');return subscriptionRecord(s,clientId,plans.get(s.plan_variation_id??s.plan_id??''));});
   if(records.length){const {error}=await db.from('mkq_square_subscriptions').upsert(records,{onConflict:'id'});if(error)throw error;}
-  return reply({customers:customers.length,subscriptions:records.length,added,linked,synced_at:new Date().toISOString()});
+  const invoiceRecords=invoices.map(i=>invoiceRecord(i,mapping.get(i.primary_recipient?.customer_id??'')??null));
+  for(let i=0;i<invoiceRecords.length;i+=100){const {error}=await db.from('mkq_square_invoices').upsert(invoiceRecords.slice(i,i+100),{onConflict:'id'});if(error)throw error;}
+  return reply({customers:customers.length,subscriptions:records.length,invoices:invoiceRecords.length,added,linked,synced_at:new Date().toISOString()});
  }
  if(input.action==='interpret'){
   const {data:prior}=await db.from('mkq_ai_requests').select('status,result').eq('id',input.request_id).eq('user_id',user.id).maybeSingle();
@@ -71,6 +79,7 @@ Deno.serve(async req=>{
    for await(const event of stream){if(event.type==='response.output_text.delta')text+=event.delta; if(event.type==='response.completed')complete=true;}
    if(!complete)throw new Error('AI did not complete. No billing action was taken.');
    const suggestion=JSON.parse(text);
+   if(suggestion.tax_percent===null&&suggestion.tax_mode!=='none'&&isHosting([suggestion.title,...suggestion.line_items.map((l:{description:string})=>l.description)].join(' '))){suggestion.tax_percent=hostingTax.total;suggestion.clarifications=(suggestion.clarifications??[]).filter((c:string)=>!/(tax.*rate|rate.*tax)/i.test(c));suggestion.clarifications.push('Hosting defaults to 9% (6% SC + 3% local). Confirm tax treatment before sending.');}
    await db.from('mkq_ai_requests').update({status:'completed',result:suggestion}).eq('id',input.request_id);
    return reply({suggestion});
   }catch(e){await db.from('mkq_ai_requests').update({status:'failed'}).eq('id',input.request_id);if(e instanceof GatewayError)console.error('MKQ AI failed',e.code,e.ids);throw e;}

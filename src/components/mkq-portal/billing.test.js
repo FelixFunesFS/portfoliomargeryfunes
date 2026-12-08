@@ -1,5 +1,5 @@
 import { test, expect } from 'bun:test';
-import { billingTotals, billingBlocker, hostingExample } from '../../../supabase/functions/_shared/mkq-billing';
+import { billingTotals, billingBlocker, hostingExample, hostingTax } from '../../../supabase/functions/_shared/mkq-billing';
 const defaults = {tax_confirmed:true,surcharge_requested:false,card_enabled:true,ach_enabled:true,cadence:'once',save_card:true,tax_mode:'inclusive',tax_percent:0};
 test('Poco Coco hosting is $42',()=>expect(hostingExample[0].amount_cents).toBe(4200));
 test('Yoga hosting is discounted to $20',()=>expect(hostingExample[1].amount_cents).toBe(2000));
@@ -10,3 +10,6 @@ test('unconfirmed tax cannot send',()=>expect(billingBlocker({...defaults,tax_co
 test('unverified card surcharge cannot send',()=>expect(billingBlocker({...defaults,surcharge_requested:true})).toContain('surcharges'));
 test('subscriptions with ACH cannot activate',()=>expect(billingBlocker({...defaults,cadence:'monthly'})).toContain('do not support ACH'));
 test('fractional cents rejected',()=>expect(()=>billingTotals([{project_id:null,description:'Hosting',amount_cents:42.5}],'none',0)).toThrow());
+test('hosting tax is 6% SC plus 3% local, totaling 9%',()=>expect(hostingTax).toEqual({state:6,local:3,total:9}));
+test('9% hosting added to $62 is $5.58, totaling $67.58',()=>expect(billingTotals(hostingExample,'exclusive',hostingTax.total)).toEqual({subtotal:6200,tax:558,total:6758}));
+test('9% included hosting preserves $62, with $5.12 included tax',()=>expect(billingTotals(hostingExample,'inclusive',hostingTax.total)).toEqual({subtotal:5688,tax:512,total:6200}));

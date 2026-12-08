@@ -1,5 +1,6 @@
 export type SquareCustomer = {id:string;given_name?:string;family_name?:string;company_name?:string;email_address?:string};
 export type LocalClient = {id:string;name:string;email:string;square_customer_id:string|null};
+import { hostingTax, isHosting } from './mkq-billing.ts';
 export type SquareSubscription = {id:string;customer_id:string;location_id:string;plan_variation_id?:string;plan_id?:string;status:string;start_date?:string;charged_through_date?:string;canceled_date?:string;card_id?:string;price_override_money?:{amount:number;currency:string}};
 export type CatalogPlan = {id?:string;subscription_plan_data?:{name?:string;phases?:PlanPhase[]};subscription_plan_variation_data?:{name?:string;phases?:PlanPhase[]}};
 type PlanPhase = {ordinal?:number;cadence?:string;recurring_price_money?:{amount:number;currency:string};pricing?:{price?:{amount:number;currency:string}}};
@@ -20,5 +21,6 @@ export function subscriptionRecord(s:SquareSubscription,clientId:string,plan?:Ca
  const phases=[...(data?.phases??[])].sort((a,b)=>(a.ordinal??0)-(b.ordinal??0));
  const phase=phases[phases.length-1];
  const price=s.price_override_money??phase?.pricing?.price??phase?.recurring_price_money;
- return {id:s.id,client_id:clientId,location_id:s.location_id,plan_id:s.plan_variation_id??s.plan_id??null,name:data?.name||'Square subscription',status:s.status,cadence:phase?.cadence??null,amount_cents:price?.amount??null,currency:price?.currency??null,start_date:s.start_date??null,charged_through_date:s.charged_through_date??null,canceled_date:s.canceled_date??null,has_saved_card:!!s.card_id,synced_at:new Date().toISOString()};
+ const name=data?.name||'Square subscription';
+ return {id:s.id,client_id:clientId,location_id:s.location_id,plan_id:s.plan_variation_id??s.plan_id??null,name,status:s.status,cadence:phase?.cadence??null,amount_cents:price?.amount??null,currency:price?.currency??null,start_date:s.start_date??null,charged_through_date:s.charged_through_date??null,canceled_date:s.canceled_date??null,has_saved_card:!!s.card_id,hosting_tax_default:isHosting(name)?hostingTax.total:null,synced_at:new Date().toISOString()};
 }

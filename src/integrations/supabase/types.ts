@@ -169,9 +169,11 @@ export type Database = {
           client_id: string
           created_at: string
           hosting_cents: number
+          hosting_tax_percent: number
           id: string
           name: string
           scope: string
+          source_project_id: string | null
           status: string
           url: string
         }
@@ -180,9 +182,11 @@ export type Database = {
           client_id: string
           created_at?: string
           hosting_cents?: number
+          hosting_tax_percent?: number
           id?: string
           name: string
           scope?: string
+          source_project_id?: string | null
           status?: string
           url?: string
         }
@@ -190,15 +194,83 @@ export type Database = {
           client_id?: string
           created_at?: string
           hosting_cents?: number
+          hosting_tax_percent?: number
           id?: string
           name?: string
           scope?: string
+          source_project_id?: string | null
           status?: string
           url?: string
         }
         Relationships: [
           {
             foreignKeyName: "mkq_projects_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "mkq_clients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mkq_square_invoices: {
+        Row: {
+          amount_cents: number | null
+          client_id: string | null
+          created_at: string | null
+          currency: string | null
+          due_date: string | null
+          id: string
+          invoice_number: string | null
+          location_id: string
+          paid_cents: number | null
+          public_url: string | null
+          scheduled_at: string | null
+          status: string
+          subscription_id: string | null
+          synced_at: string
+          title: string
+          updated_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount_cents?: number | null
+          client_id?: string | null
+          created_at?: string | null
+          currency?: string | null
+          due_date?: string | null
+          id: string
+          invoice_number?: string | null
+          location_id: string
+          paid_cents?: number | null
+          public_url?: string | null
+          scheduled_at?: string | null
+          status: string
+          subscription_id?: string | null
+          synced_at?: string
+          title?: string
+          updated_at?: string | null
+        }
+        Update: {
+          amount_cents?: number | null
+          client_id?: string | null
+          created_at?: string | null
+          currency?: string | null
+          due_date?: string | null
+          id?: string
+          invoice_number?: string | null
+          location_id?: string
+          paid_cents?: number | null
+          public_url?: string | null
+          scheduled_at?: string | null
+          status?: string
+          subscription_id?: string | null
+          synced_at?: string
+          title?: string
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mkq_square_invoices_client_id_fkey"
             columns: ["client_id"]
             isOneToOne: false
             referencedRelation: "mkq_clients"
@@ -215,6 +287,7 @@ export type Database = {
           client_id: string
           currency: string | null
           has_saved_card: boolean
+          hosting_tax_default: number | null
           id: string
           location_id: string
           name: string
@@ -232,6 +305,7 @@ export type Database = {
           client_id: string
           currency?: string | null
           has_saved_card?: boolean
+          hosting_tax_default?: number | null
           id: string
           location_id: string
           name: string
@@ -248,6 +322,7 @@ export type Database = {
           client_id?: string
           currency?: string | null
           has_saved_card?: boolean
+          hosting_tax_default?: number | null
           id?: string
           location_id?: string
           name?: string
