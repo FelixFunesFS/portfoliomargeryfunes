@@ -25,6 +25,7 @@ const spanish: Record<string, string> = {
   'Filter selected work': 'Filtrar proyectos', 'UX Design': 'Diseño UX', 'Systems Architecture': 'Arquitectura de sistemas', 'Automation': 'Automatización', 'PWA & Field': 'PWA y trabajo en campo',
   'Previous project': 'Proyecto anterior',
   'Next project': 'Proyecto siguiente',
+  'View case study': 'Ver caso de estudio',
   'Jump to a project': 'Ir a un proyecto', 'Event coordination & milestone payments': 'Coordinación de eventos y pagos por etapas', 'Saved drafts & quote workflows': 'Borradores guardados y flujos de cotización',
   'Front-desk kiosk & attendance state': 'Kiosco de recepción y control de asistencia', 'Bookings, credits & waitlists': 'Reservas, créditos y listas de espera',
   'Jobsite estimating & offline signing': 'Presupuestos en obra y firma sin conexión', 'Shared totals & bilingual documents': 'Totales consistentes y documentos bilingües',
@@ -250,7 +251,7 @@ const spanishProjects: Record<string, ProjectCopy> = {
     ],
   },
   ernest: {
-    context: 'Ernest’s Easy Invoices / Charleston, Carolina del Sur', resultTitle: 'El mismo total en el presupuesto, la factura y el PDF', role: 'Investigación UX, diseño e ingeniería',
+    context: 'Contractor Pro Invoicing / Charleston, Carolina del Sur', resultTitle: 'El mismo total en el presupuesto, la factura y el PDF', role: 'Investigación UX, diseño e ingeniería',
     intro: 'Diseñé y desarrollé ContractorPro, una aplicación de presupuestos y facturación para contratistas que trabajan en inglés y español.',
     problemShort: 'Si cada pantalla calcula por su cuenta, el presupuesto, la factura y el PDF pueden diferir.',
     problem: 'Los contratistas cobran de distintas maneras: mano de obra y materiales, o solo mano de obra con materiales como referencia. Si cada pantalla calcula por separado, los documentos pueden mostrar totales distintos y el cliente nota la diferencia.',

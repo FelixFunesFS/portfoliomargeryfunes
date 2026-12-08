@@ -118,7 +118,7 @@ export const selectedProjects: PwaProject[] = [
     ],
   },
   {
-    id: 'ernest', title: "ContractorPro", context: "Ernest’s Easy Invoices / Charleston, SC", shortcut: { domain: 'Jobsite estimating & offline signing', detail: 'Shared totals & bilingual documents' }, url: "https://contractorchs.com", signInUrl: "https://contractorchs.com/login", site: "contractorchs.com",
+    id: 'ernest', title: "ContractorPro", context: "Contractor Pro Invoicing / Charleston, SC", shortcut: { domain: 'Jobsite estimating & offline signing', detail: 'Shared totals & bilingual documents' }, url: "https://contractorchs.com", signInUrl: "https://contractorchs.com/login", site: "contractorchs.com",
     categories: ['UX Design', 'Systems Architecture', 'Automation', 'PWA & Field'], screens: projectScreens["ernest"],
     resultTitle: "The same total on the estimate, the invoice, and the PDF",
     role: 'UX research, design, and engineering',

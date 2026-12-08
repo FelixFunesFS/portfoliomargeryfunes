@@ -195,3 +195,8 @@
 - [x] Carry the desktop domain and outcome copy into a modern swipeable phone project rail.
 - [x] Remove the outer border from Selected Work images and tighten tablet fan geometry and small-phone screen-stack clearance.
 - [x] Verify both languages, touch/keyboard project selection, tablet and desktop motion, and responsive layouts.
+
+# Compact mobile Selected Work
+- [x] Integrate mobile project navigation above its screenshot and compact summary, keeping desktop unchanged.
+- [x] Replace the former invoicing business wording with Contractor Pro Invoicing in both languages.
+- [x] Regenerate both résumé downloads; sharing titles, descriptions, and screens are unchanged, so existing cards remain current. Verify all four projects in both languages at 320–1440px, mobile fit (425–548px), keyboard, real touch swipe, and matching detail links; 79 tests pass.
