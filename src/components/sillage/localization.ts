@@ -325,14 +325,11 @@ export const spanishScreens: Record<string, { alt: string; caption: string }> = 
   'drake-schedule': { alt: 'Horario semanal de Drake Fitness con clases presenciales y por Zoom que los miembros reservan con un toque', caption: 'El horario semanal desde el que reservan los miembros.' },
   'rooted-portal': { alt: 'Portal de miembros de Rooted in the South con cinco sesiones disponibles, tres acumuladas, dos reservadas y las próximas visitas', caption: 'El portal de miembros: sesiones disponibles, lo acumulado y lo reservado.' },
   'ernest-estimate': { alt: 'Presupuesto de ContractorPro solo de mano de obra, con materiales como referencia y fuera del total', caption: 'Un presupuesto solo de mano de obra. Los materiales aparecen como referencia y quedan fuera del total.' },
-  'ernest-sign-in': { alt: 'Pantalla de inicio de sesión de ContractorPro con selector de inglés y español', caption: 'Inicio de sesión, en inglés o en español.' },
   'campout-equipment': { alt: 'Centro de equipos del personal de Melanated Campout con carritos de golf y radios prestados, totales del día y quién tiene cada artículo', caption: 'El centro de equipos: qué está prestado, quién lo tiene y por cuánto tiempo.' },
-  'campout-stations': { alt: 'Selector de estaciones con opciones para comidas, bebidas, audífonos, carritos de golf, radios, riñoneras, camisetas, entrada principal y búsqueda de pulseras', caption: 'El personal elige su estación y cada una abre su propia pantalla de escaneo.' },
-  'campout-check-in': { alt: 'Pantalla de registro de Melanated Campout en un teléfono, con búsqueda de inscripción', caption: 'Registro de asistentes en un teléfono.' },
+  'ernest-estimate-phone': { alt: 'Estimado de ContractorPro en un teléfono, en modo solo mano de obra, con materiales como referencia y fuera del total', caption: '' },
+  'campout-stations-phone': { alt: 'Selector de estaciones de Melanated Campout en un teléfono: comidas, bebidas, audífonos, carritos de golf, radios, riñoneras, camisetas, entrada principal y búsqueda de pulseras', caption: '' },
   'soul-quote-phone': { alt: 'Formulario de cotización de Soul Train’s Eatery en un teléfono', caption: '' },
   'drake-schedule-phone': { alt: 'Horario semanal de Drake Fitness en un teléfono, con clases para reservar', caption: '' },
-  'ernest-sign-in-phone': { alt: 'Inicio de sesión bilingüe de ContractorPro en un teléfono', caption: '' },
-  'campout-check-in-phone': { alt: 'Registro de asistentes de Melanated Campout en un teléfono', caption: '' },
 };
 
 export function localizedProjects(language: PortfolioLanguage): PwaProject[] {

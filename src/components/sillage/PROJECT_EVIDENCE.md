@@ -33,7 +33,7 @@ Snapshot `73d74ce0-d039-4710-8bcb-aab58ca4c550`, commit `e3bec600`.
 3. Language: `src/hooks/useLanguage.tsx` reads profile language and bilingual PDF preferences.
 4. Customer portal: `src/pages/CustomerPortalPage.tsx`, `src/hooks/useDocumentShare.ts`, `supabase/functions/create-checkout-session`.
 5. Follow-up: `src/hooks/useStatusLog.ts`, `supabase/functions/send-follow-up-reminders`, `process-email-queue`.
-The estimate screen is rendered locally with sample records. No private customer documents are exposed.
+The estimate screens (desktop and phone) are rendered locally with sample records. No private customer documents are exposed.
 
 ## Melanated Campout
 Snapshot `ef267ba2-ed9c-4f26-ba78-213f1bfa0a9b`, commit `8db559c1`.

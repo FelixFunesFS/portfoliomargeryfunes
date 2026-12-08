@@ -4,14 +4,11 @@ import drakeKiosk from '@/assets/sillage-screen-drake-kiosk.webp.asset.json';
 import drakeSchedule from '@/assets/sillage-screen-drake-schedule.webp.asset.json';
 import rootedPortal from '@/assets/sillage-screen-rooted-portal.webp.asset.json';
 import ernestEstimate from '@/assets/sillage-screen-ernest-estimate.webp.asset.json';
-import ernestSignIn from '@/assets/sillage-ernest.webp.asset.json';
 import campoutEquipment from '@/assets/sillage-screen-campout-equipment.webp.asset.json';
-import campoutStations from '@/assets/sillage-screen-campout-stations.webp.asset.json';
-import campoutCheckIn from '@/assets/sillage-campout.webp.asset.json';
 import phoneSoul from '@/assets/sillage-phone-soul-quote.webp.asset.json';
 import phoneDrake from '@/assets/sillage-phone-drake-schedule.webp.asset.json';
-import phoneErnest from '@/assets/sillage-phone-contractorpro-sign-in.webp.asset.json';
-import phoneCampout from '@/assets/sillage-phone-campout-check-in.webp.asset.json';
+import phoneErnest from '@/assets/sillage-phone-contractorpro-estimate.webp.asset.json';
+import phoneCampout from '@/assets/sillage-phone-campout-stations.webp.asset.json';
 
 /**
  * A real screen from the app. `sampleData` marks signed-in screens rendered from the app's own code
@@ -34,19 +31,16 @@ export const projectScreens: Record<string, ProjectScreen[]> = {
   ],
   ernest: [
     { key: 'ernest-estimate', src: ernestEstimate.url, alt: 'ContractorPro estimate in labor-only mode, with materials listed for reference and left out of the total', caption: 'An estimate billed labor only. Materials are listed for reference and left out of the total.', sampleData: true },
-    { key: 'ernest-sign-in', src: ernestSignIn.url, alt: 'ContractorPro sign-in screen with an English and Spanish language switch', caption: 'Sign-in, in English or Spanish.' },
   ],
   campout: [
     { key: 'campout-equipment', src: campoutEquipment.url, alt: 'Melanated Campout staff equipment hub showing golf carts and walkie talkies currently out, totals for the day, and who has each item', caption: 'The equipment hub: what is out, who has it, and for how long.', sampleData: true },
-    { key: 'campout-stations', src: campoutStations.url, alt: 'Station picker with a tile for meals, drinks, headphones, golf carts, walkie talkies, fanny packs, T-shirts, the main gate, and wristband lookup', caption: 'Staff pick their station, and each one opens its own scan screen.' },
-    { key: 'campout-check-in', src: campoutCheckIn.url, alt: 'Melanated Campout check-in screen on a phone, with registration lookup', caption: 'Attendee check-in on a phone.' },
   ],
 };
 
-/** Public pages captured at 390px wide, shown as a phone over the project's main screen. */
+/** Task screens captured at 390px wide, shown as a phone over the project's main screen. */
 export const phoneScreens: Record<string, ProjectScreen> = {
   'soul-trains': { key: 'soul-quote-phone', src: phoneSoul.url, alt: 'Soul Train’s Eatery quote request on a phone', caption: '' },
   drake: { key: 'drake-schedule-phone', src: phoneDrake.url, alt: 'Drake Fitness weekly schedule on a phone, with classes to book', caption: '' },
-  ernest: { key: 'ernest-sign-in-phone', src: phoneErnest.url, alt: 'ContractorPro bilingual sign-in on a phone', caption: '' },
-  campout: { key: 'campout-check-in-phone', src: phoneCampout.url, alt: 'Melanated Campout attendee check-in on a phone', caption: '' },
+  ernest: { key: 'ernest-estimate-phone', src: phoneErnest.url, alt: 'ContractorPro estimate on a phone in labor-only mode, with materials shown for reference and left out of the total', caption: '', sampleData: true },
+  campout: { key: 'campout-stations-phone', src: phoneCampout.url, alt: 'Melanated Campout station picker on a phone: meals, drinks, headphones, golf carts, walkie talkies, fanny packs, T-shirts, main gate, and wristband lookup', caption: '' },
 };
