@@ -232,3 +232,7 @@
 - [ ] Enable automatic Square payment updates: waits on owner webhook subscription and signature key in the Square connection.
 - [ ] Enable compliant card surcharges: waits on confirmed merchant/card eligibility and approved rate; blocked meanwhile.
 - [ ] Verify first live invoice/subscription: waits on client billing email, confirmed applicable tax rate, and explicit approval to send.
+
+# MKQ service priorities
+- [x] Put websites last across bilingual service cards, introduction, capability strip, and metadata.
+- [x] Remove service-card counters and verify English/Spanish on desktop and phone.

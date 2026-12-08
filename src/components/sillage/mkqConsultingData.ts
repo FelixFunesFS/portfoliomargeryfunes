@@ -28,8 +28,8 @@ export interface MkqService {
 
 const copy = {
   en: {
-    metadataTitle: 'MKQ Consulting LLC | Websites, Cloud Applications & Automation',
-    metadataDescription: 'MKQ Consulting LLC designs, builds, hosts, and supports websites, cloud applications, internal tools, and workflow automation for businesses and government teams.',
+    metadataTitle: 'MKQ Consulting LLC | Cloud Applications, Automation & Websites',
+    metadataDescription: 'MKQ Consulting LLC designs and builds cloud applications, internal tools, and workflow automation for businesses and government teams, with website development and managed hosting also available.',
     skip: 'Skip to content',
     navigation: 'MKQ Consulting navigation',
     mobileNavigation: 'MKQ Consulting mobile navigation',
@@ -43,8 +43,8 @@ const copy = {
     contactNav: 'Contact',
     hero: {
       eyebrow: 'MKQ Consulting LLC · Established 2021',
-      title: 'Websites, cloud tools, and the systems behind the work.',
-      intro: 'MKQ Consulting LLC designs, builds, hosts, and supports websites and custom software for small businesses, event teams, and organizations with complex operations.',
+      title: 'Cloud applications, automation, and the systems behind the work.',
+      intro: 'MKQ Consulting LLC designs and builds custom software and workflow automation for small businesses, event teams, and organizations with complex operations. Website development, hosting, and ongoing support are also available.',
       primary: 'Discuss a project',
       secondary: 'Explore capabilities',
       panelLabel: 'One accountable build',
@@ -52,18 +52,12 @@ const copy = {
       panelSteps: ['Listen & map', 'Design & build', 'Test the edge cases', 'Launch, host & support'],
       panelFoot: 'Research · UX · Engineering · Cloud',
     },
-    capabilities: ['Websites & hosting', 'Cloud applications', 'Workflow automation', 'Defense capabilities'],
+    capabilities: ['Cloud applications', 'Workflow automation', 'Defense capabilities', 'Websites & hosting'],
     services: {
       eyebrow: 'For businesses & event teams',
       title: 'What you can hire MKQ to build.',
-      intro: 'Start with a website, a working application, or one manual process that needs to be connected. Each engagement is shaped around the work rather than a preset feature list.',
+      intro: 'Start with a working application, one manual process that needs to be connected, or a website. Each engagement is shaped around the work rather than a preset feature list.',
       items: [
-        {
-          id: 'web-hosting',
-          title: 'Websites & managed hosting',
-          description: 'A clear, responsive website with the technical setup and ongoing upkeep handled alongside the design.',
-          deliverables: ['Website strategy & UX', 'Responsive design & development', 'Domain & DNS connection', 'Managed cloud hosting', 'SSL & backup coordination', 'Content & software updates'],
-        },
         {
           id: 'cloud-applications',
           title: 'Cloud applications & internal tools',
@@ -75,6 +69,12 @@ const copy = {
           title: 'Automation & applied AI',
           description: 'Connected workflows that reduce re-entry, keep records aligned, and surface the exceptions people need to review.',
           deliverables: ['Business-rule automation', 'Data extraction & validation', 'Notifications & reporting', 'AI-assisted workflows', 'Human review checkpoints'],
+        },
+        {
+          id: 'web-hosting',
+          title: 'Websites & managed hosting',
+          description: 'A clear, responsive website with the technical setup and ongoing upkeep handled alongside the design.',
+          deliverables: ['Website strategy & UX', 'Responsive design & development', 'Domain & DNS connection', 'Managed cloud hosting', 'SSL & backup coordination', 'Content & software updates'],
         },
       ] as MkqService[],
     },
@@ -122,8 +122,8 @@ const copy = {
     backToTop: 'Back to top',
   },
   es: {
-    metadataTitle: 'MKQ Consulting LLC | Sitios web, aplicaciones en la nube y automatización',
-    metadataDescription: 'MKQ Consulting LLC diseña, desarrolla, aloja y mantiene sitios web, aplicaciones en la nube, herramientas internas y automatización para negocios y equipos gubernamentales.',
+    metadataTitle: 'MKQ Consulting LLC | Aplicaciones en la nube, automatización y sitios web',
+    metadataDescription: 'MKQ Consulting LLC diseña y desarrolla aplicaciones en la nube, herramientas internas y automatización para negocios y equipos gubernamentales. También ofrece desarrollo web y alojamiento gestionado.',
     skip: 'Saltar al contenido',
     navigation: 'Navegación de MKQ Consulting',
     mobileNavigation: 'Navegación móvil de MKQ Consulting',
@@ -137,8 +137,8 @@ const copy = {
     contactNav: 'Contacto',
     hero: {
       eyebrow: 'MKQ Consulting LLC · Fundada en 2021',
-      title: 'Sitios web, herramientas en la nube y sistemas para el trabajo real.',
-      intro: 'MKQ Consulting LLC diseña, desarrolla, aloja y mantiene sitios web y software a medida para pequeños negocios, equipos de eventos y organizaciones con operaciones complejas.',
+      title: 'Aplicaciones en la nube, automatización y sistemas para el trabajo real.',
+      intro: 'MKQ Consulting LLC diseña y desarrolla software a medida y automatización de procesos para pequeños negocios, equipos de eventos y organizaciones con operaciones complejas. También ofrece desarrollo web, alojamiento y soporte continuo.',
       primary: 'Conversar sobre un proyecto',
       secondary: 'Explorar capacidades',
       panelLabel: 'Un solo responsable del proyecto',
@@ -146,18 +146,12 @@ const copy = {
       panelSteps: ['Escuchar y mapear', 'Diseñar y desarrollar', 'Probar los casos límite', 'Lanzar, alojar y mantener'],
       panelFoot: 'Investigación · UX · Ingeniería · Nube',
     },
-    capabilities: ['Sitios web y alojamiento', 'Aplicaciones en la nube', 'Automatización de procesos', 'Capacidades para defensa'],
+    capabilities: ['Aplicaciones en la nube', 'Automatización de procesos', 'Capacidades para defensa', 'Sitios web y alojamiento'],
     services: {
       eyebrow: 'Para negocios y equipos de eventos',
       title: 'Lo que puedes contratar a MKQ para desarrollar.',
-      intro: 'Podemos empezar con un sitio web, una aplicación funcional o un proceso manual que necesite conexión. Cada proyecto se adapta al trabajo real, no a una lista de funciones predefinida.',
+      intro: 'Podemos empezar con una aplicación funcional, un proceso manual que necesite conexión o un sitio web. Cada proyecto se adapta al trabajo real, no a una lista de funciones predefinida.',
       items: [
-        {
-          id: 'web-hosting',
-          title: 'Sitios web y alojamiento gestionado',
-          description: 'Un sitio claro y adaptable, con la configuración técnica y el mantenimiento continuo integrados al diseño.',
-          deliverables: ['Estrategia web y UX', 'Diseño y desarrollo adaptable', 'Conexión de dominio y DNS', 'Alojamiento gestionado en la nube', 'Coordinación de SSL y copias de seguridad', 'Actualizaciones de contenido y software'],
-        },
         {
           id: 'cloud-applications',
           title: 'Aplicaciones en la nube y herramientas internas',
@@ -169,6 +163,12 @@ const copy = {
           title: 'Automatización e IA aplicada',
           description: 'Procesos conectados que reducen la entrada repetida de datos, mantienen los registros alineados y señalan las excepciones que requieren revisión.',
           deliverables: ['Automatización de reglas de negocio', 'Extracción y validación de datos', 'Notificaciones e informes', 'Flujos de trabajo asistidos por IA', 'Puntos de revisión humana'],
+        },
+        {
+          id: 'web-hosting',
+          title: 'Sitios web y alojamiento gestionado',
+          description: 'Un sitio claro y adaptable, con la configuración técnica y el mantenimiento continuo integrados al diseño.',
+          deliverables: ['Estrategia web y UX', 'Diseño y desarrollo adaptable', 'Conexión de dominio y DNS', 'Alojamiento gestionado en la nube', 'Coordinación de SSL y copias de seguridad', 'Actualizaciones de contenido y software'],
         },
       ] as MkqService[],
     },

@@ -7,13 +7,13 @@ describe('MKQ Consulting bilingual service page', () => {
     expect(consultingPath('en')).toBe('/consulting');
     expect(consultingPath('es')).toBe('/servicios/consulting');
   });
-  test('both editions offer the same three service categories', () => {
-    expect(mkqConsultingData('en').services.items.map(item => item.id)).toEqual(['web-hosting', 'cloud-applications', 'automation-ai']);
-    expect(mkqConsultingData('es').services.items.map(item => item.id)).toEqual(['web-hosting', 'cloud-applications', 'automation-ai']);
+  test('both editions prioritize applications and automation with websites last', () => {
+    expect(mkqConsultingData('en').services.items.map(item => item.id)).toEqual(['cloud-applications', 'automation-ai', 'web-hosting']);
+    expect(mkqConsultingData('es').services.items.map(item => item.id)).toEqual(['cloud-applications', 'automation-ai', 'web-hosting']);
   });
   test('both editions provide complete website development and hosting deliverables', () => {
-    expect(mkqConsultingData('en').services.items[0].deliverables).toHaveLength(6);
-    expect(mkqConsultingData('es').services.items[0].deliverables).toHaveLength(6);
+    expect(mkqConsultingData('en').services.items.find(item => item.id === 'web-hosting')?.deliverables).toHaveLength(6);
+    expect(mkqConsultingData('es').services.items.find(item => item.id === 'web-hosting')?.deliverables).toHaveLength(6);
   });
   test('government procurement uses the selected NAICS categories', () => {
     expect(mkqNaics.map(item => item.code)).toEqual(['541511', '541512', '541519', '541611']);

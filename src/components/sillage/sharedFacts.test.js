@@ -55,6 +55,6 @@ test('each chapter jumps to the section it highlights', () => {
 
 test('Spanish pages get their own preview', () => {
   expect(pageMeta('/servicios/consulting').lang).toBe('es');
-  expect(pageMeta('/servicios/consulting').title).toContain('Sitios web');
+  expect(pageMeta('/servicios/consulting').image).toBe('https://margeryfunes.com/og/servicios-consulting.jpg');
   expect(pageMeta('/servicios/work/drake').url).toBe('https://margeryfunes.com/servicios/work/drake');
 });

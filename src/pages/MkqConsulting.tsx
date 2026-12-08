@@ -101,10 +101,10 @@ export default function MkqConsulting({ language = 'en' }: { language?: Portfoli
       <section id="mkq-services" className="mkq-section" aria-labelledby="mkq-services-title">
         <div className="mkq-wrap">
           <div className="mkq-section-head"><div><p className="mkq-label">{c.services.eyebrow}</p><h2 id="mkq-services-title">{c.services.title}</h2></div><p>{c.services.intro}</p></div>
-          <div className="mkq-service-grid">{c.services.items.map((service, index) => {
+          <div className="mkq-service-grid">{c.services.items.map(service => {
             const Icon = serviceIcons[service.id];
             return <article className="mkq-service-card" key={service.id}>
-              <div className="mkq-service-top"><span className="mkq-label">0{index + 1}</span><span className="mkq-service-icon"><Icon size={23} aria-hidden="true" /></span></div>
+              <div className="mkq-service-top"><span className="mkq-service-icon"><Icon size={23} aria-hidden="true" /></span></div>
               <h3>{service.title}</h3><p>{service.description}</p>
               <ul className="mkq-deliverables">{service.deliverables.map(item => <li key={item}><Check size={16} aria-hidden="true" /><span>{item}</span></li>)}</ul>
             </article>;
