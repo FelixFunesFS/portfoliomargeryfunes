@@ -9,3 +9,5 @@
 - Store imported billing edits in owner-scoped proposals separate from live records and approve only saved proposals, so AI and draft saves never change Square.
 
 - Store draft standard prices and fixed line discounts separately in integer cents; use the shared net calculation and explicit Square order discounts, blocking discounted STATIC subscriptions, so client-facing billing cannot disguise discounts as standard prices.
+
+- Confirm Square actions in a locked Radix dialog with local feedback, so outcomes stay visible.
