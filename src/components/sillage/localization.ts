@@ -27,7 +27,7 @@ const spanish: Record<string, string> = {
   'Next project': 'Proyecto siguiente',
   'View case study': 'Ver caso de estudio',
   'Built in English and Spanish': 'Desarrollada en inglés y español',
-  'Jump to a project': 'Ir a un proyecto', 'Event coordination & milestone payments': 'Coordinación de eventos y pagos por etapas', 'Saved drafts & quote workflows': 'Borradores guardados y flujos de cotización',
+  'Jump to a project': 'Ir a un proyecto', 'Event coordination & milestone payments': 'Coordinación de eventos y pagos por etapas', 'Historical pricing & payment plans': 'Historial de precios y planes de pago',
   'Front-desk kiosk & attendance state': 'Kiosco de recepción y control de asistencia', 'Bookings, credits & waitlists': 'Reservas, créditos y listas de espera',
   'Jobsite estimating & offline signing': 'Presupuestos en obra y firma sin conexión', 'Shared totals & bilingual documents': 'Totales consistentes y documentos bilingües',
   'Offline field check-in & station sync': 'Registro de campo sin conexión y sincronización de estaciones', 'Wristbands, meals & equipment custody': 'Pulseras, comidas y control de equipos',
@@ -159,12 +159,12 @@ type ProjectCopy = Pick<PwaProject, 'context' | 'resultTitle' | 'role' | 'intro'
 const spanishProjects: Record<string, ProjectCopy> = {
   'soul-trains': {
     context: 'Catering / North Charleston, Carolina del Sur', resultTitle: quoteResult('es'), role: 'Investigación UX, diseño e ingeniería',
-    intro: 'Investigué cómo el negocio atendía solicitudes de catering, diseñé los flujos para clientes y personal y desarrollé la aplicación. Aquí explico las decisiones de desarrollo.',
+    intro: 'Investigué cómo el negocio atendía solicitudes de catering, diseñé los flujos para clientes y personal y desarrollé la aplicación desde la primera cotización hasta el seguimiento de los pagos.',
     problemShort: 'Una solicitud de catering sigue cambiando después de enviarse y tres grupos necesitan la versión actual.',
     problem: 'Después de enviar una solicitud, pueden cambiar la cantidad de invitados, el menú o la fecha. El cliente, la dueña y el personal necesitan la versión actual, y deben distinguir una propuesta aprobada de una propuesta pagada.',
     decisions: [
-      { choice: 'Separar la aprobación de la propuesta de su pago', over: 'Un solo paso de «aceptar y pagar»', why: 'Las personas pueden aprobar un menú antes de estar listas para pagar el anticipo. Dos estados distintos evitan confundir aprobación con pago. Todas las pantallas consultan el mismo estado de pago.' },
-      { choice: 'Guardar el formulario mientras el cliente escribe', over: 'Esperar que un formulario de seis pasos se complete de una sola vez', why: 'Reunir los detalles de un evento lleva tiempo. El borrador se guarda en el dispositivo medio segundo después de cada cambio y se puede recuperar durante una semana.' },
+      { choice: 'Adaptar los planes de pago a la fecha del evento y al contrato', over: 'Un calendario fijo de anticipos para todos los clientes', why: 'El tiempo entre la solicitud y el evento determina las etapas de pago; los contratos gubernamentales pueden usar términos Net 30, con pago a 30 días. Cada cliente abre su propio enlace de pago con token para consultar y pagar su plan, sin confundir la aprobación de la propuesta con el estado del pago.' },
+      { choice: 'Generar cotizaciones base con seis meses de precios por partida', over: 'Buscar y calcular cada precio manualmente', why: 'Los datos del cliente alimentan una cotización basada en precios recientes, filtrando valores inusualmente altos o bajos y posibles errores de captura. La dueña revisa la base antes de enviarla; los ítems sin historial requieren una decisión de precio, en lugar de un importe automático sin respaldo.' },
     ],
     edgeCases: [
       { situation: 'Se pierde la conexión al enviar la solicitud.', response: 'El formulario reintenta hasta tres veces, con esperas crecientes y solo ante fallos de red, para reducir envíos duplicados. Las solicitudes que siguen fallando quedan en una lista de seguimiento para la dueña.' },
@@ -173,15 +173,15 @@ const spanishProjects: Record<string, ProjectCopy> = {
     ],
     journey: [
       { actor: 'Cliente', step: 'Solicita una cotización en seis pasos. El borrador se guarda mientras avanza.' },
-      { actor: 'Dueña', step: 'Prepara el presupuesto a partir de la solicitud y lo envía.' },
+      { actor: 'Dueña', step: 'Revisa la cotización basada en el historial, comprueba los ítems sin precios previos y la envía.' },
       { actor: 'Cliente', step: 'Revisa el presupuesto, lo aprueba o solicita cambios.' },
-      { actor: 'Cliente', step: 'Paga por etapas. El calendario se actualiza si cambia el total.' },
+      { actor: 'Cliente', step: 'Abre su enlace personal para pagar las etapas según la fecha del evento, o sigue términos Net 30 en un contrato gubernamental.' },
       { actor: 'Personal del evento', step: 'Consulta el evento asignado, los elementos aprobados y la lista de tareas.' },
     ],
-    status: 'En uso en soultrainseatery.com y recibiendo solicitudes de cotización.', summary: 'Conectar la primera consulta con el presupuesto, el calendario de pagos y el equipo que realiza el evento.',
+    status: 'En uso en soultrainseatery.com y recibiendo solicitudes de cotización.', summary: 'Conectar solicitudes de catering con cotizaciones basadas en el historial, enlaces personales, planes según el evento y términos gubernamentales Net 30.',
     highlights: [
-      { title: 'Solicitudes recuperables', userValue: 'El cliente puede retomar una consulta sin volver a escribir los detalles del evento.', engineering: 'Guardado diferido de borradores y reintentos de envío en un formulario de varios pasos.' },
-      { title: 'Coordinación de presupuestos y pagos', userValue: 'Aprobar una propuesta no se confunde con haberla pagado.', engineering: 'Acciones de presupuesto, registros de pago y etapas generadas coordinan el estado de facturación.' },
+      { title: 'Cotizaciones basadas en el historial', userValue: 'La dueña revisa una cotización inicial a partir de los datos del cliente, sin calcular cada solicitud desde cero.', engineering: 'Seis meses de precios por partida generan una base, con filtrado de valores extremos y posibles errores de captura antes de la revisión.' },
+      { title: 'Planes de pago personales', userValue: 'Cada cliente consulta su plan, con etapas según la fecha del evento o términos gubernamentales Net 30.', engineering: 'Los enlaces con token conectan al cliente con su calendario; los registros conservan las etapas pagadas cuando cambia el total y distinguen aprobación de pago.' },
       { title: 'Solicitudes de cambios', userValue: 'Los cambios tienen un recorrido explícito de solicitud y revisión.', engineering: 'Las solicitudes y decisiones administrativas se vinculan a la factura y a las notificaciones.' },
       { title: 'Espacio de trabajo del personal', userValue: 'El personal asignado encuentra los detalles, equipos y elementos aprobados que necesita.', engineering: 'Consultas específicas conectan asignaciones, listas de tareas e información del evento.' },
       { title: 'Comunicaciones por etapa', userValue: 'El cliente recibe confirmaciones, actualizaciones y recordatorios de pago cuando corresponden.', engineering: 'Funciones de notificación y un flujo unificado de recordatorios coordinan los mensajes.' },

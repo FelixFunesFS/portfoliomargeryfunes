@@ -205,3 +205,8 @@
 - [x] Restore the previous screenshot and labeled problem/decision format while keeping the integrated selector and domain eyebrow.
 - [x] Highlight Contractor Pro's English and Spanish support in the mobile eyebrow with authored translations.
 - [x] Verify mobile project navigation and full summaries in both languages, plus unchanged desktop navigation; browser flows pass without errors, and all 79 tests pass.
+
+# Soul Train’s pricing and payment decisions
+- [x] Replace the split research/build introduction and lead with historical pricing and event-based payment plans in both languages.
+- [x] Align implementation highlights, customer journey, and résumé downloads; retain the measured quote-response result.
+- [x] Verify bilingual project tabs on desktop and phone; all 82 existing regression tests pass. Exact unknown-item fallback remains unverified, so copy does not claim category medians.

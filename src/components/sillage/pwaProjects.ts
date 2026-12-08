@@ -49,16 +49,16 @@ export function quoteResult(language: 'en' | 'es') {
 // The Soul Train's result title quotes case study 6; the other titles describe behavior, not measured outcomes.
 export const selectedProjects: PwaProject[] = [
   {
-    id: 'soul-trains', title: "Soul Train’s Eatery", context: "Catering / North Charleston, SC", shortcut: { domain: 'Event coordination & milestone payments', detail: 'Saved drafts & quote workflows' }, url: "https://www.soultrainseatery.com", signInUrl: "https://www.soultrainseatery.com/admin/auth", site: "soultrainseatery.com",
+    id: 'soul-trains', title: "Soul Train’s Eatery", context: "Catering / North Charleston, SC", shortcut: { domain: 'Event coordination & milestone payments', detail: 'Historical pricing & payment plans' }, url: "https://www.soultrainseatery.com", signInUrl: "https://www.soultrainseatery.com/admin/auth", site: "soultrainseatery.com",
     categories: ['UX Design', 'Systems Architecture', 'Automation', 'PWA & Field'], study: soulStudy, screens: projectScreens["soul-trains"],
     resultTitle: quoteResult('en'),
     role: soulStudy?.myRole.title ?? 'UX research, design, and engineering',
-    intro: "I researched how the business handled catering requests, designed the customer and staff flows, and built the app. The research has its own write-up. This page is about the build.",
+    intro: "I researched how the business handled catering requests, designed the customer and staff workflows, and built the application from the first estimate through payment tracking.",
     problemShort: "A catering request keeps changing after it is sent, and three groups need the current version.",
     problem: "A catering request keeps changing after it is sent: guest count, menu, date. The customer, the owner, and the event staff each need the current version, and nobody should have to guess whether an approved proposal has been paid for.",
     decisions: [
-      { choice: "Keep approving the proposal separate from paying for it", over: "One “accept and pay” step", why: "People agree to a menu before they are ready to pay a deposit. Treating approval and payment as two states keeps an approved event from reading as a paid one, and every screen reads payment status from the same place." },
-      { choice: "Save the quote form while people type", over: "Expecting a six-step form to be finished in one sitting", why: "Event details take time to gather. The form saves a draft on the customer’s device half a second after each change and offers it back for up to a week." },
+      { choice: "Build payment plans around the event date and contract terms", over: "One fixed deposit schedule for every customer", why: "The time between quote submission and the event shapes the payment milestones; government contracts can use Net 30 terms. Each customer opens their own token-based payment link to view and pay their plan, while proposal approval stays separate from payment status." },
+      { choice: "Generate estimate baselines from six months of line-item pricing", over: "Looking up and calculating each price by hand", why: "Customer input feeds an estimate using recent line-item history, filtering unusually high or low prices and likely entry errors. The owner reviews the baseline before sending it, with items that lack history needing a pricing decision rather than an unsupported automatic price." },
     ],
     edgeCases: [
       { situation: "The connection drops as the customer taps submit.", response: "The form retries up to three times with a longer wait each time, and only for network failures, so a request the server already received is not sent twice. Anything that still fails shows up on a list for the owner to follow up." },
@@ -67,16 +67,16 @@ export const selectedProjects: PwaProject[] = [
     ],
     journey: [
       { actor: "Customer", step: "Requests a quote in six steps. The draft saves as they go." },
-      { actor: "Owner", step: "Builds the estimate from the request and sends it." },
+      { actor: "Owner", step: "Reviews the history-based estimate, checks items without pricing history, and sends it." },
       { actor: "Customer", step: "Reviews the estimate, then approves it or asks for changes." },
-      { actor: "Customer", step: "Pays by milestone. The schedule updates if the total changes." },
+      { actor: "Customer", step: "Opens their personal payment link to pay event-based milestones, or follows Net 30 terms for a government contract." },
       { actor: "Event staff", step: "Open their assigned event with the approved items and a checklist." },
     ],
     status: "Live at soultrainseatery.com and taking quote requests.",
-    summary: 'Connect the first inquiry to the estimate, payment schedule, and the team delivering the event.',
+    summary: 'Connect catering requests to history-based estimates, personal payment links, event-based plans, and government Net 30 terms.',
     highlights: [
-      { title: 'Recoverable quote intake', userValue: 'Customers can return to an unfinished inquiry rather than re-enter event details.', engineering: 'Debounced draft persistence and submission retry handling support a multi-step quote flow.' },
-      { title: 'Estimate and payment coordination', userValue: 'Proposal decisions and payment obligations remain distinct, so acceptance is not mistaken for payment.', engineering: 'Estimate actions, payment snapshots, and generated milestones coordinate invoice and payment state.' },
+      { title: 'History-based estimates', userValue: 'The owner reviews a starting estimate from customer input instead of pricing every request from scratch.', engineering: 'Six months of line-item pricing inform estimate baselines, with extreme prices and likely entry errors filtered before review.' },
+      { title: 'Personal payment plans', userValue: 'Customers see their own payment plan, with milestones suited to the event timing or government Net 30 terms.', engineering: 'Token-based payment links connect customers to generated schedules; payment snapshots preserve paid milestones when totals change and keep approval distinct from payment.' },
       { title: 'Customer change requests', userValue: 'Event changes have an explicit request and review path instead of getting lost in messages.', engineering: 'Customer requests and administrator decisions connect to the invoice workflow and notifications.' },
       { title: 'Staff event workspace', userValue: 'Assigned staff can find the event details, equipment, and approved line items relevant to their work.', engineering: 'Staff-specific event queries connect assignments, checklists, and event information.' },
       { title: 'Lifecycle communications', userValue: 'Customers receive quote confirmations, status updates, and payment reminders at the relevant stage.', engineering: 'Dedicated notification functions and a unified reminder workflow coordinate transactional messages.' },

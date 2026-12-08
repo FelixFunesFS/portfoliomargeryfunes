@@ -4,8 +4,8 @@ Selection principle: prioritize a central user task, operational complexity, err
 
 ## Soul Train’s Eatery
 Snapshot `c4c8d2d1-63da-4772-a95b-bf211f87a132`, commit `8a0a23f6`.
-1. Recoverable quote intake: `src/hooks/useFormDraftPersistence.ts`, `useSubmissionRetry.ts`.
-2. Estimates and payment: `src/hooks/useEstimateActions.tsx`, `usePaymentScheduleSync.ts`, `usePaymentSnapshots.ts`.
+1. History-based estimates: owner-confirmed six-month line-item history, high/low outlier and entry-error filtering, and handling of items without history (December 8, 2026). The exact fallback algorithm has not been independently verified; public copy does not claim category medians or automatic prices for unknown items. Recoverable intake remains supported by `src/hooks/useFormDraftPersistence.ts`, `useSubmissionRetry.ts`.
+2. Personal payment plans: owner-confirmed customer payment tokens, submission-to-event scheduling, and government Net 30 terms (December 8, 2026). Snapshot evidence for estimate actions, schedule regeneration and payment state: `src/hooks/useEstimateActions.tsx`, `usePaymentScheduleSync.ts`, `usePaymentSnapshots.ts`. Do not infer statutory terms, token cryptography, or account requirements from this confirmation.
 3. Customer changes: `src/hooks/useChangeRequest.ts`; `supabase/functions/process-change-request`.
 4. Staff workspace: `src/hooks/useStaffEvents.ts`, `useStaffAssignments.ts`, `useEventChecklist.ts`.
 5. Communications: `supabase/functions/send-quote-confirmation`, `send-status-notification`, `unified-reminder-system`.
