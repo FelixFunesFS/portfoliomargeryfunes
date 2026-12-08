@@ -4,7 +4,7 @@ import { z } from 'npm:zod@3';
 import { streamResponse, GatewayError } from 'npm:@lovable.dev/ai-gateway@0.1.22';
 import type {} from '../_shared/ai-gateway/models.d.ts';
 import { billingTotals, billingBlocker, hostingTax, isHosting, squareOrderLines } from '../_shared/mkq-billing.ts';
-import { createItemizedSubscription } from '../_shared/mkq-subscriptions.ts';
+import { createItemizedSubscription, matchingSubscription } from '../_shared/mkq-subscriptions.ts';
 import { squarePages, customerName, matchClient, subscriptionRecord, type SquareCustomer, type SquareSubscription, type CatalogPlan, type LocalClient } from '../_shared/mkq-square-sync.ts';
 import { invoiceRecord, type SquareInvoice } from '../_shared/mkq-invoices.ts';
 import { paymentRecord, type SquarePayment } from '../_shared/mkq-payments.ts';
@@ -133,7 +133,16 @@ Deno.serve(async req=>{
   for(let i=0;i<paymentRecords.length;i+=100){const {error}=await db.from('mkq_square_payments').upsert(paymentRecords.slice(i,i+100),{onConflict:'id'});if(error)throw error;}
   const invoiceOrders=new Set(invoiceRecords.map(i=>i.order_id).filter(Boolean));
   const directPayments=paymentRecords.filter(p=>p.status==='COMPLETED'&&(!p.order_id||!invoiceOrders.has(p.order_id))).length;
-  return reply({customers:customers.length,subscriptions:records.length,invoices:invoiceRecords.length,payments:paymentRecords.length,direct_payments:directPayments,added,linked,synced_at:new Date().toISOString()});
+  const {data:unfinished,error:unfinishedError}=await db.from('mkq_billing_drafts').select('id,client_id,square_plan_id,square_order_id,due_date').eq('status','draft').is('square_subscription_id',null).not('square_plan_id','is',null).not('square_order_id','is',null);if(unfinishedError)throw unfinishedError;
+  let reconciled=0;
+  for(const draft of unfinished??[]){
+   const customer=local.find(c=>c.id===draft.client_id)?.square_customer_id;if(!customer)continue;
+   const candidates=subscriptions.filter(s=>s.customer_id===customer&&s.plan_variation_id===draft.square_plan_id);
+   const details=await Promise.all(candidates.map(async s=>(await square(`subscriptions/${encodeURIComponent(s.id)}`)).subscription));
+   const match=matchingSubscription(draft,customer,details);if(!match)continue;
+   const {error}=await db.from('mkq_billing_drafts').update({square_subscription_id:match.id,status:records.find(s=>s.id===match.id)?.status==='CANCELED'?'canceled':'subscription_active'}).eq('id',draft.id).eq('status','draft').is('square_subscription_id',null);if(error)throw error;reconciled++;
+  }
+  return reply({customers:customers.length,subscriptions:records.length,invoices:invoiceRecords.length,payments:paymentRecords.length,direct_payments:directPayments,added,linked,reconciled,synced_at:new Date().toISOString()});
  }
  if(input.action==='interpret'||input.action==='interpret_edit'){
   let editContext:{kind:string;original:EditOriginal;values:z.infer<typeof EditValues>}|undefined;
@@ -191,7 +200,7 @@ Deno.serve(async req=>{
   if(stored.square_subscription_id)return reply({subscription_id:stored.square_subscription_id});
   if(stored.status!=='draft')throw new Error('This draft already has a billing action.');
   const subscription=await createItemizedSubscription({...d,id:stored.id},location.id,customerId,square,async values=>{const {error}=await db.from('mkq_billing_drafts').update(values).eq('id',stored.id);if(error)throw error;});
-  const {error}=await db.from('mkq_billing_drafts').update({square_plan_id:variation.id,square_subscription_id:subscription.id,status:'subscription_active'}).eq('id',stored.id);if(error)throw error;return reply({subscription_id:subscription.id});
+  return reply({subscription_id:subscription.id});
  }
  if(d.cadence!=='once')throw new Error('Recurring drafts must use Activate subscription.');
  if(input.action==='create_invoice'){

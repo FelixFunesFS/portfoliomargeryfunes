@@ -5,6 +5,14 @@ type SubscriptionDraft = {
   tax_mode: TaxMode; tax_percent: number; due_date: string; notes: string;
 };
 type SquareCall = (path: string, method?: string, body?: unknown) => Promise<any>;
+type SubscriptionPersistence = { square_plan_id: string; square_order_id: string; square_subscription_id?: string; status?: 'subscription_active' };
+
+/** Recover only a uniquely identified subscription; never create billing during a sync. */
+export function matchingSubscription(d: { square_plan_id: string; square_order_id: string; due_date: string }, customerId: string, subscriptions: { id: string; customer_id: string; plan_variation_id?: string; start_date?: string; phases?: { order_template_id?: string }[] }[]) {
+  const matches = subscriptions.filter(s => s.customer_id === customerId && s.plan_variation_id === d.square_plan_id && s.start_date === d.due_date && s.phases?.some(p => p.order_template_id === d.square_order_id));
+  if (matches.length > 1) throw new Error('Multiple Square subscriptions match this draft. Review Square before retrying.');
+  return matches[0];
+}
 
 /** All billable services live in an order template, not a flattened plan name. */
 export function subscriptionCatalog(d: SubscriptionDraft) {
@@ -43,7 +51,7 @@ export function subscriptionOrder(d: SubscriptionDraft, locationId: string, cust
 }
 
 /** Only called after explicit owner confirmation. Never uses checkout links or a saved card. */
-export async function createItemizedSubscription(d: SubscriptionDraft, locationId: string, customerId: string, square: SquareCall, persist: (values: { square_plan_id: string; square_order_id: string }) => Promise<void>) {
+export async function createItemizedSubscription(d: SubscriptionDraft, locationId: string, customerId: string, square: SquareCall, persist: (values: SubscriptionPersistence) => Promise<void>) {
   const expected = billingTotals(d.line_items, d.tax_mode, d.tax_percent);
   const catalog = await square('catalog/batch-upsert', 'POST', subscriptionCatalog(d));
   const mapped = (local: string): string => catalog.id_mappings?.find((m: { client_object_id: string; object_id: string }) => m.client_object_id === local)?.object_id ?? '';
@@ -60,5 +68,6 @@ export async function createItemizedSubscription(d: SubscriptionDraft, locationI
     phases: [{ ordinal: 0, order_template_id: order.id }],
   });
   if (!subscription?.id) throw new Error('Square did not confirm the subscription. Check Square before retrying.');
+  await persist({ square_plan_id: planId, square_order_id: order.id, square_subscription_id: subscription.id, status: 'subscription_active' });
   return subscription;
 }

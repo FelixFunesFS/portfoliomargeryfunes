@@ -1,5 +1,5 @@
 import { test, expect } from 'bun:test';
-import { subscriptionCatalog, subscriptionOrder, createItemizedSubscription } from '../../../supabase/functions/_shared/mkq-subscriptions';
+import { subscriptionCatalog, subscriptionOrder, createItemizedSubscription, matchingSubscription } from '../../../supabase/functions/_shared/mkq-subscriptions';
 import { hostingExample } from '../../../supabase/functions/_shared/mkq-billing';
 
 const draft = { id: 'reviewed-draft', title: 'Misty Lister website hosting', line_items: hostingExample, cadence: 'monthly', tax_mode: 'exclusive', tax_percent: 9, due_date: '2027-01-01', notes: 'Both websites' };
@@ -46,7 +46,7 @@ test('approval creates a real customer subscription with both lines totaling $67
   const result = await createItemizedSubscription(draft, 'location', 'customer', square, async values => { persisted = values; });
   expect(result.id).toBe('real-subscription');
   expect(calls.map(c => c.path)).toEqual(['catalog/batch-upsert', 'orders', 'subscriptions']);
-  expect(persisted).toEqual({ square_plan_id: 'catalog-0', square_order_id: 'template' });
+  expect(persisted).toEqual({ square_plan_id: 'catalog-0', square_order_id: 'template', square_subscription_id: 'real-subscription', status: 'subscription_active' });
   expect(calls[2].body).toEqual({ idempotency_key: 'itemized-subscription-reviewed-draft', location_id: 'location', customer_id: 'customer', plan_variation_id: 'catalog-0', start_date: '2027-01-01', phases: [{ ordinal: 0, order_template_id: 'template' }] });
 });
 test('mismatched Square totals block the live subscription call', async () => {
@@ -63,4 +63,33 @@ test('retry uses exactly the same record-derived keys for every Square write', a
   const { square, calls } = fakeSquare();
   for (let i = 0; i < 2; i++) await createItemizedSubscription(draft, 'location', 'customer', square, async () => {});
   expect(calls.slice(0, 3).map(c => c.body.idempotency_key)).toEqual(calls.slice(3).map(c => c.body.idempotency_key));
+});
+test('read-only recovery identifies the existing subscription by customer, plan, start date and complete order template', () => {
+  const stored = { square_plan_id: 'plan', square_order_id: 'both-websites', due_date: '2026-12-08' };
+  const live = { id: 'existing', customer_id: 'misty', plan_variation_id: 'plan', start_date: '2026-12-08', phases: [{ order_template_id: 'both-websites' }] };
+  expect(matchingSubscription(stored, 'misty', [live]).id).toBe('existing');
+  for (const changed of [{ customer_id: 'other' }, { plan_variation_id: 'other' }, { start_date: '2027-01-01' }, { phases: [{ order_template_id: 'yoga-only' }] }]) {
+    expect(matchingSubscription(stored, 'misty', [{ ...live, ...changed }])).toBeUndefined();
+  }
+  expect(() => matchingSubscription(stored, 'misty', [live, { ...live, id: 'duplicate' }])).toThrow('Multiple Square subscriptions');
+});
+test('failed final persistence retries return the same subscription without a second live creation', async () => {
+  const { square } = fakeSquare();
+  const created = new Map();
+  let liveCreates = 0;
+  const idempotentSquare = async (path, method, body) => {
+    if (created.has(body.idempotency_key)) return created.get(body.idempotency_key);
+    const response = await square(path, method, body);
+    created.set(body.idempotency_key, response);
+    if (path === 'subscriptions') liveCreates++;
+    return response;
+  };
+  await expect(createItemizedSubscription(draft, 'location', 'customer', idempotentSquare, async values => {
+    if (values.square_subscription_id) throw new Error('final save failed');
+  })).rejects.toThrow('final save failed');
+  let saved;
+  await createItemizedSubscription(draft, 'location', 'customer', idempotentSquare, async values => { saved = values; });
+  expect(liveCreates).toBe(1);
+  expect(saved.square_subscription_id).toBe('real-subscription');
+  expect(saved.status).toBe('subscription_active');
 });

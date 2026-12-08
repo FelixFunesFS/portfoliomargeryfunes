@@ -278,5 +278,6 @@
 - [x] Verify action routing through tests and signed-in desktop/phone controls without live Square writes; live subscription creation remains intentionally untested.
 
 # Actual itemized Square subscriptions
+- [x] Fix post-creation subscription persistence and reconcile the existing live subscription through read-only Square sync; verified the $67.58 monthly subscription with both websites in the owner portal and after reload, 91 tests pass, build OK; no billing created or sent.
 - [x] Replace checkout links with direct customer subscriptions and include every reviewed project, standard price, discount, and tax; preserve existing billing and mark legacy checkout records.
 - [x] Verify owner desktop/phone two-project review with intercepted writes, complete itemized payloads and retry safety through 89 passing tests; deploy the function. Live subscription activation remains intentionally unexecuted to avoid emailing or billing customers.
