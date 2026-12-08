@@ -160,11 +160,11 @@ const spanishProjects: Record<string, ProjectCopy> = {
   'soul-trains': {
     context: 'Catering / North Charleston, Carolina del Sur', resultTitle: quoteResult('es'), role: 'Investigación UX, diseño e ingeniería',
     intro: 'Investigué cómo el negocio atendía solicitudes de catering, diseñé los flujos para clientes y personal y desarrollé la aplicación desde la primera cotización hasta el seguimiento de los pagos.',
-    problemShort: 'Una solicitud de catering sigue cambiando después de enviarse y tres grupos necesitan la versión actual.',
+    problemShort: 'Cada cotización de catering requería calcular precios a mano y perseguir el anticipo mientras la solicitud seguía cambiando.',
     problem: 'Después de enviar una solicitud, pueden cambiar la cantidad de invitados, el menú o la fecha. El cliente, la dueña y el personal necesitan la versión actual, y deben distinguir una propuesta aprobada de una propuesta pagada.',
     decisions: [
-      { choice: 'Adaptar los planes de pago a la fecha del evento y al contrato', over: 'Un calendario fijo de anticipos para todos los clientes', why: 'El tiempo entre la solicitud y el evento determina las etapas de pago; los contratos gubernamentales pueden usar términos Net 30, con pago a 30 días. Cada cliente abre su propio enlace de pago con token para consultar y pagar su plan, sin confundir la aprobación de la propuesta con el estado del pago.' },
       { choice: 'Generar cotizaciones base con seis meses de precios por partida', over: 'Buscar y calcular cada precio manualmente', why: 'Los datos del cliente alimentan una cotización basada en precios recientes, filtrando valores inusualmente altos o bajos y posibles errores de captura. La dueña revisa la base antes de enviarla; los ítems sin historial requieren una decisión de precio, en lugar de un importe automático sin respaldo.' },
+      { choice: 'Adaptar los planes de pago a la fecha del evento y al contrato', over: 'Un calendario fijo de anticipos para todos los clientes', why: 'El tiempo entre la solicitud y el evento determina las etapas de pago; los contratos gubernamentales pueden usar términos Net 30, con pago a 30 días. Cada cliente abre su propio enlace de pago con token para consultar y pagar su plan, sin confundir la aprobación de la propuesta con el estado del pago.' },
     ],
     edgeCases: [
       { situation: 'Se pierde la conexión al enviar la solicitud.', response: 'El formulario reintenta hasta tres veces, con esperas crecientes y solo ante fallos de red, para reducir envíos duplicados. Las solicitudes que siguen fallando quedan en una lista de seguimiento para la dueña.' },

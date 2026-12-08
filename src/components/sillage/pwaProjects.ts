@@ -54,11 +54,11 @@ export const selectedProjects: PwaProject[] = [
     resultTitle: quoteResult('en'),
     role: soulStudy?.myRole.title ?? 'UX research, design, and engineering',
     intro: "I researched how the business handled catering requests, designed the customer and staff workflows, and built the application from the first estimate through payment tracking.",
-    problemShort: "A catering request keeps changing after it is sent, and three groups need the current version.",
+    problemShort: "Each catering estimate meant pricing items by hand, then chasing a deposit while the request kept changing.",
     problem: "A catering request keeps changing after it is sent: guest count, menu, date. The customer, the owner, and the event staff each need the current version, and nobody should have to guess whether an approved proposal has been paid for.",
     decisions: [
-      { choice: "Build payment plans around the event date and contract terms", over: "One fixed deposit schedule for every customer", why: "The time between quote submission and the event shapes the payment milestones; government contracts can use Net 30 terms. Each customer opens their own token-based payment link to view and pay their plan, while proposal approval stays separate from payment status." },
       { choice: "Generate estimate baselines from six months of line-item pricing", over: "Looking up and calculating each price by hand", why: "Customer input feeds an estimate using recent line-item history, filtering unusually high or low prices and likely entry errors. The owner reviews the baseline before sending it, with items that lack history needing a pricing decision rather than an unsupported automatic price." },
+      { choice: "Build payment plans around the event date and contract terms", over: "One fixed deposit schedule for every customer", why: "The time between quote submission and the event shapes the payment milestones; government contracts can use Net 30 terms. Each customer opens their own token-based payment link to view and pay their plan, while proposal approval stays separate from payment status." },
     ],
     edgeCases: [
       { situation: "The connection drops as the customer taps submit.", response: "The form retries up to three times with a longer wait each time, and only for network failures, so a request the server already received is not sent twice. Anything that still fails shows up on a list for the owner to follow up." },
