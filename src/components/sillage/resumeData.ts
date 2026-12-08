@@ -58,7 +58,13 @@ export function resumeData(language: PortfolioLanguage) {
       { institution: data.priorEducation.institution, program: data.priorEducation.credential, status: data.priorEducation.status },
     ],
     credentials: data.selectedCredentials,
-    skills: data.services.map(item => ({ title: item.title, methods: item.methods })),
+    skills: [
+      ...data.services.map(item => ({ title: item.title, methods: item.methods })),
+      {
+        title: es ? 'Herramientas empresariales y análisis de datos' : 'Enterprise tools & data analysis',
+        methods: ['Power BI', 'SharePoint', 'Excel Power Pivot', 'SQL', 'Tableau'],
+      },
+    ],
     recognition: [
       { organization: t(careerRecognition.airForce.source), text: t(careerRecognition.airForce.quote) },
       { organization: careerRecognition.boeing.source, text: t('Cash awards and Pride@Boeing recognition for automation tools, OQAR processing, systems visibility, and base-level engine management.') },

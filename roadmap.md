@@ -214,3 +214,7 @@
 # Natural project journeys
 - [x] Consolidate ContractorPro drafting and Drake workout delivery into four-step journeys; keep Soul Train’s five distinct stages and clarify Campout’s offline handoffs in both languages.
 - [x] Verify all four journey tabs in English and Spanish on desktop and phone and run the existing regression tests: 16 browser checks without overflow or runtime errors; all 82 tests pass.
+
+# Enterprise tools in résumé
+- [x] Add Power BI, SharePoint, and Excel Power Pivot to both résumé editions and regenerate both PDFs.
+- [x] Review MKQ placement: existing reporting and automation capabilities are sufficient; leave the company page unchanged. Verify both résumé pages and actual two-page downloads, with 82 tests passing and build OK.
