@@ -24,7 +24,6 @@ export function billingBlocker(d: {tax_confirmed:boolean; surcharge_requested:bo
   if (d.cadence !== 'once' && d.ach_enabled) return 'Square subscriptions do not support ACH. Use a one-time invoice for ACH.';
   if (d.cadence !== 'once' && d.save_card && !d.card_enabled) return 'Card autopay needs card payments enabled.';
   if (d.cadence !== 'once' && d.tax_mode === 'inclusive' && d.tax_percent > 0) return 'Use tax-added pricing for a taxed Square subscription to avoid rounding drift.';
-  if (d.cadence !== 'once' && d.line_items?.some(l => (l.discount_cents ?? 0) > 0)) return 'Set up recurring line-item discounts in Square so customers see the standard price and discount separately. This portal cannot activate that discounted subscription.';
   return null;
 }
 export const hostingExample = [
@@ -36,4 +35,11 @@ export const hostingExample = [
 export function autopayPrice(lines: BillingLine[], mode: TaxMode, rate: number) {
   const t = billingTotals(lines, mode, rate);
   return { amount: t.total, tax: t.tax };
+}
+
+const usd = (c: number) => `$${(c / 100).toFixed(2).replace(/\.00$/, '')}`;
+/** Recurring plans carry one net price, so the plan name states each standard price and discount. */
+export function recurringPlanName(title: string, lines: BillingLine[]) {
+  const notes = lines.filter(l => (l.discount_cents ?? 0) > 0).map(l => `${l.description}: ${usd(l.amount_cents)} standard less ${usd(l.discount_cents!)} discount`);
+  return (notes.length ? `${title} (${notes.join('; ')})` : title).slice(0, 255);
 }

@@ -1,5 +1,5 @@
 import { test, expect } from 'bun:test';
-import { billingTotals, billingBlocker, hostingExample, hostingTax, lineNet, squareOrderLines } from '../../../supabase/functions/_shared/mkq-billing';
+import { billingTotals, billingBlocker, hostingExample, hostingTax, lineNet, squareOrderLines, recurringPlanName } from '../../../supabase/functions/_shared/mkq-billing';
 const defaults = {tax_confirmed:true,surcharge_requested:false,card_enabled:true,ach_enabled:true,cadence:'once',save_card:true,tax_mode:'inclusive',tax_percent:0};
 test('Poco Coco hosting is $42',()=>expect(hostingExample[0].amount_cents).toBe(4200));
 test('Yoga standard hosting price is $42',()=>expect(hostingExample[1].amount_cents).toBe(4200));
@@ -15,7 +15,9 @@ test('discount cannot exceed standard price',()=>expect(()=>billingTotals([{proj
 test('discount must be whole nonnegative cents',()=>{
  for(const discount_cents of [-1,22.5])expect(()=>billingTotals([{project_id:null,description:'Hosting',amount_cents:4200,discount_cents}],'none',0)).toThrow();
 });
-test('recurring discounts cannot silently become a flat reduced price',()=>expect(billingBlocker({...defaults,cadence:'monthly',ach_enabled:false,save_card:false,line_items:hostingExample})).toContain('recurring line-item discounts'));
+test('recurring discounted drafts are allowed',()=>expect(billingBlocker({...defaults,cadence:'monthly',ach_enabled:false,save_card:true,line_items:hostingExample})).toBeNull());
+test('recurring plan name shows $42 standard less $22 discount',()=>expect(recurringPlanName('Website hosting',hostingExample)).toBe('Website hosting (Misty Lister Yoga · Website hosting: $42 standard less $22 discount)'));
+test('recurring discounted hosting with 9% tax is $67.58',()=>expect(billingTotals(hostingExample,'exclusive',9).total).toBe(6758));
 test('combined hosting is $62 with included taxes',()=>expect(billingTotals(hostingExample,'inclusive',8).total).toBe(6200));
 test('inclusive tax is extracted, not added',()=>expect(billingTotals([{project_id:null,description:'Hosting',amount_cents:10800}],'inclusive',8)).toEqual({subtotal:10000,tax:800,total:10800}));
 test('ACH invoice has no method surcharge',()=>expect(billingTotals(hostingExample,'none',0).total).toBe(6200));
