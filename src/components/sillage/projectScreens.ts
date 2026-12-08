@@ -5,7 +5,7 @@ import drakeSchedule from '@/assets/sillage-screen-drake-schedule.webp.asset.jso
 import rootedPortal from '@/assets/sillage-screen-rooted-portal.webp.asset.json';
 import ernestEstimate from '@/assets/sillage-screen-ernest-estimate.webp.asset.json';
 import campoutEquipment from '@/assets/sillage-screen-campout-equipment.webp.asset.json';
-import phoneSoul from '@/assets/sillage-phone-soul-quote.webp.asset.json';
+import phoneSoul from '@/assets/sillage-phone-soul-admin.webp.asset.json';
 import phoneDrake from '@/assets/sillage-phone-drake-schedule.webp.asset.json';
 import phoneErnest from '@/assets/sillage-phone-contractorpro-estimate.webp.asset.json';
 import phoneCampout from '@/assets/sillage-phone-campout-stations.webp.asset.json';
@@ -39,7 +39,7 @@ export const projectScreens: Record<string, ProjectScreen[]> = {
 
 /** Task screens captured at 390px wide, shown as a phone over the project's main screen. */
 export const phoneScreens: Record<string, ProjectScreen> = {
-  'soul-trains': { key: 'soul-quote-phone', src: phoneSoul.url, alt: 'Soul Train’s Eatery quote request on a phone', caption: '' },
+  'soul-trains': { key: 'soul-admin-phone', src: phoneSoul.url, alt: 'Soul Train’s Eatery owner dashboard on a phone: new submissions, deposits due, and past-due counts above upcoming events with invoice totals and payment status', caption: '', sampleData: true },
   drake: { key: 'drake-schedule-phone', src: phoneDrake.url, alt: 'Drake Fitness weekly schedule on a phone, with classes to book', caption: '' },
   ernest: { key: 'ernest-estimate-phone', src: phoneErnest.url, alt: 'ContractorPro estimate on a phone in labor-only mode, with materials shown for reference and left out of the total', caption: '', sampleData: true },
   campout: { key: 'campout-stations-phone', src: phoneCampout.url, alt: 'Melanated Campout station picker on a phone: meals, drinks, headphones, golf carts, walkie talkies, fanny packs, T-shirts, main gate, and wristband lookup', caption: '' },

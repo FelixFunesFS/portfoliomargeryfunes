@@ -328,7 +328,7 @@ export const spanishScreens: Record<string, { alt: string; caption: string }> = 
   'campout-equipment': { alt: 'Centro de equipos del personal de Melanated Campout con carritos de golf y radios prestados, totales del día y quién tiene cada artículo', caption: 'El centro de equipos: qué está prestado, quién lo tiene y por cuánto tiempo.' },
   'ernest-estimate-phone': { alt: 'Estimado de ContractorPro en un teléfono, en modo solo mano de obra, con materiales como referencia y fuera del total', caption: '' },
   'campout-stations-phone': { alt: 'Selector de estaciones de Melanated Campout en un teléfono: comidas, bebidas, audífonos, carritos de golf, radios, riñoneras, camisetas, entrada principal y búsqueda de pulseras', caption: '' },
-  'soul-quote-phone': { alt: 'Formulario de cotización de Soul Train’s Eatery en un teléfono', caption: '' },
+  'soul-admin-phone': { alt: 'Panel del propietario de Soul Train’s Eatery en un teléfono: solicitudes nuevas, anticipos pendientes y pagos vencidos sobre los próximos eventos con totales de factura y estado de pago', caption: '' },
   'drake-schedule-phone': { alt: 'Horario semanal de Drake Fitness en un teléfono, con clases para reservar', caption: '' },
 };
 
