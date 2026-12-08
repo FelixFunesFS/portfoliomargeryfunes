@@ -202,10 +202,9 @@ const spanishProjects: Record<string, ProjectCopy> = {
     ],
     journey: [
       { actor: 'Miembro', step: 'Elige una clase y reserva o se une a la lista de espera.' },
-      { actor: 'Sistema', step: 'Usa un crédito y actualiza las reservas y la facturación.' },
+      { actor: 'Sistema', step: 'Confirma la reserva o la posición de espera y mantiene los créditos, las reservas y la facturación sincronizados.' },
       { actor: 'Recepción', step: 'Registra la asistencia por nombre en la tableta.' },
-      { actor: 'Entrenador', step: 'Dirige la sesión con un entrenamiento que creó y publicó.' },
-      { actor: 'Miembro', step: 'Sigue el entrenamiento y registra su avance en un reto.' },
+      { actor: 'Entrenador y miembro', step: 'El entrenador dirige la rutina publicada; el miembro la sigue y registra su avance en los retos.' },
     ],
     status: 'En uso en drake.fitness. Calendario y reservas públicos; áreas de miembros, entrenadores y recepción con acceso privado.',
     summary: 'Unir reservas, asistencia, facturación y entrenamiento guiado en una experiencia conectada.',
@@ -265,8 +264,7 @@ const spanishProjects: Record<string, ProjectCopy> = {
       { situation: 'El cliente abre un enlace vencido.', response: 'Ve un mensaje claro de vencimiento y el documento permanece privado.' },
     ],
     journey: [
-      { actor: 'Contratista', step: 'Prepara el presupuesto con partidas de mano de obra y materiales.' },
-      { actor: 'Contratista', step: 'Elige el modo de cobro y envía un PDF con su marca o un enlace.' },
+      { actor: 'Contratista', step: 'Prepara el presupuesto, elige el modo de cobro y comparte un PDF con su marca o un enlace.' },
       { actor: 'Cliente', step: 'Lee en inglés o español y aprueba o solicita cambios.' },
       { actor: 'Contratista', step: 'Convierte el trabajo aprobado en factura y controla el saldo.' },
       { actor: 'Sistema', step: 'Programa recordatorios de pagos pendientes.' },
@@ -299,8 +297,8 @@ const spanishProjects: Record<string, ProjectCopy> = {
     journey: [
       { actor: 'Asistente', step: 'Busca su registro desde el teléfono.' },
       { actor: 'Personal', step: 'Asigna una pulsera a ese registro.' },
-      { actor: 'Personal de entrada', step: 'Escanea la pulsera al llegar.' },
-      { actor: 'Personal de estación', step: 'Escanea comidas, bebidas, mercancía y préstamos de equipos.' },
+      { actor: 'Personal de entrada', step: 'Escanea la pulsera al llegar. Si se pierde la señal, el escaneo queda en cola en el dispositivo.' },
+      { actor: 'Personal de estación', step: 'Registra comidas, bebidas, mercancía y préstamos y devoluciones de equipos. Los escaneos en cola se sincronizan cuando vuelve la conexión.' },
       { actor: 'Organización', step: 'Concilia registros y exporta informes.' },
     ],
     status: 'En uso en go.melanatedcampout.com. Registro de asistentes público; estaciones con código de acceso del personal.',

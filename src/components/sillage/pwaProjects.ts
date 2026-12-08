@@ -104,10 +104,9 @@ export const selectedProjects: PwaProject[] = [
     ],
     journey: [
       { actor: "Member", step: "Picks a class from the schedule and books it, or joins the waitlist." },
-      { actor: "System", step: "Uses a class credit and updates the member’s bookings and billing views." },
+      { actor: "System", step: "Confirms the booking or waitlist position and keeps credits, bookings, and billing views in sync." },
       { actor: "Front desk", step: "Checks the member in on the tablet by name." },
-      { actor: "Coach", step: "Runs the session from a workout they built and published." },
-      { actor: "Member", step: "Follows the workout and logs progress toward a challenge." },
+      { actor: "Coach and member", step: "The coach runs the published workout; the member follows it and logs challenge progress." },
     ],
     status: "Live at drake.fitness. The schedule and booking are public. Member, coach, and front-desk screens are behind sign-in.",
     summary: 'Bring booking, attendance, billing, and coached training into one connected studio experience.',
@@ -138,8 +137,7 @@ export const selectedProjects: PwaProject[] = [
       { situation: "A customer opens a link after it has expired.", response: "They get a clear expired message, and the document stays private." },
     ],
     journey: [
-      { actor: "Contractor", step: "Builds an estimate from labor and material lines." },
-      { actor: "Contractor", step: "Picks how the job is billed and sends a branded PDF or link." },
+      { actor: "Contractor", step: "Builds an estimate, sets the billing mode, and shares a branded PDF or link." },
       { actor: "Customer", step: "Reads it in English or Spanish, then approves or asks for changes." },
       { actor: "Contractor", step: "Turns approved work into an invoice and tracks the balance." },
       { actor: "System", step: "Queues reminders for unpaid work." },
@@ -175,8 +173,8 @@ export const selectedProjects: PwaProject[] = [
     journey: [
       { actor: "Attendee", step: "Looks up their registration on their phone." },
       { actor: "Staff", step: "Assigns a wristband to that registration." },
-      { actor: "Gate staff", step: "Scan the band on arrival." },
-      { actor: "Station staff", step: "Scan for meals, drinks, merchandise, and equipment loans." },
+      { actor: "Gate staff", step: "Scan the band on arrival. If the signal drops, the scan stays queued on the device." },
+      { actor: "Station staff", step: "Record meals, drinks, merchandise, and equipment loans and returns. Queued scans sync when the connection returns." },
       { actor: "Organizer", step: "Reconciles registrations and exports reports." },
     ],
     status: "Live at go.melanatedcampout.com. Attendee check-in is public. Station screens open with a staff passcode.",

@@ -210,3 +210,7 @@
 - [x] Replace the split research/build introduction and lead with historical pricing and event-based payment plans in both languages.
 - [x] Align implementation highlights, customer journey, and résumé downloads; retain the measured quote-response result.
 - [x] Verify bilingual project tabs on desktop and phone; all 82 existing regression tests pass. Exact unknown-item fallback remains unverified, so copy does not claim category medians.
+
+# Natural project journeys
+- [x] Consolidate ContractorPro drafting and Drake workout delivery into four-step journeys; keep Soul Train’s five distinct stages and clarify Campout’s offline handoffs in both languages.
+- [x] Verify all four journey tabs in English and Spanish on desktop and phone and run the existing regression tests: 16 browser checks without overflow or runtime errors; all 82 tests pass.
