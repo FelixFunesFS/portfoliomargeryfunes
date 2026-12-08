@@ -617,7 +617,7 @@ html:has(.sillage-preview[data-sil-scroll='smooth']) { scroll-behavior: auto; }
 @keyframes sil-work-glide { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .sillage-preview .sil-work-glide { animation: none; } }
 .sillage-preview .sil-work-pager { display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding-top: 24px; }
-.sillage-preview :is(.sil-work-mobile-header, .sil-work-mobile-domain, .sil-work-impact, .sil-work-mobile-link) { display: none; }
+.sillage-preview :is(.sil-work-mobile-header, .sil-work-mobile-domain) { display: none; }
 
 @media (max-width: 540px) {
   .sillage-preview h2 { font-size: clamp(34px, 10vw, 44px); }
@@ -640,22 +640,14 @@ html:has(.sillage-preview[data-sil-scroll='smooth']) { scroll-behavior: auto; }
   .sillage-preview[data-mobile-preview='bespoke'] .sil-work > .sil-section-head { display: none; }
 
   /* One integrated header replaces both mobile navigation strips. */
-  .sillage-preview :is(.sil-work-shortcuts, .sil-work-pager, .sil-work-desktop-context, .sil-work-desktop-link) { display: none; }
-  .sillage-preview .sil-work-copy .sil-project-facts { display: none; }
+  .sillage-preview :is(.sil-work-shortcuts, .sil-work-pager, .sil-work-desktop-context) { display: none; }
   .sillage-preview .sil-work-stage { padding-top: 0; }
   .sillage-preview .sil-work-mobile-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px; margin-bottom: 16px; border-block: 1px solid hsl(var(--sil-rule)); }
   .sillage-preview .sil-work-mobile-identity { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; min-width: 0; font-size: 14px; font-weight: 600; line-height: 1.3; }
   .sillage-preview .sil-work-mobile-identity > .sil-label { flex-shrink: 0; font-size: 10px; color: hsl(var(--sil-secondary)); }
   .sillage-preview .sil-work-mobile-arrows { display: flex; flex-shrink: 0; }
   .sillage-preview .sil-work-mobile-arrows .sil-control { width: 44px; height: 44px; }
-  .sillage-preview .sil-work-row { gap: 16px; }
-  .sillage-preview .sil-work-shot { aspect-ratio: 16 / 9; height: clamp(130px, 24svh, 180px); }
-  .sillage-preview .sil-work-shot img { object-position: center; }
   .sillage-preview .sil-work-mobile-domain { display: block; font-size: 10px; color: hsl(var(--sil-secondary)); }
-  .sillage-preview .sil-work-copy h3 { font-size: 24px; line-height: 1.15; margin-top: 8px; }
-  .sillage-preview .sil-work-impact { display: block; margin-top: 12px; font-size: 15px; line-height: 1.45; }
-  .sillage-preview .sil-work-mobile-link { display: inline; }
-  .sillage-preview .sil-work-copy .sil-project-actions { margin-top: 12px; }
 }
 
 @media (max-width: 699px) {

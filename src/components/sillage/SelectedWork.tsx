@@ -12,15 +12,14 @@ function Summary({ project, index, language }: { project: Project; index: number
   return (
     <div className="sil-work-copy">
       <p className="sil-label sil-work-desktop-context">0{index + 1} / {project.title} — {project.context}</p>
-      <p className="sil-label sil-work-mobile-domain">{t(project.shortcut.domain)}</p>
+      <p className="sil-label sil-work-mobile-domain">{t(project.shortcut.domain)}{project.id === 'ernest' && <> · {t('Built in English and Spanish')}</>}</p>
       <h3 id={`sil-work-title-${project.id}`}><Link to={to}>{project.resultTitle}</Link></h3>
-      <p className="sil-work-impact">{project.problemShort} {project.decisions[0].choice}.</p>
       <dl className="sil-project-facts">
         <div><dt className="sil-label">{t('The problem')}</dt><dd>{project.problemShort}</dd></div>
         <div><dt className="sil-label">{t('What I decided')}</dt><dd>{project.decisions[0].choice}.</dd></div>
       </dl>
       <div className="sil-project-actions">
-        <Link to={to} className="sil-text-link"><span className="sil-work-desktop-link">{t('Decisions, edge cases, user journey ')}</span><span className="sil-work-mobile-link">{t('View case study')}</span><ArrowRight aria-hidden="true" size={18} /></Link>
+        <Link to={to} className="sil-text-link">{t('Decisions, edge cases, user journey ')}<ArrowRight aria-hidden="true" size={18} /></Link>
       </div>
     </div>
   );

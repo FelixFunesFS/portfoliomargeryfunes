@@ -26,6 +26,7 @@ const spanish: Record<string, string> = {
   'Previous project': 'Proyecto anterior',
   'Next project': 'Proyecto siguiente',
   'View case study': 'Ver caso de estudio',
+  'Built in English and Spanish': 'Desarrollada en inglés y español',
   'Jump to a project': 'Ir a un proyecto', 'Event coordination & milestone payments': 'Coordinación de eventos y pagos por etapas', 'Saved drafts & quote workflows': 'Borradores guardados y flujos de cotización',
   'Front-desk kiosk & attendance state': 'Kiosco de recepción y control de asistencia', 'Bookings, credits & waitlists': 'Reservas, créditos y listas de espera',
   'Jobsite estimating & offline signing': 'Presupuestos en obra y firma sin conexión', 'Shared totals & bilingual documents': 'Totales consistentes y documentos bilingües',

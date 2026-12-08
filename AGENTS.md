@@ -23,4 +23,4 @@
 - Sillage single-source rules: src/components/sillage/AGENTS.md.
 
 - Use Bespoke below 700px and the steady four-screen fan at 701px and above; keep tablet fan geometry compact and scrolling native, with no preview switchers or retired variants.
-- Selected Work uses an integrated counter/name/arrow header and compact shared-evidence summary on phones; retain desktop tabs and pager, so mobile navigation is not duplicated.
+- Selected Work uses an integrated counter/name/arrow header and a domain eyebrow on phones while preserving the full screenshot, problem, and decision layout; retain desktop tabs and pager, so mobile navigation is not duplicated.

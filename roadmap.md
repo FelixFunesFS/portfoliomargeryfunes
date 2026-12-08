@@ -200,3 +200,8 @@
 - [x] Integrate mobile project navigation above its screenshot and compact summary, keeping desktop unchanged.
 - [x] Replace the former invoicing business wording with Contractor Pro Invoicing in both languages.
 - [x] Regenerate both résumé downloads; sharing titles, descriptions, and screens are unchanged, so existing cards remain current. Verify all four projects in both languages at 320–1440px, mobile fit (425–548px), keyboard, real touch swipe, and matching detail links; 79 tests pass.
+
+# Restore full mobile project stories
+- [x] Restore the previous screenshot and labeled problem/decision format while keeping the integrated selector and domain eyebrow.
+- [x] Highlight Contractor Pro's English and Spanish support in the mobile eyebrow with authored translations.
+- [x] Verify mobile project navigation and full summaries in both languages, plus unchanged desktop navigation; browser flows pass without errors, and all 79 tests pass.
