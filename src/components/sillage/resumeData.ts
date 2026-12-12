@@ -21,7 +21,7 @@ export function resumeData(language: PortfolioLanguage) {
   return {
     name: 'Margery Funes',
     title: t('UX research + design + engineering'),
-    location: t('Charleston, South Carolina'),
+    location: t('Charleston, SC · Dallas–Fort Worth, TX'),
     email: contactEmail,
     linkedin: contactLinkedIn,
     website: 'https://margeryfunes.com',
