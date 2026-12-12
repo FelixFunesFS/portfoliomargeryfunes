@@ -11,8 +11,8 @@ describe('enterprise workflow visuals', () => {
     expect(new Set(enterpriseFlows.map((flow) => flow.title)).size).toBe(3);
     for (const flow of enterpriseFlows) expect(flow.steps).toHaveLength(4);
   });
-  test('engine reporting retains the authored SharePoint, SQL, and Tableau flow', () => {
-    expect(flowFor(1).steps.map((step) => step.label)).toEqual(['Manual tracking', 'SharePoint + SQL', 'Tableau', 'Global visibility']);
+  test('ISEMS connects engine requirements to detailed workflows and leadership reporting', () => {
+    expect(flowFor(1).steps.map((step) => step.label)).toEqual(['Engine requirements', 'SharePoint + SQL', 'Engine-manager workflows', 'Leadership dashboards']);
   });
   test('OQAR automation retains validation before populating tracking systems', () => {
     expect(flowFor(2).steps.map((step) => step.label)).toEqual(['OQAR files', 'Parse + calculate', 'Validate', 'Populate']);

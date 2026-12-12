@@ -16,7 +16,8 @@ def card(m):
     mkq = m['theme'] == 'mkq'
     bg, ink, accent, line = ('#06142e', '#eef3ff', '#c8ff2e', '#1d3160') if mkq else ('#0d0f12', '#f2efe9', '#e8c39e', '#2a2d33')
     shot = m.get('screen')
-    visual = f'''<div class="frame"><img src="{BASE}{shot}"></div>''' if shot else f'''<div class="mono">{'MKQ' if mkq else 'MF'}</div>'''
+    shot_url = shot if shot and shot.startswith(('https://', 'http://')) else f'{BASE}{shot}'
+    visual = f'''<div class="frame"><img src="{shot_url}"></div>''' if shot else f'''<div class="mono">{'MKQ' if mkq else 'MF'}</div>'''
     return f'''<html><head><style>
 @font-face{{font-family:H;src:url({BASE}{FONTS['mozilla-headline']})}}@font-face{{font-family:B;src:url({BASE}{FONTS['instrument-sans']})}}
 *{{margin:0;box-sizing:border-box}}body{{width:1200px;height:630px;background:{bg};color:{ink};font-family:B;overflow:hidden;position:relative}}

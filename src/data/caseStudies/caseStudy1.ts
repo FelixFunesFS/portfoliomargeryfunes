@@ -3,20 +3,20 @@ import { CaseStudy } from '@/types/caseStudy';
 
 export const caseStudy1: CaseStudy = {
   id: 1,
-  title: "UX Optimization for Boeing F117 Engine Logistics Tracking System",
-  projectGoal: "Modernize tracking for F117 engines valued at $7.6 million each, improving visibility, reducing manual labor, and increasing data accuracy.",
+  title: "ISEMS: F117 Engine Management & Reporting",
+  projectGoal: "Connect maintenance requirements, engine changes, EGT margins, and logistics for F117 engines valued at $7.6 million each, with leadership dashboards and detailed workflows for engine managers.",
   myRole: {
     title: "Research, systems design & implementation lead",
     responsibilities: [
-      "Conducted user research and stakeholder interviews",
-      "Led workflow research, business logic, and system design",
-      "Built SharePoint CMS Lists, programmed SQL logic",
-      "Developed Tableau dashboards"
+      "Researched operational needs with engine managers and senior leadership",
+      "Led ISEMS architecture, business logic, workflow design, and implementation",
+      "Built SharePoint CMS Lists, programmed SQL logic, and developed Tableau dashboards with exportable reports",
+      "Directed and mentored two engineers in systems automation, business logic, and user-friendly tools"
     ]
   },
   tools: ["SharePoint", "SQL", "Tableau", "Excel"],
-  problem: "Manual tracking systems were inefficient and outdated, causing delays and inconsistent reporting across global bases. Employees spent excessive time on redundant manual steps.",
-  solution: "Designed a streamlined UX system combining SharePoint CMS and Tableau dashboards, connected to real-time SQL data.",
+  problem: "Engine managers needed detailed maintenance and logistics records, while senior leadership needed a clear fleet-level view. Manual tracking across global bases meant repeated work and inconsistent reporting, making it harder to connect maintenance requirements, engine changes, and planned or unplanned removals.",
+  solution: "I led the research, design, and engineering of ISEMS (Integrated Spare Engine Management System). It brought maintenance requirements, engine changes, and EGT (exhaust gas temperature) margins into workflows for planned and unplanned maintenance removals. Senior leadership used dashboards and exportable reports for a macro-level view; engine managers (technical analysts) used detailed reporting, tracking, and operational workflows. The logistics component connected SharePoint CMS, SQL logic, and Tableau dashboards. The reporting and manual-step results describe that component, not a new measurement of the whole platform.",
   keyOutcomes: [
     "45% faster reporting",
     "65% reduction in manual steps",

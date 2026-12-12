@@ -291,3 +291,8 @@
 - [x] Update bilingual career, About, résumé and applicable enterprise role copy without adding formal titles or conflating ISEMS with a case study.
 - [x] Regenerate public résumé downloads and versioned private LinkedIn and American Airlines application materials.
 - [x] Verify pages, PDFs and relevant regression tests; keep private materials off public pages and save without publishing.
+
+# ISEMS scope and integration decisions
+- [x] Expand the existing ISEMS case study and inline system view in both languages, preserving logistics-specific results.
+- [x] Add integration decisions to Soul Train’s, Drake, and Campout without adding new sections or unconfirmed outcomes.
+- [x] Refresh affected share images and verify bilingual pages and regression tests.

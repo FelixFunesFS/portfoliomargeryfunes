@@ -46,7 +46,7 @@ export default function SillageExperience({ language = 'en' }: { language?: Port
           <h1>{t(study.title)}</h1>
           <dl className="sil-detail-facts">
             <div><dt className="sil-label">{t('My role')}</dt><dd>{t(study.myRole.title)}</dd></div>
-            <div><dt className="sil-label">{t('Results')}</dt><dd>{study.keyOutcomes.map((o) => <span key={o} style={{ display: 'block' }}>{t(o)}</span>)}</dd></div>
+            <div><dt className="sil-label">{t(study.id === 1 ? 'Logistics component results' : 'Results')}</dt><dd>{study.keyOutcomes.map((o) => <span key={o} style={{ display: 'block' }}>{t(o)}</span>)}</dd></div>
             <div><dt className="sil-label">{t('Tools')}</dt><dd>{study.tools.join(' · ')}</dd></div>
           </dl>
         </header>

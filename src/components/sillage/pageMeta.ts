@@ -33,7 +33,7 @@ export function allPageMeta(): PageMeta[] {
       page(consultingPath(lang), mkq.metadataTitle, mkq.metadataDescription, 'MKQ Consulting LLC', undefined, 'mkq'),
       ...projects.map(project => page(portfolioWork(lang, project.id), `${project.resultTitle} | ${project.title} | Margery Funes`, project.summary, project.title, shot(project.id))),
       ...projects.filter(project => inTrack(project.id, 'engineering')).map(project => page(portfolioWork(lang, project.id, 'engineering'), `${project.resultTitle} | ${project.title} | Margery Funes`, project.summary, `${project.title} · ${es ? 'Ingeniería' : 'Engineering'}`, shot(project.id))),
-      ...enterpriseProjects.map(study => page(portfolioExperience(lang, study.id), `${t(study.title)} | Margery Funes`, study.keyOutcomes.map(t).join(' · '), es ? 'Fuerza Aérea + Boeing' : 'Air Force + Boeing', hangar.url)),
+      ...enterpriseProjects.map(study => page(portfolioExperience(lang, study.id), `${t(study.title)} | Margery Funes`, study.id === 1 ? t(study.projectGoal) : study.keyOutcomes.map(t).join(' · '), es ? 'Fuerza Aérea + Boeing' : 'Air Force + Boeing', hangar.url)),
     ];
   });
 }

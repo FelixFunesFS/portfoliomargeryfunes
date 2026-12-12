@@ -3,6 +3,26 @@ import { quoteResult, selectedProjects, type PwaProject } from './pwaProjects';
 
 /** Authored Spanish copy; the English evidence dataset remains the source for facts and screens. */
 const spanish: Record<string, string> = {
+  'Logistics component results': 'Resultados del componente logístico',
+  "ISEMS: F117 Engine Management & Reporting": "ISEMS: gestión e informes de motores F117",
+  "Connect maintenance requirements, engine changes, EGT margins, and logistics for F117 engines valued at $7.6 million each, with leadership dashboards and detailed workflows for engine managers.": "Conectar requisitos de mantenimiento, cambios de motor, márgenes EGT y logística de motores F117 valorados en 7,6 millones de dólares cada uno, con paneles para la dirección y flujos detallados para los gestores de motores.",
+  "Engine managers needed detailed maintenance and logistics records, while senior leadership needed a clear fleet-level view. Manual tracking across global bases meant repeated work and inconsistent reporting, making it harder to connect maintenance requirements, engine changes, and planned or unplanned removals.": "Los gestores de motores necesitaban registros detallados de mantenimiento y logística, mientras la dirección necesitaba una visión clara de la flota. El seguimiento manual entre bases generaba trabajo repetido e informes inconsistentes, dificultando la conexión entre requisitos de mantenimiento, cambios de motor y retiradas planificadas o no planificadas.",
+  "I led the research, design, and engineering of ISEMS (Integrated Spare Engine Management System). It brought maintenance requirements, engine changes, and EGT (exhaust gas temperature) margins into workflows for planned and unplanned maintenance removals. Senior leadership used dashboards and exportable reports for a macro-level view; engine managers (technical analysts) used detailed reporting, tracking, and operational workflows. The logistics component connected SharePoint CMS, SQL logic, and Tableau dashboards. The reporting and manual-step results describe that component, not a new measurement of the whole platform.": "Lideré la investigación, el diseño y el desarrollo de ISEMS (Integrated Spare Engine Management System). Integró requisitos de mantenimiento, cambios de motor y márgenes EGT (temperatura de los gases de escape) en flujos para retiradas de mantenimiento planificadas y no planificadas. La dirección usaba paneles e informes exportables para una visión global; los gestores de motores (analistas técnicos) usaban informes detallados, seguimiento y flujos operativos. El componente logístico conectaba SharePoint CMS, lógica SQL y paneles de Tableau. Los resultados de informes y pasos manuales corresponden a ese componente, no a una nueva medición de toda la plataforma.",
+  "Researched operational needs with engine managers and senior leadership": "Investigué las necesidades operativas con los gestores de motores y la dirección",
+  "Led ISEMS architecture, business logic, workflow design, and implementation": "Lideré la arquitectura de ISEMS, la lógica de negocio, el diseño de flujos y la implementación",
+  "Built SharePoint CMS Lists, programmed SQL logic, and developed Tableau dashboards with exportable reports": "Desarrollé listas de SharePoint CMS, programé lógica SQL y creé paneles de Tableau con informes exportables",
+  "Directed and mentored two engineers in systems automation, business logic, and user-friendly tools": "Dirigí y orienté a dos ingenieros en automatización de sistemas, lógica de negocio y herramientas fáciles de usar",
+  "ISEMS workflows & reporting": "Flujos e informes de ISEMS",
+  "Maintenance and logistics records support detailed engine-manager workflows and leadership reporting.": "Los registros de mantenimiento y logística respaldan flujos detallados para los gestores de motores e informes para la dirección.",
+  "Engine requirements": "Requisitos del motor",
+  "Maintenance, changes & EGT margins": "Mantenimiento, cambios y márgenes EGT",
+  "Engine-manager workflows": "Flujos de gestores de motores",
+  "Detailed tracking & reporting": "Seguimiento e informes detallados",
+  "Leadership dashboards": "Paneles para la dirección",
+  "Fleet-level view & report exports": "Visión de flota e informes exportables",
+  "Users required a familiar interface with minimal training.": "Los usuarios necesitaban una interfaz familiar que requiriera poca formación.",
+  "Constraints on third-party tools and integration due to DoD policies.": "Restricciones de herramientas de terceros e integraciones por las políticas del Departamento de Defensa.",
+  "Starting with the 'why' behind manual processes revealed hidden automation opportunities I initially missed. Users often work around broken systems rather than report them.": "Entender el motivo de los procesos manuales reveló oportunidades de automatización que al principio había pasado por alto. Los usuarios suelen buscar soluciones alternativas en vez de reportar los problemas del sistema.",
   'Margery Funes. UX research, design, and engineering for the tools teams run their day on.': 'Margery Funes. Investigación UX, diseño e ingeniería para las herramientas que los equipos usan en su día a día.',
   'Field workflows + cloud applications + internal tools': 'Flujos de trabajo en campo + aplicaciones en la nube + herramientas internas',
   'Tools teams run their day on.': 'Herramientas para el día a día de los equipos.',
@@ -128,7 +148,6 @@ const spanish: Record<string, string> = {
   'Who touches the work, in order, from first contact to done.': 'Quién participa en cada paso, desde el primer contacto hasta el cierre.',
   'For people / ': 'Para las personas / ', 'Under the hood / ': 'Implementación / ', 'More projects': 'Más proyectos',
   'Previous / ': 'Anterior / ', 'Next / ': 'Siguiente / ', ' Shown with sample data.': ' Se muestra con datos de ejemplo.',
-  'UX Optimization for Boeing F117 Engine Logistics Tracking System': 'Optimización UX del seguimiento logístico de motores Boeing F117',
   'OQAR Data Extraction Automation': 'Automatización de extracción de datos OQAR',
   'Data Entry Automation for DOD/Boeing GUI Systems': 'Automatización de entrada de datos en sistemas DOD/Boeing',
   'Modernize tracking for F117 engines valued at $7.6 million each, improving visibility, reducing manual labor, and increasing data accuracy.': 'Modernizar el seguimiento de motores F117 valorados en 7,6 millones de dólares cada uno, mejorando la visibilidad, reduciendo el trabajo manual y aumentando la precisión de los datos.',
@@ -167,6 +186,7 @@ const spanishProjects: Record<string, ProjectCopy> = {
     decisions: [
       { choice: 'Generar cotizaciones base con seis meses de precios por partida', over: 'Buscar y calcular cada precio manualmente', why: 'Los datos del cliente alimentan una cotización basada en precios recientes, filtrando valores inusualmente altos o bajos y posibles errores de captura. La dueña revisa la base antes de enviarla; los ítems sin historial requieren una decisión de precio, en lugar de un importe automático sin respaldo.' },
       { choice: 'Adaptar los planes de pago a la fecha del evento y al contrato', over: 'Un calendario fijo de anticipos para todos los clientes', why: 'El tiempo entre la solicitud y el evento determina las etapas de pago; los contratos gubernamentales pueden usar términos Net 30, con pago a 30 días. Cada cliente abre su propio enlace de pago con token para consultar y pagar su plan, sin confundir la aprobación de la propuesta con el estado del pago.' },
+      { choice: "Separar los eventos de pago de Stripe de la aprobación de propuestas", over: "Tratar el regreso del cliente a la aplicación como confirmación de pago", why: "Las APIs y los webhooks de Stripe conectan el flujo de pagos con sus registros. La dueña sigue revisando la propuesta antes de enviarla y la aprobación se mantiene separada del pago. Los permisos de Google OAuth gestionan por separado el acceso autorizado a la cuenta de Google." },
     ],
     edgeCases: [
       { situation: 'Se pierde la conexión al enviar la solicitud.', response: 'El formulario reintenta hasta tres veces, con esperas crecientes y solo ante fallos de red, para reducir envíos duplicados. Las solicitudes que siguen fallando quedan en una lista de seguimiento para la dueña.' },
@@ -197,6 +217,7 @@ const spanishProjects: Record<string, ProjectCopy> = {
     decisions: [
       { choice: 'Dejar que la base de datos asigne la plaza', over: 'Comprobar disponibilidad en el navegador y confiar en que siga vigente', why: 'La reserva y la cancelación se procesan como una operación en el servidor. El miembro recibe una respuesta clara: plaza confirmada o posición en la lista de espera.' },
       { choice: 'Dar a la recepción su propia pantalla', over: 'Reutilizar el panel administrativo ocultando algunos campos', why: 'La tableta de entrada carga las clases y los nombres del día. Los datos de salud y facturación no se envían a esa pantalla.' },
+      { choice: "Reemplazar PunchPass con una PWA propia mientras se transfiere la facturación de Stripe", over: "Mantener los flujos del estudio ligados a la plataforma anterior", why: "El estudio está trasladando reservas, créditos, asistencia y facturación a su propio sistema. La transferencia de Stripe está en curso, por lo que la presento por separado de las herramientas de reservas y recepción que ya están en uso." },
     ],
     edgeCases: [
       { situation: 'La clase se llena durante la reserva.', response: 'Se muestra la posición en la lista de espera, en lugar de un error.' },
@@ -291,6 +312,7 @@ const spanishProjects: Record<string, ProjectCopy> = {
     decisions: [
       { choice: 'Asignar un identificador a cada escaneo en el dispositivo', over: 'Confiar en que la red entregue cada escaneo exactamente una vez', why: 'Cada escaneo recibe un identificador antes de enviarse. Si se reintenta o se envía más tarde desde la cola, la base de datos lo acepta una vez.' },
       { choice: 'Crear una pantalla por estación', over: 'Un panel que lo haga todo', why: 'Entrada, comidas, bebidas, mercancía y equipos tienen su propia pantalla con las acciones de esa estación.' },
+      { choice: "Separar las actualizaciones de RegFox de la captura local de escaneos", over: "Hacer que cada escaneo dependa de una consulta en vivo a la API de registros", why: "Las APIs, los endpoints y los webhooks de RegFox actualizan los registros cuando hay conexión. Los escaneos de las estaciones usan una cola persistente en el dispositivo cuando se pierde la señal. La sincronización de registros y la recuperación de escaneos resuelven partes distintas del trabajo del evento." },
     ],
     edgeCases: [
       { situation: 'Una estación pierde señal durante el escaneo.', response: 'El escaneo se guarda en el dispositivo, sobrevive a una recarga y se envía cuando vuelve la conexión.' },

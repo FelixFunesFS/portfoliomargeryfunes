@@ -61,6 +61,7 @@ export const selectedProjects: PwaProject[] = [
     decisions: [
       { choice: "Generate estimate baselines from six months of line-item pricing", over: "Looking up and calculating each price by hand", why: "Customer input feeds an estimate using recent line-item history, filtering unusually high or low prices and likely entry errors. The owner reviews the baseline before sending it, with items that lack history needing a pricing decision rather than an unsupported automatic price." },
       { choice: "Build payment plans around the event date and contract terms", over: "One fixed deposit schedule for every customer", why: "The time between quote submission and the event shapes the payment milestones; government contracts can use Net 30 terms. Each customer opens their own token-based payment link to view and pay their plan, while proposal approval stays separate from payment status." },
+      { choice: 'Keep Stripe payment events separate from proposal approval', over: 'Treating a customer’s return to the app as payment confirmation', why: 'Stripe APIs and webhooks connect the payment flow to its records. A proposal still needs owner review before it is sent, and approval stays distinct from payment. Google OAuth scopes handle authorized Google account access separately.' },
     ],
     edgeCases: [
       { situation: "The connection drops as the customer taps submit.", response: "The form retries up to three times with a longer wait each time, and only for network failures, so a request the server already received is not sent twice. Anything that still fails shows up on a list for the owner to follow up." },
@@ -95,6 +96,7 @@ export const selectedProjects: PwaProject[] = [
     decisions: [
       { choice: "Let the database decide who gets the spot", over: "Checking availability in the browser and hoping it is still true", why: "Booking and cancelling each run as one step on the server. The member gets one clear answer back: booked, or their place on the waitlist." },
       { choice: "Give the front desk its own screen", over: "Reusing the admin view with some fields hidden", why: "The tablet at the door loads today’s classes and names, and nothing else. Billing and health details are not sent to that screen." },
+      { choice: 'Replace PunchPass with a custom PWA while transferring existing Stripe billing', over: 'Keeping the studio’s workflows tied to the legacy scheduling platform', why: 'The studio is moving booking, credits, attendance, and billing into its own system. The Stripe transfer is in progress, so I describe it separately from the booking and front-desk tools already in use.' },
     ],
     edgeCases: [
       { situation: "The class fills while someone is booking.", response: "They are told their waitlist position in place of an error." },
@@ -163,6 +165,7 @@ export const selectedProjects: PwaProject[] = [
     decisions: [
       { choice: "Give each scan its own ID on the device", over: "Trusting the network to deliver each scan exactly once", why: "Each scan gets an ID before it is sent. If it is retried, or sent later from the queue, the database accepts it once." },
       { choice: "Build one screen per station", over: "One dashboard that does everything", why: "Gate, meals, drinks, merchandise, and equipment each get a screen with that station’s action and little else." },
+      { choice: 'Separate RegFox registration updates from device-local scan capture', over: 'Making each station scan depend on a live registration API call', why: 'RegFox APIs, endpoints, and webhooks keep registration data updated when connected. Station scans use a persistent device-local queue when signal drops. Registration synchronization and scan recovery address different parts of the event workflow.' },
     ],
     edgeCases: [
       { situation: "A station loses signal mid-scan.", response: "The scan is saved on the device, stays there through a page refresh, and is sent when the connection returns." },

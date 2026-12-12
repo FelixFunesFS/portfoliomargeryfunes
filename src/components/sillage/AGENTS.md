@@ -6,3 +6,5 @@
 - Homepage positioning uses shared translated strings in both placements; below 700px show disciplines in the hero and offerings in the introduction, so phone hierarchy does not duplicate the labels.
 - Use Bespoke below 700px and the steady four-screen fan at 701px and above; keep tablet fan geometry compact and scrolling native, with no preview switchers or retired variants.
 - Phone overlays come from phoneScreens (public pages captured at 390px) and render through PhoneOverlay on the Selected Work shot and the detail lead screen only, so each project shows one paired device, never a collage.
+
+- Keep ISEMS within enterprise study 1 with logistics-component outcomes explicitly scoped; derive its title and sharing description from that study, so broader platform scope does not turn component metrics into platform-wide claims.
