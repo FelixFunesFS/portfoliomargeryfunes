@@ -27,6 +27,14 @@ describe('resume employment and education rules', () => {
     expect(resumeDownload('en')).toBe('/downloads/margery-funes-resume-en.pdf');
     expect(resumeDownload('es')).toBe('/downloads/margery-funes-resume-es.pdf');
   });
+  test('résumé capabilities name the owner-confirmed integration toolkit', () => {
+    for (const language of ['en', 'es']) {
+      const integrations = resumeData(language).skills.find(group => /API & platform integrations|Integraciones de APIs y plataformas/.test(group.title));
+      expect(integrations?.methods).toEqual(['REST APIs', 'Webhooks', 'Stripe', 'Square', 'RegFox', 'Google OAuth']);
+    }
+    expect(resumeData('en').skills[2].methods).toContain('Human-reviewed automation');
+    expect(resumeData('es').skills[2].methods).toContain('Automatización con revisión humana');
+  });
   test('résumé positioning names B2B SaaS in both languages', () => {
     const en = resumeData('en');
     const es = resumeData('es');

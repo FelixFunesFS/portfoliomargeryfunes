@@ -9,6 +9,7 @@ Snapshot `c4c8d2d1-63da-4772-a95b-bf211f87a132`, commit `8a0a23f6`.
 3. Customer changes: `src/hooks/useChangeRequest.ts`; `supabase/functions/process-change-request`.
 4. Staff workspace: `src/hooks/useStaffEvents.ts`, `useStaffAssignments.ts`, `useEventChecklist.ts`.
 5. Communications: `supabase/functions/send-quote-confirmation`, `send-status-notification`, `unified-reminder-system`.
+6. Owner-confirmed production integrations (December 12, 2026): Stripe APIs and webhooks support payment workflows, and Google OAuth scopes support connected Google account access. The estimate baseline retains owner review before sending.
 
 ## Drake Movement Studio
 Snapshot `657753c6-fd88-4314-976e-6e827d7c1d60`, commit `d3af93d2`.
@@ -17,6 +18,7 @@ Snapshot `657753c6-fd88-4314-976e-6e827d7c1d60`, commit `d3af93d2`.
 3. Workouts: `src/hooks/useWorkouts.ts`, `src/pages/coach/TemplateBuilder.tsx`, `src/pages/member/WorkoutSession.tsx`.
 4. Challenges: `src/hooks/useChallenges.ts`, `src/pages/member/Challenges.tsx`.
 5. Billing/messages: `src/lib/billingRules.ts`, `supabase/functions/billing-actions`, `process-messaging-outbox`.
+6. Owner-confirmed migration (December 12, 2026): the studio is moving from PunchPass to its custom PWA, and its existing Stripe billing is being transferred into that PWA. The Stripe transfer is in progress; no completed customer, credit, or billing-record migration is claimed.
 
 ## Rooted in the South Wellness
 Snapshot `dd2cccd0-3a37-4303-ac93-815e8f66690f`, commit `757ff7d2`.
@@ -33,7 +35,7 @@ Snapshot `73d74ce0-d039-4710-8bcb-aab58ca4c550`, commit `e3bec600`.
 3. Language: `src/hooks/useLanguage.tsx` reads profile language and bilingual PDF preferences.
 4. Customer portal: `src/pages/CustomerPortalPage.tsx`, `src/hooks/useDocumentShare.ts`, `supabase/functions/create-checkout-session`.
 5. Follow-up: `src/hooks/useStatusLog.ts`, `supabase/functions/send-follow-up-reminders`, `process-email-queue`.
-The estimate screens (desktop and phone) are rendered locally with sample records. No private customer documents are exposed.
+The estimate screens (desktop and phone) are rendered locally with sample records. No private customer documents are exposed. The owner confirmed on December 12, 2026 that Stripe is in development, not a live ContractorPro integration; public project copy must not present Stripe as production capability here.
 
 ## Melanated Campout
 Snapshot `ef267ba2-ed9c-4f26-ba78-213f1bfa0a9b`, commit `8db559c1`.
@@ -41,7 +43,7 @@ Snapshot `ef267ba2-ed9c-4f26-ba78-213f1bfa0a9b`, commit `8db559c1`.
 2. Stations: `src/pages/MainGateStation.tsx`, `MealStation.tsx`, `DrinksStation.tsx`, equipment station pages.
 3. Recovery: `src/lib/offlineScanQueue.ts`, `src/hooks/useOfflineScanQueue.ts`.
 4. Custody: `src/pages/EquipmentHub.tsx`, `src/services/equipmentStatusService.ts`.
-5. Sync/reports: `supabase/functions/regfox-reconcile`, `regfox-sync`; `src/pages/Reports.tsx`.
+5. Sync/reports: `supabase/functions/regfox-reconcile`, `regfox-sync`; `src/pages/Reports.tsx`. The owner confirmed on December 12, 2026 that RegFox APIs, endpoints, and webhooks provide live registration-data updates.
 Offline queue support does not imply that all operations work offline or that NFC hardware was tested.
 
 ## Decisions and edge cases

@@ -78,10 +78,10 @@ export const selectedProjects: PwaProject[] = [
     summary: 'Connect catering requests to history-based estimates, personal payment links, event-based plans, and government Net 30 terms.',
     highlights: [
       { title: 'History-based estimates', userValue: 'The owner reviews a starting estimate from customer input instead of pricing every request from scratch.', engineering: 'Six months of line-item pricing inform estimate baselines, with extreme prices and likely entry errors filtered before review.' },
-      { title: 'Personal payment plans', userValue: 'Customers see their own payment plan, with milestones suited to the event timing or government Net 30 terms.', engineering: 'Token-based payment links connect customers to generated schedules; payment snapshots preserve paid milestones when totals change and keep approval distinct from payment.' },
+      { title: 'Personal payment plans', userValue: 'Customers see their own payment plan, with milestones suited to the event timing or government Net 30 terms.', engineering: 'Token-based payment links and Stripe API/webhook handlers connect customers to generated schedules; payment snapshots preserve paid milestones when totals change and keep approval distinct from payment.' },
       { title: 'Customer change requests', userValue: 'Event changes have an explicit request and review path instead of getting lost in messages.', engineering: 'Customer requests and administrator decisions connect to the invoice workflow and notifications.' },
       { title: 'Staff event workspace', userValue: 'Assigned staff can find the event details, equipment, and approved line items relevant to their work.', engineering: 'Staff-specific event queries connect assignments, checklists, and event information.' },
-      { title: 'Lifecycle communications', userValue: 'Customers receive quote confirmations, status updates, and payment reminders at the relevant stage.', engineering: 'Dedicated notification functions and a unified reminder workflow coordinate transactional messages.' },
+      { title: 'Google account access', userValue: 'Users can authorize the Google access needed for connected account features through Google’s sign-in flow.', engineering: 'Google OAuth scopes connect authorized Google account features without asking the application to handle the user’s Google password.' },
     ],
   },
   {
@@ -115,7 +115,7 @@ export const selectedProjects: PwaProject[] = [
       { title: 'Privacy-conscious front-desk check-in', userValue: 'A tablet roster makes attendance easy without displaying health or billing information.', engineering: 'A dedicated kiosk roster and attendance routine separate front-desk tasks from member records.' },
       { title: 'Coached workout delivery', userValue: 'Members can follow workouts while coaches create, revise, and publish structured programs.', engineering: 'Workout templates, version tracking, visibility settings, and member session views connect authoring to delivery.' },
       { title: 'Challenge progress', userValue: 'Members can join challenges, record activity, and see their own progress toward a target.', engineering: 'Challenge overview and logging routines track entries, totals, and milestone completion.' },
-      { title: 'Membership and message coordination', userValue: 'Billing, class credits, and booking messages are kept connected instead of requiring separate follow-up.', engineering: 'Renewal-credit rules, billing actions, and a messaging outbox coordinate membership and class events.' },
+      { title: 'PunchPass-to-PWA migration', userValue: 'The studio is moving scheduling, credits, attendance, and billing into a system it owns.', engineering: 'The custom PWA is replacing PunchPass; the transfer of the studio’s existing Stripe billing is in progress.' },
     ],
   },
   {
@@ -184,7 +184,7 @@ export const selectedProjects: PwaProject[] = [
       { title: 'Task-specific station scanning', userValue: 'Staff see the actions relevant to their station rather than one overloaded event dashboard.', engineering: 'Dedicated gate, meal, drinks, merchandise, and equipment views reuse credential and scan handling.' },
       { title: 'Offline scan recovery', userValue: 'Captured station scans can survive a page refresh on the same device and be retried after reconnection.', engineering: 'A device-local persistent scan queue and queue-management hook support offline capture and synchronization.' },
       { title: 'Equipment custody tracking', userValue: 'Staff can check equipment availability and track lending and returns across event stations.', engineering: 'Equipment status services and a shared equipment hub connect custody records to operational views.' },
-      { title: 'Registration sync and event reporting', userValue: 'Organizers can reconcile attendee records, inspect operational reports, and export data for review.', engineering: 'RegFox synchronization and reconciliation functions feed reporting views and CSV exports.' },
+      { title: 'Live RegFox registration sync', userValue: 'Organizers can work from current registration data, reconcile attendee records, and export operational reports.', engineering: 'RegFox APIs, endpoints, and webhooks deliver registration updates to synchronization and reconciliation functions, reporting views, and CSV exports.' },
     ],
   },
 ];

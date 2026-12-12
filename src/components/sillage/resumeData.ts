@@ -61,6 +61,10 @@ export function resumeData(language: PortfolioLanguage) {
     skills: [
       ...data.services.map(item => ({ title: item.title, methods: item.methods })),
       {
+        title: es ? 'Integraciones de APIs y plataformas' : 'API & platform integrations',
+        methods: ['REST APIs', 'Webhooks', 'Stripe', 'Square', 'RegFox', 'Google OAuth'],
+      },
+      {
         title: es ? 'Herramientas empresariales y análisis de datos' : 'Enterprise tools & data analysis',
         methods: ['Power BI', 'SharePoint', 'Excel Power Pivot', 'SQL', 'Tableau'],
       },

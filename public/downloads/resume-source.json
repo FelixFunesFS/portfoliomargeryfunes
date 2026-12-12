@@ -135,12 +135,24 @@
    {
     "methods": [
      "React & TypeScript",
-     "APIs & databases",
+     "REST APIs & webhooks",
+     "SQL & databases",
+     "Platform integrations",
      "Python & scripting",
-     "Workflow automation",
-     "AI integration"
+     "Human-reviewed automation"
     ],
     "title": "Full-Stack & Applied AI Engineering"
+   },
+   {
+    "methods": [
+     "REST APIs",
+     "Webhooks",
+     "Stripe",
+     "Square",
+     "RegFox",
+     "Google OAuth"
+    ],
+    "title": "API & platform integrations"
    },
    {
     "methods": [
@@ -301,12 +313,24 @@
    {
     "methods": [
      "React & TypeScript",
-     "APIs y bases de datos",
+     "APIs REST y webhooks",
+     "SQL y bases de datos",
+     "Integraciones de plataformas",
      "Python y scripts",
-     "Automatización de procesos",
-     "Integración de IA"
+     "Automatización con revisión humana"
     ],
     "title": "Ingeniería full stack e IA aplicada"
+   },
+   {
+    "methods": [
+     "REST APIs",
+     "Webhooks",
+     "Stripe",
+     "Square",
+     "RegFox",
+     "Google OAuth"
+    ],
+    "title": "Integraciones de APIs y plataformas"
    },
    {
     "methods": [

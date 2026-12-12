@@ -71,6 +71,24 @@ describe('owner-confirmed business names and locations', () => {
   });
 });
 
+describe('owner-confirmed integrations stay attached to the right project', () => {
+  const engineering = (id) => selectedProjects.find((project) => project.id === id).highlights.map((item) => item.engineering).join(' ');
+  test("Soul Train's names live Stripe and Google OAuth connections", () => {
+    expect(engineering('soul-trains')).toContain('Stripe API/webhook');
+    expect(engineering('soul-trains')).toContain('Google OAuth scopes');
+  });
+  test('Drake describes the PunchPass migration and in-progress Stripe transfer', () => {
+    expect(engineering('drake')).toContain('PunchPass');
+    expect(engineering('drake')).toContain('Stripe billing is in progress');
+  });
+  test('Melanated Campout names the RegFox API, endpoint, and webhook update path', () => {
+    expect(engineering('campout')).toContain('RegFox APIs, endpoints, and webhooks');
+  });
+  test('ContractorPro does not claim a live Stripe integration', () => {
+    expect(JSON.stringify(selectedProjects.find((project) => project.id === 'ernest'))).not.toMatch(/Stripe/i);
+  });
+});
+
 describe('live app links open the real sign-in pages', () => {
   const expected = { 'soul-trains': 'https://www.soultrainseatery.com/admin/auth', drake: 'https://www.drake.fitness/auth', ernest: 'https://contractorchs.com/login', campout: 'https://go.melanatedcampout.com/staff' };
   for (const [id, url] of Object.entries(expected)) test(`${id} links to its sign-in page`, () => {
