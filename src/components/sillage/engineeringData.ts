@@ -13,7 +13,7 @@ export const engineeringCopy = (language: PortfolioLanguage) => language === 'es
   expertise: 'Del código al trabajo diario.', expertiseIntro: 'Conecto la interfaz con las reglas del negocio y los servicios que necesita. Puedo llevar una implementación o contribuir dentro de un equipo.',
   ai: 'AI aplicada y automatización.', aiIntro: 'Uso scripts cuando una regla clara resuelve la tarea. Cuando la AI ayuda, mantengo el resultado revisable y compruebo lo que produce.',
   aiNote: 'Estos proyectos muestran automatización basada en reglas. La integración de AI es una capacidad que ofrezco, no un resultado que atribuyo a estas aplicaciones.',
-  foundation: 'Donde aprendí a automatizar.', foundationIntro: 'En la Fuerza Aérea y Boeing, aprendí las reglas detrás de los registros y las tareas repetitivas antes de automatizarlas.',
+  foundation: 'Donde aprendí a automatizar.', foundationIntro: 'Empecé investigando flujos para que TI los desarrollara, aprendí a implementarlos por mi cuenta y después lideré la automatización y orienté a ingenieros en Boeing.',
   contact: 'Hablemos del próximo sistema.', github: 'GitHub', more: 'Ver experiencia',
 } : {
   title: 'Software & applied AI engineering',
@@ -23,6 +23,6 @@ export const engineeringCopy = (language: PortfolioLanguage) => language === 'es
   expertise: 'From code to daily work.', expertiseIntro: 'I connect the interface to the business rules and services behind it. I can own an implementation or contribute within a team.',
   ai: 'Applied AI & automation.', aiIntro: 'I use scripting when a clear rule solves the task. Where AI helps, I keep outputs reviewable and check the result.',
   aiNote: 'The projects here demonstrate rule-based automation. AI integration is a capability I offer, not a result I attribute to these apps.',
-  foundation: 'Where I learned to automate.', foundationIntro: 'In the Air Force and at Boeing, I learned the rules behind records and repeated tasks before automating them.',
+  foundation: 'Where I learned to automate.', foundationIntro: 'I began by researching workflows for IT to build, learned to implement them myself, and later led automation and mentored engineers at Boeing.',
   contact: 'Let’s talk about the next system.', github: 'GitHub', more: 'Explore experience',
 };

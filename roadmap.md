@@ -286,3 +286,8 @@
 - [x] Recoverably clean obsolete Misty drafts and Erin edit proposals without changing Square billing.
 - [x] Collapse draft details until selected; support delete/restore, discard, undo/redo, and prevent repeated edit openings from creating duplicate proposals.
 - [x] Verify signed-in desktop/phone cleanup and edit flows, deploy, and run portal regression tests.
+
+# Career leadership and recruiting materials
+- [x] Update bilingual career, About, résumé and applicable enterprise role copy without adding formal titles or conflating ISEMS with a case study.
+- [x] Regenerate public résumé downloads and versioned private LinkedIn and American Airlines application materials.
+- [x] Verify pages, PDFs and relevant regression tests; keep private materials off public pages and save without publishing.

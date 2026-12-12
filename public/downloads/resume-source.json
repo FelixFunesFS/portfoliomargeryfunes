@@ -37,8 +37,8 @@
      "url": "https://margeryfunes.com/work/campout"
     }
    ],
-   "role": "UX research + design + engineering",
-   "scope": "I research, design, and build field operations software, B2B SaaS platforms, and internal operational tools for small businesses and event teams."
+   "role": "Systems consultant · research, design & engineering",
+   "scope": "I lead research, system architecture, design, and implementation of field operations software, B2B SaaS platforms, and internal tools for small businesses and event teams."
   },
   "credentials": [
    {
@@ -93,14 +93,14 @@
      "$2M saved over 5 years by preventing lease overpayment",
      "GUI entry reduced from ~2.5 hours to under 30 seconds"
     ],
-    "perspective": "Rule-based workflow automation, movement, documentation, and trend analysis for F117 engines valued at $7.6M each. I automated recurring manual steps to improve accuracy and reduce delays, including engine-cycle processing that helped avoid overpayment on leased engines.",
+    "perspective": "F117 engine maintenance records and systems analysis for engines valued at $7.6M each. I led nearly all automation efforts in my section, researching needs and designing business logic and workflows with IT before building systems directly. I led the design and engineering of ISEMS with two engineers, mentoring them in systems automation, business logic, and user-friendly tools. Engine-cycle processing helped avoid overpayment on leased engines.",
     "role": "Senior Systems Analyst, C-17 engines",
     "years": "2009–2021"
    },
    {
     "organization": "U.S. Air Force",
     "outcomes": [],
-    "perspective": "Production control and documentation for a worldwide C-17 fleet valued at $10.8B. I coordinated maintenance schedules and managed configuration and records for 9,964 special inspections. I also helped plan what was then the largest C-17 fleet departure in history and supported joint humanitarian operations with U.S. embassies, the Pentagon, and the State Department.",
+    "perspective": "Production control and documentation for a worldwide C-17 fleet valued at $10.8B, including records for 9,964 special inspections. I researched operational needs and designed workflows for IT to build, then learned implementation from them through macros, code editing, and scripting. I also helped plan what was then the largest C-17 fleet departure in history and supported joint humanitarian operations with U.S. embassies, the Pentagon, and the State Department.",
     "role": "C-17 maintenance planner and documentation specialist",
     "years": "2001–2009"
    }
@@ -161,7 +161,7 @@
     "title": "Product & platform contexts"
    }
   ],
-  "summary": "I research, design, and build field operations software, B2B SaaS platforms, and internal operational tools through MKQ Consulting LLC. My background in C-17 maintenance planning and Boeing engine-record automation informs how I work with complex workflows, data, and small teams.",
+  "summary": "I research, design, and build field operations software, B2B SaaS platforms, and internal operational tools through MKQ Consulting LLC. My background in C-17 maintenance planning, Boeing automation leadership, and mentoring engineers informs how I work with complex workflows, data, and teams.",
   "title": "UX research + design + engineering",
   "website": "https://margeryfunes.com"
  },
@@ -203,8 +203,8 @@
      "url": "https://margeryfunes.com/servicios/work/campout"
     }
    ],
-   "role": "Investigación UX + diseño + ingeniería",
-   "scope": "Investigo, diseño y desarrollo software de operaciones de campo, plataformas B2B SaaS y herramientas operativas internas para pequeños negocios y equipos de eventos."
+   "role": "Consultora de sistemas · investigación, diseño e ingeniería",
+   "scope": "Lidero la investigación, la arquitectura de sistemas, el diseño y la implementación de software de operaciones de campo, plataformas B2B SaaS y herramientas internas para pequeños negocios y equipos de eventos."
   },
   "credentials": [
    {
@@ -259,14 +259,14 @@
      "$2 millones ahorrados en 5 años al evitar sobrepagos de motores arrendados",
      "Entrada en GUI reducida de ~2,5 horas a menos de 30 segundos"
     ],
-    "perspective": "Automatización basada en reglas, movimiento, documentación y análisis de tendencias de motores F117 valorados en 7,6 millones de dólares cada uno. Automaticé pasos manuales recurrentes para mejorar la precisión y reducir retrasos, incluido el procesamiento de ciclos de motor que ayudó a evitar sobrepagos por motores arrendados.",
+    "perspective": "Registros de mantenimiento y análisis de sistemas de motores F117 valorados en 7,6 millones de dólares cada uno. Lideré casi todos los esfuerzos de automatización de mi sección, investigando necesidades y diseñando la lógica de negocio y los flujos con TI antes de desarrollar sistemas directamente. Lideré el diseño y desarrollo de ISEMS con dos ingenieros, a quienes orienté en automatización de sistemas, lógica de negocio y herramientas fáciles de usar. El procesamiento de ciclos de motor ayudó a evitar sobrepagos por motores arrendados.",
     "role": "Analista sénior de sistemas, motores del C-17",
     "years": "2009–2021"
    },
    {
     "organization": "Fuerza Aérea de EE. UU.",
     "outcomes": [],
-    "perspective": "Control de producción y documentación de una flota mundial de C-17 valorada en 10.800 millones de dólares. Coordiné los horarios de mantenimiento y gestioné la configuración y los registros de 9.964 inspecciones especiales. También ayudé a planificar la que entonces era la mayor salida de una flota de C-17 de la historia y apoyé operaciones humanitarias conjuntas con embajadas de EE. UU., el Pentágono y el Departamento de Estado.",
+    "perspective": "Control de producción y documentación de una flota mundial de C-17 valorada en 10.800 millones de dólares, incluidos los registros de 9.964 inspecciones especiales. Investigué las necesidades operativas y diseñé flujos para que TI los desarrollara; después aprendí con ellos a implementar macros, editar código y escribir scripts. También ayudé a planificar la que entonces era la mayor salida de una flota de C-17 de la historia y apoyé operaciones humanitarias conjuntas con embajadas de EE. UU., el Pentágono y el Departamento de Estado.",
     "role": "Planificación de mantenimiento y documentación del C-17",
     "years": "2001–2009"
    }
@@ -327,7 +327,7 @@
     "title": "Contextos de producto y plataforma"
    }
   ],
-  "summary": "Investigo, diseño y desarrollo software de operaciones de campo, plataformas B2B SaaS y herramientas operativas internas a través de MKQ Consulting LLC. Mi experiencia en planificación de mantenimiento del C-17 y automatización de registros de motores en Boeing orienta mi trabajo con flujos complejos, datos y equipos pequeños.",
+  "summary": "Investigo, diseño y desarrollo software de operaciones de campo, plataformas B2B SaaS y herramientas operativas internas a través de MKQ Consulting LLC. Mi experiencia en planificación de mantenimiento del C-17, liderazgo de automatización en Boeing y orientación de ingenieros guía mi trabajo con flujos complejos, datos y equipos.",
   "title": "Investigación UX + diseño + ingeniería",
   "website": "https://margeryfunes.com"
  }

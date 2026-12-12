@@ -6,9 +6,10 @@ export const caseStudy1: CaseStudy = {
   title: "UX Optimization for Boeing F117 Engine Logistics Tracking System",
   projectGoal: "Modernize tracking for F117 engines valued at $7.6 million each, improving visibility, reducing manual labor, and increasing data accuracy.",
   myRole: {
-    title: "Lead UX Researcher & Systems Analyst",
+    title: "Research, systems design & implementation lead",
     responsibilities: [
       "Conducted user research and stakeholder interviews",
+      "Led workflow research, business logic, and system design",
       "Built SharePoint CMS Lists, programmed SQL logic",
       "Developed Tableau dashboards"
     ]

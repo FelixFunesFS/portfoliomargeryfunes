@@ -141,7 +141,7 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
 
         <section id="sil-about" className="sil-about sil-section" aria-labelledby="sil-about-title">
           <div><p className="sil-label">{t('About / Margery Funes')}</p><h2 id="sil-about-title">{t('Planner first.')}<br />{t('Builder now.')}</h2>
-            <p className="sil-about-story">{t('Before software, I was a C-17 maintenance planner and documentation specialist in the Air Force, then worked on C-17 engine maintenance records with Boeing. The job was keeping maintenance from going overdue and keeping schedules and data accurate while aircraft broke and plans changed. When I saw the same steps repeat, I learned the rules behind them and automated them. I still work that way.')}</p>
+            <p className="sil-about-story">{t('In the Air Force, I did the work and researched how to improve it, mapping business logic and workflows for IT to build. When their priorities shifted, they taught me to implement the tools myself, starting with macros, then code and scripting. At Boeing, that grew into building systems directly and mentoring engineers. I still start with the people doing the work and carry that understanding through design and implementation.')}</p>
           </div>
           <div className="sil-about-copy">
             <h3 className="sil-kicker sil-facts-title">{t('Off the clock')}</h3>
