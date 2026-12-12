@@ -11,8 +11,8 @@ describe('enterprise workflow visuals', () => {
     expect(new Set(enterpriseFlows.map((flow) => flow.title)).size).toBe(3);
     for (const flow of enterpriseFlows) expect(flow.steps).toHaveLength(4);
   });
-  test('ISEMS connects engine requirements to detailed workflows and leadership reporting', () => {
-    expect(flowFor(1).steps.map((step) => step.label)).toEqual(['Engine requirements', 'SharePoint + SQL', 'Engine-manager workflows', 'Leadership dashboards']);
+  test('ISEMS follows work across logistics, records, scheduling, and next-section acceptance', () => {
+    expect(flowFor(1).steps.map((step) => step.label)).toEqual(['Logistics arrival', 'Engine-record review', 'Maintenance scheduling', 'Next-section acceptance']);
   });
   test('OQAR automation retains validation before populating tracking systems', () => {
     expect(flowFor(2).steps.map((step) => step.label)).toEqual(['OQAR files', 'Parse + calculate', 'Validate', 'Populate']);

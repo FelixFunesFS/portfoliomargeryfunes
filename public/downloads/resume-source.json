@@ -93,7 +93,7 @@
      "$2M saved over 5 years by preventing lease overpayment",
      "GUI entry reduced from ~2.5 hours to under 30 seconds"
     ],
-    "perspective": "F117 engine maintenance records and systems analysis for engines valued at $7.6M each. I led nearly all automation efforts in my section, researching needs and designing business logic and workflows with IT before building systems directly. I led the design and engineering of ISEMS with two engineers, mentoring them in systems automation, business logic, and user-friendly tools. Engine-cycle processing helped avoid overpayment on leased engines.",
+    "perspective": "F117 engine maintenance records and systems analysis for engines valued at $7.6M each. I led nearly all automation efforts in my section. For ISEMS, I mapped business logic and user journeys across logistics, records review, and maintenance scheduling, with task tracking and handoffs to the next responsible section. I built the software foundation and mentored two engineers as they refined it. Detailed engine-manager workflows fed leadership dashboards and exportable reports. Engine-cycle processing helped avoid overpayment on leased engines.",
     "role": "Senior Systems Analyst, C-17 engines",
     "years": "2009–2021"
    },
@@ -271,7 +271,7 @@
      "$2 millones ahorrados en 5 años al evitar sobrepagos de motores arrendados",
      "Entrada en GUI reducida de ~2,5 horas a menos de 30 segundos"
     ],
-    "perspective": "Registros de mantenimiento y análisis de sistemas de motores F117 valorados en 7,6 millones de dólares cada uno. Lideré casi todos los esfuerzos de automatización de mi sección, investigando necesidades y diseñando la lógica de negocio y los flujos con TI antes de desarrollar sistemas directamente. Lideré el diseño y desarrollo de ISEMS con dos ingenieros, a quienes orienté en automatización de sistemas, lógica de negocio y herramientas fáciles de usar. El procesamiento de ciclos de motor ayudó a evitar sobrepagos por motores arrendados.",
+    "perspective": "Registros de mantenimiento y análisis de sistemas de motores F117 valorados en 7,6 millones de dólares cada uno. Lideré casi todos los esfuerzos de automatización de mi sección. Para ISEMS, mapeé la lógica de negocio y los recorridos de usuario entre logística, revisión de registros y programación de mantenimiento, con seguimiento de tareas y traspasos a la siguiente sección responsable. Desarrollé la base del software y orienté a dos ingenieros mientras la mejoraban. Los flujos detallados de los gestores de motores alimentaban paneles para la dirección e informes exportables. El procesamiento de ciclos de motor ayudó a evitar sobrepagos por motores arrendados.",
     "role": "Analista sénior de sistemas, motores del C-17",
     "years": "2009–2021"
    },

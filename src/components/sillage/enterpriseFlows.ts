@@ -13,12 +13,12 @@ export const enterpriseFlows: EnterpriseFlow[] = [
     studyId: 1,
     tab: 'Engine tracking',
     title: 'ISEMS workflows & reporting',
-    summary: 'Maintenance and logistics records support detailed engine-manager workflows and leadership reporting.',
+    summary: 'Task ownership and work in progress stay visible across section handoffs, with detailed engine-manager reports and leadership dashboards.',
     steps: [
-      { label: 'Engine requirements', detail: 'Maintenance, changes & EGT margins' },
-      { label: 'SharePoint + SQL', detail: 'Structured data & logic' },
-      { label: 'Engine-manager workflows', detail: 'Detailed tracking & reporting' },
-      { label: 'Leadership dashboards', detail: 'Fleet-level view & report exports' },
+      { label: 'Logistics arrival', detail: 'Arrival tracked; records handed over' },
+      { label: 'Engine-record review', detail: 'Technical analysts pick up responsibility' },
+      { label: 'Maintenance scheduling', detail: 'Requirements, changes & EGT margins' },
+      { label: 'Next-section acceptance', detail: 'Work handed over; progress tracked' },
     ],
   },
   {

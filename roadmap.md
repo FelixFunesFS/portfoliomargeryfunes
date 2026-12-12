@@ -296,3 +296,8 @@
 - [x] Expand the existing ISEMS case study and inline system view in both languages, preserving logistics-specific results.
 - [x] Add integration decisions to Soul Train’s, Drake, and Campout without adding new sections or unconfirmed outcomes.
 - [x] Refresh affected share images and verify bilingual pages and regression tests.
+
+# ISEMS workflow ownership and delivery
+- [x] Update bilingual ISEMS narrative, section handoffs, workflow diagram, and shared career/résumé copy without expanding curated sections.
+- [x] Refresh public résumé PDFs and share images; update applicable private application materials as new versions.
+- [x] Verify bilingual desktop/phone flows, all regenerated PDF pages, and portfolio regression tests; save without publishing.
