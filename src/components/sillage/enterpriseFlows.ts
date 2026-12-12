@@ -5,6 +5,10 @@ export type EnterpriseFlow = {
   title: string;
   summary: string;
   steps: { label: string; detail: string }[];
+  /** Optional upstream data intake, shown before the work steps. */
+  intake?: string[];
+  /** Optional audiences the system served. */
+  audiences?: { label: string; detail: string }[];
 };
 
 /** Simplified, separate workflow views derived only from the owner's authored case studies. */
@@ -19,6 +23,11 @@ export const enterpriseFlows: EnterpriseFlow[] = [
       { label: 'Engine-record review', detail: 'Technical analysts pick up responsibility' },
       { label: 'Maintenance scheduling', detail: 'Requirements, changes & EGT margins' },
       { label: 'Next-section acceptance', detail: 'Work handed over; progress tracked' },
+    ],
+    intake: ['G081 + CEMS daily CSV exports', 'JavaScript upload to SharePoint', 'SQL + Power Pivot models'],
+    audiences: [
+      { label: 'Engine managers', detail: 'Task queues, engine records, maintenance requirements, EGT margins, and handoff acceptance' },
+      { label: 'Senior leadership', detail: 'Fleet-wide dashboards and exportable reports across bases' },
     ],
   },
   {

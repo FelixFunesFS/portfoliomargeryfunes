@@ -76,6 +76,7 @@ export default function SillagePreview({ language = 'en' }: { language?: Portfol
         <section id="sil-work" className="sil-work" aria-labelledby="sil-work-title">
           <div className="sil-section sil-section-head"><h2 id="sil-work-title">{t('Selected')}{' '}<br />{t('work.')}</h2><p>{t('Four live apps for real businesses. Each one opens with the problem that mattered most and what I decided to do about it.')}</p></div>
           <div className="sil-standard-work"><SelectedWork projects={selectedProjects} language={language} /></div>
+          <a href="#sil-corporate" className="sil-label sil-inline sil-work-bridge">{t('Enterprise scale: Air Force + Boeing case studies ')}<ArrowDown aria-hidden="true" size={16} /></a>
           <div id="sil-corporate" className="sil-divider">
             <img className="sil-divider-photo" src={c17Photo.url} width={1920} height={1280} loading="lazy" decoding="async" alt={language === 'es' ? 'Dos aviones C-17 de Charleston en un hangar al atardecer.' : 'Two Charleston C-17 aircraft in a hangar at sunset.'} />
             <div className="sil-divider-copy">

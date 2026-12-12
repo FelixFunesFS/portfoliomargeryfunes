@@ -11,9 +11,12 @@ export default function EnterpriseFlow({ language, studyId }: { language: Portfo
   return (
     <figure className="sil-flow-inline">
       <figcaption className="sil-label">{t('System view')} / {copy.title}</figcaption>
+      {copy.intake && <><p className="sil-label sil-flow-sub">{t('Data intake')}</p><ol className="sil-flow-intake" aria-label={t('Data intake')}>{copy.intake.map((item) => <li key={item}><strong>{item}</strong></li>)}</ol></>}
+      {copy.intake && <p className="sil-label sil-flow-sub">{copy.title}</p>}
       <ol aria-label={copy.title}>
         {copy.steps.map((step) => <li key={step.label} title={step.detail}><strong>{step.label}</strong><span>{step.detail}</span></li>)}
       </ol>
+      {copy.audiences && <><p className="sil-label sil-flow-sub">{t('Who it served')}</p><dl className="sil-flow-audiences">{copy.audiences.map((a) => <div key={a.label}><dt>{a.label}</dt><dd>{a.detail}</dd></div>)}</dl></>}
     </figure>
   );
 }

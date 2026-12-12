@@ -31,4 +31,8 @@ describe('enterprise workflow visuals', () => {
     expect(t('~2.5 hours → under 30 seconds')).toBe('~2,5 horas → menos de 30 segundos');
     expect(t('SharePoint + SQL')).toBe('SharePoint + SQL');
   });
+  test('ISEMS intake starts from daily G081 and CEMS exports loaded by JavaScript', () => {
+    expect(flowFor(1).intake).toEqual(['G081 + CEMS daily CSV exports', 'JavaScript upload to SharePoint', 'SQL + Power Pivot models']);
+    expect(flowFor(1).audiences.map((a) => a.label)).toEqual(['Engine managers', 'Senior leadership']);
+  });
 });
