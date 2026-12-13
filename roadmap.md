@@ -304,5 +304,7 @@
 
 # Private career desk
 - [x] Phase 1: private /careers tracker, fit review, tailored résumé/pitch with PDF download.
+- [x] Replace the board with a responsive pipeline/detail workspace, visible toast feedback, safe confirmations, match scorecard, and draft preview/edit views.
+- [x] Replace the print window with formatted, paginated PDF downloads; test parsing and pagination and verify desktop/phone flows.
 - [ ] Phase 2: USAJOBS and career-board search (needs a USAJOBS API key).
 - [ ] Phase 3: contact lookup and Gmail sending (needs Gmail connection and a Hunter key).
