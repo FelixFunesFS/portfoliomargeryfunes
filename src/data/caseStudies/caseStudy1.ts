@@ -10,11 +10,11 @@ export const caseStudy1: CaseStudy = {
     responsibilities: [
       "Researched operational needs with engine managers and senior leadership",
       "Mapped cross-section user journeys, task ownership, and handoffs into ISEMS business logic",
-      "Automated daily G081 and CEMS CSV exports into SharePoint with JavaScript uploads, SQL queries, and Power Pivot models, then built SharePoint CMS lists and Tableau dashboards with exportable reports",
+      "Automated daily G081 and CEMS CSV exports into SharePoint with JavaScript uploads, SQL queries, and Power Pivot models, then built SharePoint CMS lists, leadership dashboards, and exportable reports",
       "Built the software foundation and led two engineers through refinement, teaching systems automation, business logic, and user-friendly design"
     ]
   },
-  tools: ["SharePoint CMS", "SQL", "Power Pivot", "JavaScript", "Tableau", "Excel"],
+  tools: ["SharePoint CMS", "SQL", "Power Pivot", "JavaScript", "Excel"],
   problem: "Work moved across logistics, records review, maintenance scheduling, and the next responsible section. Each group needed to know what had arrived, what was in progress, and who picked up responsibility next. Engine managers needed detailed records and tasks; senior leadership needed a shared view across that work. Manual tracking across global bases made those handoffs and reporting harder to follow.",
   solution: "I mapped the business logic and user journeys across sections and led the build of ISEMS (Integrated Spare Engine Management System). Task tracking connected logistics arrival, engine-record review, maintenance scheduling, and acceptance by the next responsible section, making work in progress and handoffs visible. The platform also connected maintenance requirements, engine changes, and EGT (exhaust gas temperature) margins for planned and unplanned removals. Engine managers used detailed workflows and reports; senior leadership used dashboards and exportable summaries. I built the software foundation, then directed and mentored two engineers who refined and improved it. G081 and CEMS, the government reporting platforms the work depended on, were hard to use, so their daily CSV exports uploaded into SharePoint automatically through JavaScript, and SQL queries and Power Pivot models turned them into one shared record. The logistics component's reporting and manual-step results remain scoped to that component.",
   keyOutcomes: [
@@ -85,7 +85,7 @@ export const caseStudy1: CaseStudy = {
     {
       type: 'flow-diagram',
       title: 'Automated Reporting Logic - SQL Integration Flow',
-      description: 'Technical flow diagram showing data connections between SharePoint CMS, SQL database, and Tableau dashboards',
+      description: 'Technical flow diagram showing data connections between SharePoint CMS, SQL queries, and Power Pivot models',
       image: '/assets/circuit-board.jpg',
       date: 'Week 4'
     },
@@ -126,7 +126,7 @@ export const caseStudy1: CaseStudy = {
         'Wireframe creation and iterative refinement',
         'SharePoint CMS configuration',
         'SQL logic programming',
-        'Tableau dashboard development'
+        'Power Pivot dashboard development'
       ],
       deliverables: ['Wireframes', 'Working prototype', 'SQL scripts', 'Dashboards'],
       duration: '3 weeks'
