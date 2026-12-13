@@ -10,6 +10,7 @@ import SillageExperience from './pages/SillageExperience';
 import SillageResume from './pages/SillageResume';
 import MkqConsulting from './pages/MkqConsulting';
 import MkqPortal from './pages/MkqPortal';
+import CareerDesk from './pages/CareerDesk';
 import NotFound from './pages/NotFound';
 import { archivedRoutes, portfolioWork, routePatterns } from './components/sillage/portfolioRoutes';
 import RouteMeta from './components/sillage/RouteMeta';
@@ -37,6 +38,7 @@ const App = () => (
           <Route path={en.consulting} element={<MkqConsulting />} />
           <Route path={es.consulting} element={<MkqConsulting language="es" />} />
           <Route path="/consulting/portal" element={<MkqPortal />} />
+          <Route path="/careers" element={<CareerDesk />} />
           <Route path="/consulting/auth" element={<MkqPortal />} />
           <Route path={en.engineering} element={<SillageEngineering />} />
           <Route path={es.engineering} element={<SillageEngineering language="es" />} />

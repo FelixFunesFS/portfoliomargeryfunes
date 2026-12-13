@@ -1,0 +1,55 @@
+import { createClient } from 'npm:@supabase/supabase-js@2';
+import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
+import { z } from 'npm:zod@3';
+import { streamResponse, GatewayError } from 'npm:@lovable.dev/ai-gateway@0.1.22';
+import type {} from '../_shared/ai-gateway/models.d.ts';
+import { FACT_RULES, unverifiedNumbers } from '../_shared/career-rules.ts';
+const Input = z.object({ action: z.enum(['fit','resume','pitch']), job_id: z.string().uuid(), request_id: z.string().uuid(), record: z.string().min(50).max(60000) });
+const reply = (d: unknown, status = 200) => new Response(JSON.stringify(d), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+const fitSchema = { type:'object', additionalProperties:false, required:['score','summary','strengths','gaps','emphasize'], properties:{ score:{type:'integer'}, summary:{type:'string'}, strengths:{type:'array',items:{type:'string'}}, gaps:{type:'array',items:{type:'string'}}, emphasize:{type:'array',items:{type:'string'}} } };
+const tasks = {
+  fit: 'Assess fit between the candidate and the job. score is 0-100. Give honest strengths, gaps (including requirements the record does not show) and what to emphasize. Return JSON.',
+  resume: 'Write a tailored one-to-two page résumé in Markdown for this job: name and contact header, targeted headline, summary, core skills, experience (most relevant bullets first), education. Select and reorder verified facts only.',
+  pitch: 'Write a concise cover letter / outreach email in Markdown (under 300 words) for this job, in a direct, grounded first-person voice, ending with a signature. Verified facts only.',
+};
+Deno.serve(async req => {
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
+  try {
+    const url = Deno.env.get('SUPABASE_URL')!, anon = Deno.env.get('SUPABASE_ANON_KEY')!, service = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+    const auth = createClient(url, anon, { global: { headers: { Authorization: req.headers.get('Authorization') ?? '' } } });
+    const { data: { user } } = await auth.auth.getUser();
+    if (!user) return reply({ error: 'Sign in to your owner account.' }, 401);
+    const { data: allowed } = await auth.rpc('claim_mkq_owner');
+    if (!allowed) return reply({ error: 'This account is not authorized.' }, 403);
+    const parsed = Input.safeParse(await req.json());
+    if (!parsed.success) return reply({ error: parsed.error.flatten() }, 400);
+    const { action, job_id, request_id, record } = parsed.data;
+    const db = createClient(url, service);
+    const { data: job } = await db.from('career_jobs').select('*').eq('id', job_id).eq('user_id', user.id).single();
+    if (!job) return reply({ error: 'Job not found.' }, 404);
+    if (!job.posting.trim()) return reply({ error: 'Paste the job posting first.' }, 400);
+    if (action !== 'fit') {
+      const { data: cached } = await db.from('career_materials').select('*').eq('request_id', request_id).maybeSingle();
+      if (cached) return reply({ material: cached, cached: true });
+    }
+    const stream = await streamResponse({
+      model: 'openai/gpt-6.1-sol', reasoning: { effort: 'low' },
+      instructions: `${FACT_RULES} ${tasks[action]}`,
+      input: JSON.stringify({ verified_record: record, job: { company: job.company, title: job.title, posting: job.posting } }),
+      ...(action === 'fit' ? { text: { format: { type: 'json_schema', name: 'fit', strict: true, schema: fitSchema } } } : {}),
+    });
+    let text = '';
+    for await (const e of stream) if (e.type === 'response.output_text.delta') text += e.delta;
+    if (action === 'fit') {
+      const fit = JSON.parse(text);
+      await db.from('career_jobs').update({ fit, updated_at: new Date().toISOString() }).eq('id', job_id);
+      return reply({ fit });
+    }
+    const { data: material, error } = await db.from('career_materials').insert({ user_id: user.id, job_id, kind: action, content: text, request_id }).select().single();
+    if (error) throw error;
+    return reply({ material, unverified: unverifiedNumbers(text, record) });
+  } catch (e) {
+    if (e instanceof GatewayError) return reply({ error: `AI request failed (${e.code}).` }, e.httpStatus ?? 502);
+    return reply({ error: e instanceof Error ? e.message : 'Request failed.' }, 500);
+  }
+});

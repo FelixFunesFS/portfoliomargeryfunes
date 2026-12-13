@@ -14,6 +14,91 @@ export type Database = {
   }
   public: {
     Tables: {
+      career_jobs: {
+        Row: {
+          company: string
+          created_at: string
+          fit: Json | null
+          follow_up_on: string | null
+          id: string
+          notes: string
+          posting: string
+          stage: string
+          title: string
+          updated_at: string
+          url: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          company?: string
+          created_at?: string
+          fit?: Json | null
+          follow_up_on?: string | null
+          id?: string
+          notes?: string
+          posting?: string
+          stage?: string
+          title?: string
+          updated_at?: string
+          url?: string
+          user_id: string
+        }
+        Update: {
+          company?: string
+          created_at?: string
+          fit?: Json | null
+          follow_up_on?: string | null
+          id?: string
+          notes?: string
+          posting?: string
+          stage?: string
+          title?: string
+          updated_at?: string
+          url?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      career_materials: {
+        Row: {
+          content: string
+          created_at: string
+          id: string
+          job_id: string
+          kind: string
+          request_id: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          content?: string
+          created_at?: string
+          id?: string
+          job_id: string
+          kind: string
+          request_id?: string | null
+          user_id: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          id?: string
+          job_id?: string
+          kind?: string
+          request_id?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "career_materials_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "career_jobs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       mkq_ai_requests: {
         Row: {
           command: string

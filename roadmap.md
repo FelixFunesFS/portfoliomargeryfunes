@@ -301,3 +301,8 @@
 - [x] Update bilingual ISEMS narrative, section handoffs, workflow diagram, and shared career/résumé copy without expanding curated sections.
 - [x] Refresh public résumé PDFs and share images; update applicable private application materials as new versions.
 - [x] Verify bilingual desktop/phone flows, all regenerated PDF pages, and portfolio regression tests; save without publishing.
+
+# Private career desk
+- [x] Phase 1: private /careers tracker, fit review, tailored résumé/pitch with PDF download.
+- [ ] Phase 2: USAJOBS and career-board search (needs a USAJOBS API key).
+- [ ] Phase 3: contact lookup and Gmail sending (needs Gmail connection and a Hunter key).
