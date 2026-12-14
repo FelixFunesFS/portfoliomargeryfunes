@@ -311,3 +311,6 @@
 - [ ] Phase 2: USAJOBS and career-board search (needs a USAJOBS API key).
 - [x] Add no-key Search Radar for DFW, Charleston, and optional remote searches with posting-link handoff; 14 career tests pass, signed-in desktop/phone searches, saved readback, duplicate detection, and temporary-record cleanup verified. External results remain provider-controlled.
 - [ ] Phase 3: contact lookup and Gmail sending (needs Gmail connection and a Hunter key).
+
+# DFW search recovery
+- [x] Retain cited employer leads when pages block reading, label verification, and preserve full-description tailoring safeguards; live DFW search returned three postings (one employer-verified, two needing confirmation), reload and desktop/phone checks passed, and all 36 career tests passed.

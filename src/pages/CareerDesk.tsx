@@ -151,7 +151,7 @@ export default function CareerDesk() {
       return true;
     }
     setBusy('add-job');
-    const { data, error } = await supabase.from('career_jobs').insert({ user_id: user.id, title: posting?.title ?? 'New role', company: posting?.company ?? '', posting: posting?.posting ?? '', url }).select().single();
+    const { data, error } = await supabase.from('career_jobs').insert({ user_id: user.id, title: posting?.title ?? 'New role', company: posting?.company ?? '', posting: posting?.verification === 'search-sourced' ? '' : posting?.posting ?? '', url }).select().single();
     setBusy('');
     if (error) { toast.error(error.message); return false; }
     setJobs(items => [data, ...items]);
@@ -160,7 +160,7 @@ export default function CareerDesk() {
     setStage('all');
     setQuery('');
     setWorkspaceView('pipeline');
-    toast.success(posting ? 'Employer posting saved. Review fit before tailoring.' : url ? 'Posting link saved. Use Extract from link to read the role.' : 'New role added. Paste the posting to get started.');
+    toast.success(posting?.verification === 'search-sourced' ? 'Lead saved. Open the company link and paste the full description before reviewing fit.' : posting ? 'Employer posting saved. Review fit before tailoring.' : url ? 'Posting link saved. Use Extract from link to read the role.' : 'New role added. Paste the posting to get started.');
     return true;
   }
   async function extract() {
