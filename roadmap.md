@@ -317,3 +317,4 @@
 
 # Relativity application materials
 - [x] Save the supplied Discovery posting, a verified-fact résumé, and outreach/interview pitch in the owner's Career Desk without changing public résumé pages or sending an application; exact draft reload, two-page résumé and one-page pitch downloads, desktop/phone display, and eight document safeguards verified. Source link, location arrangement, accessibility evidence, and legal-domain experience remain review points in the saved role notes.
+- [x] Revise the saved résumé, pitch, and role review around owner-confirmed Lovable/PWA delivery and discovery evidence; preserve the factual boundary in project memory and verify the saved documents without sending anything. Signed-in reload, desktop/phone display, two-page résumé and one-page pitch downloads passed; no runtime errors or external sending.
