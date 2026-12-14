@@ -16,6 +16,8 @@ import {
 import PortalAuth from '@/components/mkq-portal/PortalAuth';
 import { resumeData } from '@/components/sillage/resumeData';
 import CareerMaterialCard from '@/components/career/CareerMaterialCard';
+import CareerSearchRadar from '@/components/career/CareerSearchRadar';
+import { normalizePostingUrl } from '@/components/career/careerSearch';
 import '@/components/sillage/mkq.css';
 import '@/components/mkq-portal/portal.css';
 import '@/components/career/career.css';
@@ -63,6 +65,7 @@ export default function CareerDesk() {
   const [stage, setStage] = useState<'all' | typeof STAGES[number]>('all');
   const [detailTab, setDetailTab] = useState('overview');
   const [deleteTarget, setDeleteTarget] = useState<DeleteTarget | null>(null);
+  const [workspaceView, setWorkspaceView] = useState<'pipeline' | 'search'>('pipeline');
 
   useEffect(() => {
     const hydrate = async () => {
@@ -128,19 +131,28 @@ export default function CareerDesk() {
     setDirty(false);
     toast.success('Role details saved.');
   }
-  async function addJob() {
-    if (!user || busy) return;
-    if (dirty) { toast.info('Save your current role changes first.'); return; }
+  async function addJob(url = ''): Promise<boolean> {
+    if (!user || busy) return false;
+    if (dirty) { toast.info('Save your current role changes first.'); return false; }
+    const existing = url ? jobs.find(item => normalizePostingUrl(item.url) === url) : undefined;
+    if (existing) {
+      selectJob(existing.id);
+      setWorkspaceView('pipeline');
+      toast.info('This posting is already in your pipeline.');
+      return true;
+    }
     setBusy('add-job');
-    const { data, error } = await supabase.from('career_jobs').insert({ user_id: user.id, title: 'New role' }).select().single();
+    const { data, error } = await supabase.from('career_jobs').insert({ user_id: user.id, title: 'New role', url }).select().single();
     setBusy('');
-    if (error) { toast.error(error.message); return; }
+    if (error) { toast.error(error.message); return false; }
     setJobs(items => [data, ...items]);
     setOpenId(data.id);
     setDetailTab('overview');
     setStage('all');
     setQuery('');
-    toast.success('New role added. Paste the posting to get started.');
+    setWorkspaceView('pipeline');
+    toast.success(url ? 'Posting link saved. Use Extract from link to read the role.' : 'New role added. Paste the posting to get started.');
+    return true;
   }
   async function extract() {
     if (!job || busy) return;
@@ -226,7 +238,7 @@ export default function CareerDesk() {
   if (!user) return <main className="mkq-consulting mkq-portal career-gate"><PortalAuth /></main>;
   if (!allowed) return <main className="mkq-consulting mkq-portal career-gate"><CircleAlert /><h1>Owner access required</h1><p>This account is not authorized for the private career desk.</p></main>;
 
-  return <main className={`mkq-consulting mkq-portal career-desk${job ? ' has-open' : ''}`}>
+  return <main className={`mkq-consulting mkq-portal career-desk${job && workspaceView === 'pipeline' ? ' has-open' : ''}`}>
     <header className="career-topbar">
       <a className="career-brand" href="/consulting/portal" aria-label="MKQ owner portal"><strong>MKQ</strong><span>Owner workspace</span></a>
       <nav aria-label="Owner workspace links">
@@ -251,6 +263,12 @@ export default function CareerDesk() {
         <div><span>Application drafts</span><strong>{materials.length}</strong><small>Résumés and pitches</small></div>
       </section>
 
+      <nav className="career-workspace-nav" aria-label="Career desk views">
+        <Button variant="ghost" className={workspaceView === 'pipeline' ? 'is-active' : ''} aria-pressed={workspaceView === 'pipeline'} onClick={() => setWorkspaceView('pipeline')}><BriefcaseBusiness />Pipeline</Button>
+        <Button variant="ghost" className={workspaceView === 'search' ? 'is-active' : ''} aria-pressed={workspaceView === 'search'} onClick={() => setWorkspaceView('search')}><Search />Search radar</Button>
+      </nav>
+      <div hidden={workspaceView !== 'search'}><CareerSearchRadar busy={Boolean(busy)} onAdd={addJob} /></div>
+      <div hidden={workspaceView !== 'pipeline'}>
       <div className="career-workspace">
         <aside className="career-pipeline" aria-label="Opportunity pipeline">
           <div className="career-pipeline-head"><div><p className="career-eyebrow">Pipeline</p><h2>Opportunities <span>{jobs.length}</span></h2></div><Target /></div>
@@ -331,6 +349,7 @@ export default function CareerDesk() {
             </TabsContent>
           </Tabs>
         </section> : <section className="career-placeholder"><BriefcaseBusiness /><p className="career-eyebrow">Your application workspace</p><h2>Choose an opportunity</h2><p>Open a role to review its details, match, and application materials.</p></section>}
+      </div>
       </div>
     </div>
 

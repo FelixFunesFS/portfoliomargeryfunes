@@ -307,4 +307,5 @@
 - [x] Replace the board with a responsive pipeline/detail workspace, visible toast feedback, safe confirmations, match scorecard, and draft preview/edit views.
 - [x] Replace the print window with formatted, paginated PDF downloads; test parsing and pagination and verify desktop/phone flows.
 - [ ] Phase 2: USAJOBS and career-board search (needs a USAJOBS API key).
+- [x] Add no-key Search Radar for DFW, Charleston, and optional remote searches with posting-link handoff; 14 career tests pass, signed-in desktop/phone searches, saved readback, duplicate detection, and temporary-record cleanup verified. External results remain provider-controlled.
 - [ ] Phase 3: contact lookup and Gmail sending (needs Gmail connection and a Hunter key).
