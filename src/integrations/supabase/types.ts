@@ -298,6 +298,78 @@ export type Database = {
         }
         Relationships: []
       }
+      mkq_project_reviews: {
+        Row: {
+          bugs: NonNullable<Json>
+          created_at: string
+          deferred: NonNullable<Json>
+          delivery_status: string
+          domain_status: string
+          edge_cases: NonNullable<Json>
+          features: NonNullable<Json>
+          id: string
+          prd_status: string
+          project_id: string
+          project_kind: string
+          pwa_status: string
+          requested: NonNullable<Json>
+          reviewed_at: string
+          source_commit: string
+          source_reference: string
+          summary: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          bugs?: NonNullable<Json>
+          created_at?: string
+          deferred?: NonNullable<Json>
+          delivery_status?: string
+          domain_status?: string
+          edge_cases?: NonNullable<Json>
+          features?: NonNullable<Json>
+          id?: string
+          prd_status?: string
+          project_id: string
+          project_kind?: string
+          pwa_status?: string
+          requested?: NonNullable<Json>
+          reviewed_at?: string
+          source_commit?: string
+          source_reference?: string
+          summary?: string
+          updated_at?: string
+        }
+        Update: {
+          bugs?: NonNullable<Json>
+          created_at?: string
+          deferred?: NonNullable<Json>
+          delivery_status?: string
+          domain_status?: string
+          edge_cases?: NonNullable<Json>
+          features?: NonNullable<Json>
+          id?: string
+          prd_status?: string
+          project_id?: string
+          project_kind?: string
+          pwa_status?: string
+          requested?: NonNullable<Json>
+          reviewed_at?: string
+          source_commit?: string
+          source_reference?: string
+          summary?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mkq_project_reviews_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: true
+            referencedRelation: "mkq_projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       mkq_projects: {
         Row: {
           client_id: string
@@ -358,6 +430,7 @@ export type Database = {
           location_id: string
           order_id: string | null
           paid_cents: number | null
+          project_id: string | null
           public_url: string | null
           scheduled_at: string | null
           status: string
@@ -378,6 +451,7 @@ export type Database = {
           location_id: string
           order_id?: string | null
           paid_cents?: number | null
+          project_id?: string | null
           public_url?: string | null
           scheduled_at?: string | null
           status: string
@@ -397,6 +471,7 @@ export type Database = {
           location_id?: string
           order_id?: string | null
           paid_cents?: number | null
+          project_id?: string | null
           public_url?: string | null
           scheduled_at?: string | null
           status?: string
@@ -411,6 +486,13 @@ export type Database = {
             columns: ["client_id"]
             isOneToOne: false
             referencedRelation: "mkq_clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "mkq_square_invoices_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "mkq_projects"
             referencedColumns: ["id"]
           },
         ]
@@ -489,6 +571,7 @@ export type Database = {
           location_id: string
           name: string
           plan_id: string | null
+          project_id: string | null
           start_date: string | null
           status: string
           synced_at: string
@@ -507,6 +590,7 @@ export type Database = {
           location_id: string
           name: string
           plan_id?: string | null
+          project_id?: string | null
           start_date?: string | null
           status: string
           synced_at?: string
@@ -524,6 +608,7 @@ export type Database = {
           location_id?: string
           name?: string
           plan_id?: string | null
+          project_id?: string | null
           start_date?: string | null
           status?: string
           synced_at?: string
@@ -534,6 +619,13 @@ export type Database = {
             columns: ["client_id"]
             isOneToOne: false
             referencedRelation: "mkq_clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "mkq_square_subscriptions_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "mkq_projects"
             referencedColumns: ["id"]
           },
         ]

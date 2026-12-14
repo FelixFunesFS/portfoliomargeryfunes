@@ -318,3 +318,8 @@
 # Relativity application materials
 - [x] Save the supplied Discovery posting, a verified-fact résumé, and outreach/interview pitch in the owner's Career Desk without changing public résumé pages or sending an application; exact draft reload, two-page résumé and one-page pitch downloads, desktop/phone display, and eight document safeguards verified. Source link, location arrangement, accessibility evidence, and legal-domain experience remain review points in the saved role notes.
 - [x] Revise the saved résumé, pitch, and role review around owner-confirmed Lovable/PWA delivery and discovery evidence; preserve the factual boundary in project memory and verify the saved documents without sending anything. Signed-in reload, desktop/phone display, two-page résumé and one-page pitch downloads passed; no runtime errors or external sending.
+
+# Project operations and billing register
+- [x] Audit all 13 responding custom-domain properties and the identified app/PWA sources; distinguish websites, manifest-only installation, confirmed service-worker evidence, distributed requirements, and missing PRDs. Active Wellness explicitly rejects an unrelated business site as evidence.
+- [x] Add owner-only editable delivery reviews, executive domain/PWA/work/open-balance metrics, five-property MKQ-hosted summary, source-backed feature/bug/edge-case/request/deferred lists, and explicit project links for cached Square invoices/subscriptions.
+- [x] Verify signed-in editing and reload persistence with isolated QA records, Soul Train billing readback, 1189px/390px layouts without overflow or runtime errors, 104 passing portal tests, and build OK; remove QA records and leave Square billing unchanged and unsent.

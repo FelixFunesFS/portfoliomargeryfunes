@@ -71,6 +71,13 @@
       "when": 1797205569752,
       "tag": "0009_import_career_desk_applications",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797214415932,
+      "tag": "0010_add_project_operations_reviews",
+      "breakpoints": true
     }
   ]
 }
