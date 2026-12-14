@@ -22,7 +22,7 @@ import '@/components/career/career.css';
 
 type Job = Database['public']['Tables']['career_jobs']['Row'];
 type Material = Database['public']['Tables']['career_materials']['Row'];
-type Fit = { score: number; summary: string; strengths: string[]; gaps: string[]; emphasize: string[] };
+type Fit = { score: number; summary: string; strengths: string[]; gaps: string[]; emphasize: string[]; resume_pages?: 1 | 2; length_reason?: string };
 type DeleteTarget = { kind: 'job' | 'material'; id: string; label: string };
 const STAGES = ['saved', 'applied', 'contacted', 'interview', 'offer', 'closed'] as const;
 const record = JSON.stringify(resumeData('en'));
@@ -141,6 +141,18 @@ export default function CareerDesk() {
     setStage('all');
     setQuery('');
     toast.success('New role added. Paste the posting to get started.');
+  }
+  async function extract() {
+    if (!job || busy) return;
+    if (!/^https?:\/\//i.test(job.url.trim())) { toast.info('Paste the posting link first.'); return; }
+    setBusy('extract');
+    try {
+      const { extracted } = await call({ action: 'extract', job_id: job.id, request_id: crypto.randomUUID(), url: job.url.trim() });
+      updateJob({ company: extracted.company || job.company, title: extracted.title || job.title, posting: extracted.posting });
+      toast.success('Posting pulled in. Review it, then save role details.');
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'The posting could not be read.');
+    } finally { setBusy(''); }
   }
   async function ai(action: 'fit' | 'resume' | 'pitch') {
     if (!job || busy) return;
@@ -284,7 +296,7 @@ export default function CareerDesk() {
               <div className="career-fields">
                 <label>Role<input value={job.title} onChange={event => updateJob({ title: event.target.value })} /></label>
                 <label>Company<input value={job.company} onChange={event => updateJob({ company: event.target.value })} /></label>
-                <label className="career-field-wide">Posting link<input type="url" value={job.url} onChange={event => updateJob({ url: event.target.value })} placeholder="https://" /></label>
+                <label className="career-field-wide">Posting link<input type="url" value={job.url} onChange={event => updateJob({ url: event.target.value })} placeholder="https://" /><Button type="button" variant="outline" size="sm" className="career-extract" onClick={() => void extract()} disabled={Boolean(busy) || !job.url.trim()}>{busy === 'extract' ? <LoaderCircle className="animate-spin" /> : <Sparkles />}{busy === 'extract' ? 'Reading posting…' : 'Extract from link'}</Button></label>
                 <label>Stage<select value={job.stage} onChange={event => updateJob({ stage: event.target.value })}>{STAGES.map(item => <option key={item} value={item}>{stageName(item)}</option>)}</select></label>
                 <label>Follow up on<input type="date" value={job.follow_up_on ?? ''} onChange={event => updateJob({ follow_up_on: event.target.value || null })} /></label>
               </div>
@@ -296,7 +308,7 @@ export default function CareerDesk() {
             <TabsContent value="match" className="career-tab-panel">
               <div className="career-section-heading"><div><p className="career-eyebrow">Match intelligence</p><h3>Read the fit before you tailor</h3></div><Button onClick={() => void ai('fit')} disabled={Boolean(busy)}>{busy === 'fit' ? <LoaderCircle className="animate-spin" /> : <Sparkles />}{busy === 'fit' ? 'Reviewing…' : fit ? 'Review again' : 'Review fit'}</Button></div>
               {fit ? <div className="career-fit">
-                <div className="career-fit-summary"><div className="career-score"><strong>{fit.score}</strong><span>/100</span></div><div><p className="career-eyebrow">Role match</p><h4>{fit.score >= 85 ? 'Strong contender' : fit.score >= 70 ? 'Promising fit' : fit.score >= 50 ? 'Mixed fit' : 'Lower match'}</h4><p>{fit.summary}</p></div></div>
+                <div className="career-fit-summary"><div className="career-score"><strong>{fit.score}</strong><span>/100</span></div><div><p className="career-eyebrow">Role match</p><h4>{fit.score >= 85 ? 'Strong contender' : fit.score >= 70 ? 'Promising fit' : fit.score >= 50 ? 'Mixed fit' : 'Lower match'}</h4><p>{fit.summary}</p>{fit.resume_pages && <p className="career-length"><strong>Recommended résumé: {fit.resume_pages === 1 ? 'one page' : 'two pages'}.</strong> {fit.length_reason} Tailor résumé will follow this length.</p>}</div></div>
                 <div className="career-score-track" aria-label={`Match score ${fit.score} out of 100`}><span style={{ width: `${Math.max(0, Math.min(100, fit.score))}%` }} /></div>
                 <div className="career-fit-grid">
                   <section className="career-fit-card strengths"><Check /><h4>Your advantages</h4><ul>{fit.strengths.map(item => <li key={item}>{item}</li>)}</ul></section>
