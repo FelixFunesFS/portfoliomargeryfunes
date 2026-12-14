@@ -1,10 +1,12 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { z } from 'npm:zod@3';
-import { streamResponse, GatewayError } from 'npm:@lovable.dev/ai-gateway@0.1.22';
+import { streamResponse, GatewayError } from 'npm:@lovable.dev/ai-gateway@0.2.1';
 import type {} from '../_shared/ai-gateway/models.d.ts';
 import { FACT_RULES, unverifiedNumbers } from '../_shared/career-rules.ts';
 import { fetchPosting, resolveDirectPosting } from './postingLinks.ts';
+import { searchPostings } from './searchPostings.ts';
+const SearchInput = z.object({ action: z.literal('search'), request_id: z.string().uuid(), record: z.string().min(50).max(60000), region: z.enum(['both', 'dfw', 'charleston', 'remote']), keywords: z.string().min(2).max(500) });
 const Input = z.object({ action: z.enum(['fit','resume','pitch','extract']), job_id: z.string().uuid(), request_id: z.string().uuid(), record: z.string().min(50).max(60000), url: z.string().url().max(2000).optional() });
 const extractSchema = { type:'object', additionalProperties:false, required:['found','company','title','posting'], properties:{ found:{type:'boolean'}, company:{type:'string'}, title:{type:'string'}, posting:{type:'string'} } };
 const pageText = (html: string) => html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<noscript[\s\S]*?<\/noscript>/gi,' ').replace(/<(br|\/p|\/li|\/h[1-6]|\/div)[^>]*>/gi,'\n').replace(/<li[^>]*>/gi,'\n- ').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&#39;|&rsquo;/g,"'").replace(/&quot;/g,'"').replace(/[ \t]+/g,' ').replace(/\n\s*\n+/g,'\n\n').trim();
@@ -24,7 +26,26 @@ Deno.serve(async req => {
     if (!user) return reply({ error: 'Sign in to your owner account.' }, 401);
     const { data: allowed } = await auth.rpc('claim_mkq_owner');
     if (!allowed) return reply({ error: 'This account is not authorized.' }, 403);
-    const parsed = Input.safeParse(await req.json());
+    const body = await req.json();
+    const search = SearchInput.safeParse(body);
+    if (search.success) {
+      const db = createClient(url, service);
+      const { request_id, record, region, keywords } = search.data;
+      const { data: cached } = await db.from('mkq_ai_requests').select('*').eq('id', request_id).eq('user_id', user.id).maybeSingle();
+      if (cached?.status === 'done') return reply(cached.result);
+      if (cached) return reply({ error: 'This search has already started. Run a new search only when ready.' }, 409);
+      const { error } = await db.from('mkq_ai_requests').insert({ id: request_id, user_id: user.id, command: 'career-search', status: 'running' });
+      if (error) return reply({ error: 'Could not start this search. Please try again.' }, 409);
+      try {
+        const result = await searchPostings(record, region, keywords);
+        await db.from('mkq_ai_requests').update({ status: 'done', result }).eq('id', request_id).eq('user_id', user.id);
+        return reply(result);
+      } catch (error) {
+        await db.from('mkq_ai_requests').update({ status: 'failed' }).eq('id', request_id).eq('user_id', user.id);
+        throw error;
+      }
+    }
+    const parsed = Input.safeParse(body);
     if (!parsed.success) return reply({ error: parsed.error.flatten() }, 400);
     const { action, job_id, request_id, record, url: link } = parsed.data;
     const db = createClient(url, service);

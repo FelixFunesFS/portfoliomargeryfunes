@@ -1,15 +1,28 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowUpRight, Link2, LoaderCircle, MapPin, Plus, Search } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { careerSearchLinks, normalizePostingUrl, SEARCH_HUBS, SEARCH_PROFILES, type SearchHub, type SearchProfile } from './careerSearch';
+import CareerPostingList, { type PostingMatch, type PostingResults } from './CareerPostingList';
 
-export default function CareerSearchRadar({ busy, onAdd }: { busy: boolean; onAdd: (url: string) => Promise<boolean> }) {
+export default function CareerSearchRadar({ busy, onAdd, onSearch, onLoad }: { busy: boolean; onAdd: (url: string, posting?: PostingMatch) => Promise<boolean>; onSearch: (region: 'both' | SearchHub, keywords: string) => Promise<PostingResults>; onLoad: () => Promise<PostingResults | null> }) {
   const [region, setRegion] = useState<'both' | SearchHub>('both');
   const [profile, setProfile] = useState<SearchProfile>('ux');
   const [keywords, setKeywords] = useState(SEARCH_PROFILES[0].keywords);
   const [postingUrl, setPostingUrl] = useState('');
+  const [result, setResult] = useState<PostingResults | null>(null);
+  const [searching, setSearching] = useState(false);
+  const [error, setError] = useState('');
   const hubs: SearchHub[] = region === 'both' ? ['dfw', 'charleston'] : [region];
+  useEffect(() => { void onLoad().then(setResult).catch(() => setError('Your previous shortlist could not be loaded.')); }, [onLoad]);
+
+  async function search() {
+    if (searching || busy) return;
+    setSearching(true); setError('');
+    try { setResult(await onSearch(region, keywords.trim())); }
+    catch (error) { setError(error instanceof Error ? error.message : 'The search could not finish.'); }
+    finally { setSearching(false); }
+  }
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -21,7 +34,7 @@ export default function CareerSearchRadar({ busy, onAdd }: { busy: boolean; onAd
   return <section className="career-radar" aria-label="Job search radar">
     <header className="career-radar-head">
       <div><p className="career-eyebrow">Opportunity search</p><h2>Search radar</h2><p>Field operations + cloud applications + internal tools</p></div>
-      <span className="career-radar-badge"><Search />External searches · No AI usage</span>
+      <span className="career-radar-badge"><Search />Live shortlist + employer portals</span>
     </header>
 
     <div className="career-radar-controls">
@@ -34,6 +47,7 @@ export default function CareerSearchRadar({ busy, onAdd }: { busy: boolean; onAd
       <label className="career-radar-keywords">Search terms<input value={keywords} onChange={event => setKeywords(event.target.value)} /></label>
     </div>
 
+    <CareerPostingList result={result} searching={searching} error={error} busy={busy || !keywords.trim()} onSearch={() => void search()} onAdd={onAdd} />
     <div className="career-radar-locations">
       {hubs.map(hub => <section key={hub} className="career-radar-location" aria-label={`${SEARCH_HUBS[hub].name} searches`}>
         <header><MapPin /><h3>{SEARCH_HUBS[hub].name}</h3></header>

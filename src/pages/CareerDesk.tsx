@@ -17,6 +17,7 @@ import PortalAuth from '@/components/mkq-portal/PortalAuth';
 import { resumeData } from '@/components/sillage/resumeData';
 import CareerMaterialCard from '@/components/career/CareerMaterialCard';
 import CareerSearchRadar from '@/components/career/CareerSearchRadar';
+import type { PostingMatch, PostingResults } from '@/components/career/CareerPostingList';
 import { normalizePostingUrl } from '@/components/career/careerSearch';
 import '@/components/sillage/mkq.css';
 import '@/components/mkq-portal/portal.css';
@@ -49,6 +50,14 @@ async function call(body: Record<string, unknown>) {
     throw new Error(typeof text === 'string' ? text : 'Request failed.');
   }
   return data;
+}
+
+async function loadPostingResults(): Promise<PostingResults | null> {
+  const { data, error } = await supabase.from('mkq_ai_requests').select('result').eq('command', 'career-search').eq('status', 'done').order('created_at', { ascending: false }).limit(1).maybeSingle();
+  if (error) throw error;
+  const result = data?.result;
+  if (!result || typeof result !== 'object' || Array.isArray(result) || !('jobs' in result) || !Array.isArray(result.jobs)) return null;
+  return result as unknown as PostingResults;
 }
 
 export default function CareerDesk() {
@@ -131,7 +140,7 @@ export default function CareerDesk() {
     setDirty(false);
     toast.success('Role details saved.');
   }
-  async function addJob(url = ''): Promise<boolean> {
+  async function addJob(url = '', posting?: PostingMatch): Promise<boolean> {
     if (!user || busy) return false;
     if (dirty) { toast.info('Save your current role changes first.'); return false; }
     const existing = url ? jobs.find(item => normalizePostingUrl(item.url) === url) : undefined;
@@ -142,7 +151,7 @@ export default function CareerDesk() {
       return true;
     }
     setBusy('add-job');
-    const { data, error } = await supabase.from('career_jobs').insert({ user_id: user.id, title: 'New role', url }).select().single();
+    const { data, error } = await supabase.from('career_jobs').insert({ user_id: user.id, title: posting?.title ?? 'New role', company: posting?.company ?? '', posting: posting?.posting ?? '', url }).select().single();
     setBusy('');
     if (error) { toast.error(error.message); return false; }
     setJobs(items => [data, ...items]);
@@ -151,7 +160,7 @@ export default function CareerDesk() {
     setStage('all');
     setQuery('');
     setWorkspaceView('pipeline');
-    toast.success(url ? 'Posting link saved. Use Extract from link to read the role.' : 'New role added. Paste the posting to get started.');
+    toast.success(posting ? 'Employer posting saved. Review fit before tailoring.' : url ? 'Posting link saved. Use Extract from link to read the role.' : 'New role added. Paste the posting to get started.');
     return true;
   }
   async function extract() {
@@ -269,7 +278,7 @@ export default function CareerDesk() {
         <Button variant="ghost" className={workspaceView === 'pipeline' ? 'is-active' : ''} aria-pressed={workspaceView === 'pipeline'} onClick={() => setWorkspaceView('pipeline')}><BriefcaseBusiness />Pipeline</Button>
         <Button variant="ghost" className={workspaceView === 'search' ? 'is-active' : ''} aria-pressed={workspaceView === 'search'} onClick={() => setWorkspaceView('search')}><Search />Search radar</Button>
       </nav>
-      <div hidden={workspaceView !== 'search'}><CareerSearchRadar busy={Boolean(busy)} onAdd={addJob} /></div>
+      <div hidden={workspaceView !== 'search'}><CareerSearchRadar busy={Boolean(busy)} onAdd={addJob} onLoad={loadPostingResults} onSearch={(region, keywords) => call({ action: 'search', request_id: crypto.randomUUID(), region, keywords })} /></div>
       <div hidden={workspaceView !== 'pipeline'}>
       <div className="career-workspace">
         <aside className="career-pipeline" aria-label="Opportunity pipeline">
