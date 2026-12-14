@@ -22,6 +22,10 @@ describe('career search destinations', () => {
   test('preserves custom search terms and reserved characters', () => {
     expect(new URL(careerSearchLinks('dfw', 'React & TypeScript + UX')[1].url).searchParams.get('keywords')).toBe('React & TypeScript + UX');
   });
+  test('offers official employer portals separately from Google site searches', () => {
+    expect(careerSearchLinks('dfw', 'UX engineer').find(link => link.name === 'American Airlines careers')?.url).toBe('https://jobs.aa.com/');
+    expect(careerSearchLinks('charleston', 'UX engineer').find(link => link.name === 'Boeing careers')?.url).toBe('https://jobs.boeing.com/');
+  });
 });
 
 describe('posting URL handoff', () => {

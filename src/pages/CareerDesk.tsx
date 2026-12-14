@@ -160,8 +160,10 @@ export default function CareerDesk() {
     setBusy('extract');
     try {
       const { extracted } = await call({ action: 'extract', job_id: job.id, request_id: crypto.randomUUID(), url: job.url.trim() });
-      updateJob({ company: extracted.company || job.company, title: extracted.title || job.title, posting: extracted.posting });
-      toast.success('Posting pulled in. Review it, then save role details.');
+      const directUrl = normalizePostingUrl(extracted.direct_url ?? '');
+      updateJob({ company: extracted.company || job.company, title: extracted.title || job.title, posting: extracted.posting, ...(directUrl ? { url: directUrl } : {}) });
+      toast.success(directUrl ? 'Company posting link verified. Review the details, then save.' : 'Posting pulled in. Review it, then save role details.');
+      if (!directUrl) toast.info('A direct company link could not be verified. Your original link is unchanged.');
     } catch (error) {
       toast.error(error instanceof Error ? error.message : 'The posting could not be read.');
     } finally { setBusy(''); }

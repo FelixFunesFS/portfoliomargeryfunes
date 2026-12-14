@@ -303,6 +303,7 @@
 - [x] Verify bilingual desktop/phone flows, all regenerated PDF pages, and portfolio regression tests; save without publishing.
 
 # Private career desk
+- [x] Resolve direct employer posting links on extraction and add official portal destinations; 24 tests pass, signed-in desktop/phone controls and live Greenhouse extraction verified without saving existing records. Blocked or unverified links remain unchanged.
 - [x] Phase 1: private /careers tracker, fit review, tailored résumé/pitch with PDF download.
 - [x] Replace the board with a responsive pipeline/detail workspace, visible toast feedback, safe confirmations, match scorecard, and draft preview/edit views.
 - [x] Replace the print window with formatted, paginated PDF downloads; test parsing and pagination and verify desktop/phone flows.

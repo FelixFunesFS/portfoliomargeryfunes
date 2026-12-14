@@ -1,2 +1,3 @@
 - Keep the private career desk at /careers behind the MKQ owner allowlist; AI drafts only on explicit clicks from the verified resumeData record with unverified numbers flagged, and nothing is sent externally, so materials stay accurate and cost-controlled.
 - Render draft previews and downloadable PDFs from the same parsed Markdown subset; use native PDF text with explicit pagination and clean filenames, so exported materials remain readable and selectable rather than rasterized or clipped.
+- Resolve direct job URLs from page metadata and a fetched single-job record, not AI output; keep source URLs on failure and require Save for changes, so uncertain sources are not mislabeled or silently persisted.

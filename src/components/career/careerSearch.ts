@@ -40,7 +40,10 @@ export function careerSearchLinks(hub: SearchHub, keywords: string): SearchLink[
     { name: 'Google', detail: 'Across career sites and job boards', url: google(query) },
     { name: 'LinkedIn Jobs', detail: hub === 'remote' ? 'Remote filter applied' : 'Location-filtered job search', url: `https://www.linkedin.com/jobs/search/?${linkedin}` },
     { name: 'USAJOBS', detail: 'Federal civilian roles', url: `https://www.usajobs.gov/Search/Results?${federal}` },
-    ...employers.map(employer => ({ name: employer.name, detail: 'Google search of employer career site', url: google(`site:${employer.domain} ${query}`) })),
+    ...employers.flatMap(employer => [
+      { name: employer.name, detail: 'Search employer postings on Google', url: google(`site:${employer.domain} ${query}`) },
+      { name: `${employer.name} careers`, detail: 'Official career portal · choose location and role', url: `https://${employer.domain}/` },
+    ]),
   ];
 }
 
