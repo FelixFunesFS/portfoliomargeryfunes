@@ -314,3 +314,6 @@
 
 # DFW search recovery
 - [x] Retain cited employer leads when pages block reading, label verification, and preserve full-description tailoring safeguards; live DFW search returned three postings (one employer-verified, two needing confirmation), reload and desktop/phone checks passed, and all 36 career tests passed.
+
+# Relativity application materials
+- [x] Save the supplied Discovery posting, a verified-fact résumé, and outreach/interview pitch in the owner's Career Desk without changing public résumé pages or sending an application; exact draft reload, two-page résumé and one-page pitch downloads, desktop/phone display, and eight document safeguards verified. Source link, location arrangement, accessibility evidence, and legal-domain experience remain review points in the saved role notes.
